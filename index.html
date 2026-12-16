@@ -416,13 +416,7 @@
         </div>
         <div class="field">
           <label>JLPT Level</label>
-          <select id="fJlpt">
-            <option value="N5">N5</option>
-            <option value="N4">N4</option>
-            <option value="N3" selected>N3</option>
-            <option value="N2">N2</option>
-            <option value="N1">N1</option>
-          </select>
+          <input class="input" id="fJlpt" placeholder="e.g. N3" />
         </div>
       </div>
       <div class="field">
@@ -568,9 +562,9 @@
     };
 
     let currentTab = 'study';
-    let studyFilter = 'DUE'; // DUE, ALL, LEECH, N5..N1
+    let studyFilter = 'DUE';
     let deckFilter = 'ALL';
-    let studyMode = 'flashcard'; // flashcard, reading, context
+    let studyMode = 'flashcard';
     let activeQueue = [];
     let currentIndex = 0;
     let isFlipped = false;
@@ -646,7 +640,7 @@
         word: c.word || '',
         reading: c.reading || '',
         meaning: c.meaning || '',
-        jlpt: c.jlpt || 'N3',
+        jlpt: c.jlpt !== undefined ? String(c.jlpt) : '',
         pos: c.pos || '',
         collocations: Array.isArray(c.collocations) ? c.collocations : [],
         example: c.example || '',
@@ -759,7 +753,9 @@
       const now = Date.now();
       if (filter === 'DUE') return list.filter(c => c.nextReview <= now);
       if (filter === 'LEECH') return list.filter(c => c.lapses >= 3);
-      if (['N5','N4','N3','N2','N1'].includes(filter)) return list.filter(c => c.jlpt === filter);
+      if (['N5','N4','N3','N2','N1'].includes(filter)) {
+        return list.filter(c => (c.jlpt || '').toUpperCase().includes(filter));
+      }
       return list;
     }
 
@@ -768,7 +764,6 @@
       if (studyMode === 'context') {
         pool = pool.filter(c => c.example && c.example.trim().length > 0);
       }
-      // Shuffle lightly while prioritizing due cards
       activeQueue = [...pool].sort((a, b) => a.nextReview - b.nextReview);
       currentIndex = 0;
       isFlipped = false;
@@ -777,7 +772,6 @@
       currentQuizData = null;
     }
 
-    // SM-2 Calculation
     function previewSM2(card, quality) {
       let reps = card.reps;
       let interval = card.interval;
@@ -824,7 +818,6 @@
       saveCards();
 
       if (quality === 1) {
-        // Re-insert into queue a couple cards later for active reinforcement
         activeQueue.splice(currentIndex, 1);
         const reinsertAt = Math.min(activeQueue.length, currentIndex + 2);
         activeQueue.splice(reinsertAt, 0, cards[idx]);
@@ -895,7 +888,7 @@
         <div class="card">
           <div class="card-top">
             <div class="badges">
-              <span class="badge">${escapeHtml(card.jlpt)}</span>
+              ${card.jlpt ? `<span class="badge">${escapeHtml(card.jlpt)}</span>` : ''}
               ${card.pos ? `<span class="badge pos">${escapeHtml(card.pos)}</span>` : ''}
               ${card.lapses >= 3 ? `<span class="badge leech">Leech</span>` : ''}
             </div>
@@ -933,7 +926,6 @@
       const target = card.reading;
       const pool = new Set();
 
-      // Mutation tricks for Japanese readings (dakuten, long vowels, small tsu)
       const swaps = [
         ['か','が'],['が','か'],['き','ぎ'],['く','ぐ'],['け','げ'],['こ','ご'],
         ['さ','ざ'],['し','じ'],['す','ず'],['た','だ'],['ち','ぢ'],['つ','づ'],
@@ -946,7 +938,6 @@
           if (mutated && mutated !== target) pool.add(mutated);
         }
       }
-      // Pull from other cards
       for (const c of cards) {
         if (c.id !== card.id && c.reading && c.reading !== target) {
           pool.add(c.reading);
@@ -980,7 +971,7 @@
         <div class="small-note" style="margin-bottom:8px;">Kanji Reading Quiz · ${activeQueue.length} left</div>
         <div class="card">
           <div class="card-top">
-            <div class="badges"><span class="badge">${escapeHtml(card.jlpt)}</span><span class="badge pos">漢字読み</span></div>
+            <div class="badges">${card.jlpt ? `<span class="badge">${escapeHtml(card.jlpt)}</span>` : ''}<span class="badge pos">漢字読み</span></div>
             <button class="icon-btn" onclick="speakJP('${escapeAttr(card.reading)}')">🔊</button>
           </div>
           <div class="jp-word-wrap">
@@ -1023,7 +1014,7 @@
         <div class="small-note" style="margin-bottom:8px;">Context Usage Quiz · ${activeQueue.length} left</div>
         <div class="card">
           <div class="card-top">
-            <div class="badges"><span class="badge">${escapeHtml(card.jlpt)}</span><span class="badge pos">文脈規定</span></div>
+            <div class="badges">${card.jlpt ? `<span class="badge">${escapeHtml(card.jlpt)}</span>` : ''}<span class="badge pos">文脈規定</span></div>
             ${quizAnswered ? `<button class="icon-btn" onclick="speakJP('${escapeAttr(stripExample(card.example))}')">🔊 Sentence</button>` : ''}
           </div>
           <div class="example-box" style="margin-bottom:12px;">
@@ -1052,7 +1043,6 @@
       renderStudy();
     }
 
-    // Decks View
     function renderDecks() {
       const q = (document.getElementById('deckSearch').value || '').trim().toLowerCase();
       let list = filterCards(cards, deckFilter);
@@ -1075,14 +1065,13 @@
             <div class="deck-item-sub">${escapeHtml(c.meaning)}</div>
           </div>
           <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
-            <span class="badge">${escapeHtml(c.jlpt)}</span>
+            ${c.jlpt ? `<span class="badge">${escapeHtml(c.jlpt)}</span>` : ''}
             ${c.lapses >= 3 ? `<span class="badge leech">Leech</span>` : `<span class="small-note">${c.interval}d</span>`}
           </div>
         </div>
       `).join('');
     }
 
-    // Stats View
     function renderStats() {
       const now = Date.now();
       const due = cards.filter(c => c.nextReview <= now).length;
@@ -1091,7 +1080,7 @@
       const levels = ['N5','N4','N3','N2','N1'];
 
       const levelBars = levels.map(lvl => {
-        const lvlCards = cards.filter(c => c.jlpt === lvl);
+        const lvlCards = cards.filter(c => (c.jlpt || '').toUpperCase().includes(lvl));
         const lvlMastered = lvlCards.filter(c => c.interval >= 14).length;
         const pct = lvlCards.length ? Math.round((lvlMastered / lvlCards.length) * 100) : 0;
         return `
@@ -1118,7 +1107,6 @@
       `;
     }
 
-    // Add / Edit Modal
     function openCardModal(id = null) {
       const modal = document.getElementById('cardModal');
       modal.classList.remove('hidden');
@@ -1140,10 +1128,9 @@
       } else {
         document.getElementById('modalTitle').textContent = 'Add New Card';
         document.getElementById('editCardId').value = '';
-        ['fWord','fReading','fMeaning','fPos','fCollocations','fExample','fExampleMeaning','fNuance'].forEach(fid => {
+        ['fWord','fReading','fJlpt','fMeaning','fPos','fCollocations','fExample','fExampleMeaning','fNuance'].forEach(fid => {
           document.getElementById(fid).value = '';
         });
-        document.getElementById('fJlpt').value = 'N3';
         document.getElementById('deleteCardBtn').classList.add('hidden');
       }
     }
@@ -1163,12 +1150,14 @@
       const id = document.getElementById('editCardId').value;
       const collocs = document.getElementById('fCollocations').value
         .split('|').map(s => s.trim()).filter(Boolean);
+      const jlptRaw = document.getElementById('fJlpt').value.trim();
+      const jlpt = /^n[1-5]$/i.test(jlptRaw) ? jlptRaw.toUpperCase() : jlptRaw;
 
       const data = {
         word,
         reading: reading || word,
         meaning,
-        jlpt: document.getElementById('fJlpt').value,
+        jlpt,
         pos: document.getElementById('fPos').value.trim(),
         collocations: collocs,
         example: document.getElementById('fExample').value.trim(),
@@ -1203,7 +1192,6 @@
       showToast('Card deleted');
     }
 
-    // Optional Free Gemini AI Auto-Fill
     async function aiAutoFillCard() {
       const word = document.getElementById('fWord').value.trim();
       if (!word) return showToast('Type a Japanese word first');
@@ -1240,7 +1228,7 @@
         const text = json.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
         const data = JSON.parse(text);
         if (data.reading) document.getElementById('fReading').value = data.reading;
-        if (data.jlpt && ['N5','N4','N3','N2','N1'].includes(data.jlpt)) document.getElementById('fJlpt').value = data.jlpt;
+        if (data.jlpt) document.getElementById('fJlpt').value = data.jlpt;
         if (data.meaning) document.getElementById('fMeaning').value = data.meaning;
         if (data.pos) document.getElementById('fPos').value = data.pos;
         if (Array.isArray(data.collocations)) document.getElementById('fCollocations').value = data.collocations.join(' | ');
@@ -1256,7 +1244,6 @@
       }
     }
 
-    // Export / Import
     function exportJSON() {
       const blob = new Blob([JSON.stringify(cards, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -1321,13 +1308,13 @@
       const rows = parseCSVRows(csvText);
       let added = 0;
       rows.forEach((r, idx) => {
-        if (idx === 0 && r[0].toLowerCase() === 'word') return; // skip header
+        if (idx === 0 && r[0].toLowerCase() === 'word') return;
         if (!r[0] || !r[2]) return;
         cards.unshift(hydrateCard({
           word: r[0],
           reading: r[1] || r[0],
           meaning: r[2],
-          jlpt: ['N5','N4','N3','N2','N1'].includes(r[3]) ? r[3] : 'N3',
+          jlpt: r[3] || '',
           pos: r[4] || '',
           collocations: r[5] ? r[5].split('|').map(x => x.trim()).filter(Boolean) : [],
           example: r[6] || '',
@@ -1372,7 +1359,6 @@
       showToast('Starter deck restored');
     }
 
-    // Speech & Helpers
     function speakJP(text) {
       if (!('speechSynthesis' in window) || !text) return;
       window.speechSynthesis.cancel();
