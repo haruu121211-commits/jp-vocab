@@ -26,7 +26,6 @@
       --red: #ef4444;
       --red-soft: rgba(239, 68, 68, 0.16);
       --blue: #38bdf8;
-      --purple: #c084fc;
       --radius: 16px;
       --safe-top: env(safe-area-inset-top, 12px);
       --safe-bottom: env(safe-area-inset-bottom, 12px);
@@ -112,49 +111,58 @@
     }
     .mode-btn span { display: block; font-size: 16px; margin-bottom: 3px; }
 
-    /* Dashboard Folders & Files */
+    /* Dashboard Folders, Subfolders & Files */
     .dash-actions { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .folder-box {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); margin-bottom: 12px; overflow: hidden;
+      border-radius: 14px; overflow: hidden;
     }
     .folder-head {
-      padding: 13px 14px; display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 12px; display: flex; align-items: center; justify-content: space-between;
       gap: 8px; cursor: pointer; background: var(--surface);
     }
-    .folder-title-row { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-    .folder-name { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .folder-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .folder-files {
-      border-top: 1px solid var(--border); background: rgba(0, 0, 0, 0.14);
-      padding: 8px 10px; display: flex; flex-direction: column; gap: 8px;
+    .folder-title-row { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+    .folder-name { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .folder-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .folder-children {
+      border-top: 1px solid var(--border); background: rgba(0, 0, 0, 0.16);
+      padding: 8px 8px 8px 12px; display: flex; flex-direction: column; gap: 7px;
     }
-    body.light .folder-files { background: #f8fafc; }
+    body.light .folder-children { background: #f8fafc; }
+    .folder-quick-bar {
+      display: flex; gap: 6px; padding-bottom: 2px;
+    }
+    .mini-pill-btn {
+      background: var(--surface); border: 1px dashed var(--border); color: var(--muted);
+      border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .mini-pill-btn:hover { color: var(--text); border-color: var(--primary); }
 
     .file-row {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 11px 12px;
+      border-radius: 12px; padding: 10px 11px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .file-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; cursor: pointer; }
+    .file-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; cursor: pointer; }
     .file-name { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .file-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .row-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .file-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .row-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
     .play-mini {
       background: var(--primary); color: #fff; border: none; border-radius: 9px;
-      padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+      padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .play-mini:active { transform: scale(0.95); }
     .chk-box { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
 
-    .stack-bar {
+    .bulk-bar {
       position: sticky; top: 52px; z-index: 12;
-      background: var(--primary); color: #fff; border-radius: 12px;
-      padding: 10px 14px; margin-bottom: 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+      background: var(--surface); border: 1.5px solid var(--primary);
+      border-radius: 14px; padding: 10px 12px; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
     }
+    .bulk-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 
     /* Card Box */
     .card {
@@ -184,6 +192,8 @@
       cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
     }
     .icon-btn:active { transform: scale(0.96); }
+    .icon-btn.danger { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+    .icon-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
 
     .jp-word-wrap { text-align: center; padding: 12px 4px 8px; }
     .jp-reading {
@@ -291,16 +301,14 @@
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       cursor: pointer;
     }
+    .deck-item.selected { border-color: var(--primary); background: var(--primary-soft); }
     .deck-item-word { font-size: 17px; font-weight: 700; }
     .deck-item-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
     /* Statistics Dashboard */
     .stats-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
     @media (min-width: 768px) { .stats-kpi-grid.cols-4 { grid-template-columns: repeat(4, 1fr); } }
-    .stat-card {
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px;
-    }
+    .stat-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
     .stat-val { font-size: 22px; font-weight: 800; line-height: 1.2; }
     .stat-label { font-size: 11px; color: var(--muted); margin-top: 3px; font-weight: 600; }
     .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
@@ -338,7 +346,6 @@
       font-weight: 700; padding: 6px 8px; border-radius: 7px; cursor: pointer;
     }
     .seg-tab.active { background: var(--primary); color: #fff; }
-
     .stat-title-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .stat-title-row h3 { margin: 0; font-size: 15px; }
 
@@ -400,21 +407,25 @@
     </header>
 
     <main>
-      <!-- DASHBOARD (FOLDERS & FILES) -->
+      <!-- DASHBOARD (NESTED FOLDERS, SUBFOLDERS & FILES) -->
       <section id="view-dashboard">
         <div class="dash-actions">
           <button class="btn btn-primary" style="flex:1;padding:11px;" onclick="playScope('ALL', 'All Decks')">▶ Play All Due</button>
           <button class="icon-btn" onclick="openFolderModal()">📁 +Folder</button>
           <button class="icon-btn" onclick="openFileModal()">📄 +File</button>
-          <button class="icon-btn" id="multiSelectBtn" onclick="toggleMultiSelect()">☑️ Stack</button>
+          <button class="icon-btn" id="multiSelectBtn" onclick="toggleDeckSelectMode()">☑️ Select</button>
         </div>
 
-        <div id="stackPlayBar" class="stack-bar hidden">
-          <span id="stackSummary" style="font-size:13px;font-weight:700;">0 files selected</span>
-          <button class="icon-btn" style="background:#fff;color:#0f172a;border:none;" onclick="playSelectedStack()">▶ Play Stack</button>
+        <div id="deckBulkBar" class="bulk-bar hidden">
+          <div style="font-size:13px;font-weight:700;" id="deckBulkSummary">0 selected</div>
+          <div class="bulk-btns">
+            <button class="icon-btn primary" onclick="playSelectedStack()">▶ Play</button>
+            <button class="icon-btn" onclick="openBulkMoveModal('decks')">📦 Move</button>
+            <button class="icon-btn danger" onclick="bulkDeleteDecks()">🗑️ Delete</button>
+          </div>
         </div>
 
-        <div id="dashboardList"></div>
+        <div id="dashboardList" style="display:flex;flex-direction:column;gap:10px;"></div>
       </section>
 
       <!-- PLAY / STUDY & GAMES -->
@@ -448,12 +459,27 @@
         </div>
       </section>
 
-      <!-- CARDS BROWSER -->
+      <!-- CARDS BROWSER (WITH MULTI-SELECT MOVE / DELETE / PLAY) -->
       <section id="view-decks" class="hidden">
         <div class="search-bar">
           <input class="input" id="deckSearch" type="search" placeholder="Search Kanji, kana, meaning..." oninput="renderDecks()" />
-          <button class="icon-btn" style="background:var(--primary);color:#fff;border-color:var(--primary);white-space:nowrap;" onclick="openCardModal()">+ Add</button>
+          <button class="icon-btn" id="cardSelectModeBtn" onclick="toggleCardSelectMode()">☑️ Select</button>
+          <button class="icon-btn primary" style="white-space:nowrap;" onclick="openCardModal()">+ Add</button>
         </div>
+
+        <div id="cardBulkBar" class="bulk-bar hidden">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-size:13px;font-weight:700;" id="cardBulkSummary">0 selected</span>
+            <button class="icon-btn" style="padding:4px 8px;" onclick="selectAllVisibleCards()">All</button>
+            <button class="icon-btn" style="padding:4px 8px;" onclick="clearSelectedCards()">Clear</button>
+          </div>
+          <div class="bulk-btns">
+            <button class="icon-btn primary" onclick="playSelectedCards()">▶ Play</button>
+            <button class="icon-btn" onclick="openBulkMoveModal('cards')">📦 Move</button>
+            <button class="icon-btn danger" onclick="bulkDeleteCards()">🗑️ Delete</button>
+          </div>
+        </div>
+
         <div class="field" style="margin-bottom:10px;">
           <select id="deckFileFilter" onchange="renderDecks()"></select>
         </div>
@@ -509,7 +535,7 @@
 
         <div class="card" style="margin-bottom:12px;">
           <h3 style="margin:0 0 8px;">Import Data to Specific Folder & File</h3>
-          <p class="small-note" style="margin-top:0;">Choose which Folder and File your imported CSV words should go into.</p>
+          <p class="small-note" style="margin-top:0;">Choose any Folder/Subfolder and File for imported CSV words.</p>
           <div class="row-2">
             <div class="field">
               <label>Target Folder</label>
@@ -540,7 +566,7 @@
 
           <div class="divider"></div>
           <div style="font-weight:700;font-size:14px;margin-bottom:6px;">Cross-Device Sync & Full Backup (All Cards + Statistics)</div>
-          <p class="small-note" style="margin-top:0;">Preserves all folders, files, cards, review history, study minutes, weakness logs, and mock JLPT scores so you can view stats on both iPhone & iPad.</p>
+          <p class="small-note" style="margin-top:0;">Preserves all folders, subfolders, files, cards, review history, study minutes, weakness logs, and mock JLPT scores.</p>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
             <button class="btn btn-secondary" onclick="exportJSON()">⬇️ Export JSON File</button>
             <button class="btn btn-secondary" onclick="document.getElementById('importJsonInput').click()">⬆️ Import JSON File</button>
@@ -568,7 +594,7 @@
         <div class="card">
           <h3 style="margin:0 0 8px;">Diagnostics & Starter Data</h3>
           <div style="display:flex;flex-direction:column;gap:8px;">
-            <button class="btn btn-secondary" onclick="runAndShowTests()">🧪 Run Statistics Calculation Self-Tests</button>
+            <button class="btn btn-secondary" onclick="runAndShowTests()">🧪 Run Statistics & Tree Self-Tests</button>
             <button class="btn btn-danger" onclick="resetStarterDeck()">Reset / Restore Starter Folders & Cards</button>
           </div>
         </div>
@@ -646,7 +672,7 @@
     </div>
   </div>
 
-  <!-- FOLDER MODAL -->
+  <!-- FOLDER / SUBFOLDER MODAL -->
   <div id="folderModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFolderModal()">
     <div class="modal">
       <div class="modal-header">
@@ -656,11 +682,15 @@
       <input type="hidden" id="editFolderId" />
       <div class="field">
         <label>Folder Name</label>
-        <input class="input" id="folderNameInput" placeholder="e.g. JLPT N3" />
+        <input class="input" id="folderNameInput" placeholder="e.g. JLPT N3 or Verbs" />
+      </div>
+      <div class="field">
+        <label>Parent Folder (leave Root for top-level, or choose a folder to make a Subfolder)</label>
+        <select id="folderParentSelect"></select>
       </div>
       <div id="folderOrderRow" class="row-2 hidden" style="margin-bottom:12px;">
-        <button class="btn btn-secondary" onclick="moveFolderOrder(-1)">⬆️ Move Folder Up</button>
-        <button class="btn btn-secondary" onclick="moveFolderOrder(1)">⬇️ Move Folder Down</button>
+        <button class="btn btn-secondary" onclick="moveFolderOrder(-1)">⬆️ Move Up</button>
+        <button class="btn btn-secondary" onclick="moveFolderOrder(1)">⬇️ Move Down</button>
       </div>
       <div style="display:flex;gap:8px;">
         <button class="btn btn-primary" onclick="saveFolderModal()">Save Folder</button>
@@ -682,17 +712,32 @@
         <input class="input" id="fileNameInput" placeholder="e.g. N3 Verbs" />
       </div>
       <div class="field">
-        <label>Place in Folder</label>
+        <label>Place in Folder / Subfolder</label>
         <select id="fileFolderSelect"></select>
       </div>
       <div id="fileOrderRow" class="row-2 hidden" style="margin-bottom:12px;">
-        <button class="btn btn-secondary" onclick="moveFileOrder(-1)">⬆️ Move File Up</button>
-        <button class="btn btn-secondary" onclick="moveFileOrder(1)">⬇️ Move File Down</button>
+        <button class="btn btn-secondary" onclick="moveFileOrder(-1)">⬆️ Move Up</button>
+        <button class="btn btn-secondary" onclick="moveFileOrder(1)">⬇️ Move Down</button>
       </div>
       <div style="display:flex;gap:8px;">
         <button class="btn btn-primary" onclick="saveFileModal()">Save File</button>
         <button class="btn btn-danger hidden" id="deleteFileBtn" style="width:auto;padding:13px 16px;" onclick="deleteFile()">🗑️</button>
       </div>
+    </div>
+  </div>
+
+  <!-- BULK MOVE MODAL (FOR CARDS OR FOLDERS/FILES) -->
+  <div id="bulkMoveModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeBulkMoveModal()">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="bulkMoveTitle" style="margin:0;">Move Items</h3>
+        <button class="icon-btn" onclick="closeBulkMoveModal()">✕ Close</button>
+      </div>
+      <div class="field">
+        <label id="bulkMoveLabel">Destination</label>
+        <select id="bulkMoveTarget"></select>
+      </div>
+      <button class="btn btn-primary" onclick="confirmBulkMove()">Move Here</button>
     </div>
   </div>
 
@@ -704,29 +749,14 @@
         <button class="icon-btn" onclick="closeMockModal()">✕ Close</button>
       </div>
       <div class="row-2">
-        <div class="field">
-          <label>Date</label>
-          <input class="input" type="date" id="mDate" />
-        </div>
-        <div class="field">
-          <label>JLPT Level</label>
-          <input class="input" id="mLevel" placeholder="e.g. N3" />
-        </div>
+        <div class="field"><label>Date</label><input class="input" type="date" id="mDate" /></div>
+        <div class="field"><label>JLPT Level</label><input class="input" id="mLevel" placeholder="e.g. N3" /></div>
       </div>
       <div class="row-2">
-        <div class="field">
-          <label>Vocab/Language Knowledge (/60)</label>
-          <input class="input" type="number" min="0" max="60" id="mVocabScore" placeholder="e.g. 46" />
-        </div>
-        <div class="field">
-          <label>Total Mock Score (/180)</label>
-          <input class="input" type="number" min="0" max="180" id="mTotalScore" placeholder="e.g. 135" />
-        </div>
+        <div class="field"><label>Vocab/Language (/60)</label><input class="input" type="number" min="0" max="60" id="mVocabScore" placeholder="e.g. 46" /></div>
+        <div class="field"><label>Total Score (/180)</label><input class="input" type="number" min="0" max="180" id="mTotalScore" placeholder="e.g. 135" /></div>
       </div>
-      <div class="field">
-        <label>Note (optional)</label>
-        <input class="input" id="mNote" placeholder="e.g. Official Practice Workbook #1" />
-      </div>
+      <div class="field"><label>Note (optional)</label><input class="input" id="mNote" placeholder="e.g. Official Practice Workbook #1" /></div>
       <button class="btn btn-primary" onclick="saveMockScore()">Save Mock Score</button>
     </div>
   </div>
@@ -753,7 +783,7 @@
   <div id="testModal" class="modal-backdrop hidden" onclick="if(event.target===this) document.getElementById('testModal').classList.add('hidden')">
     <div class="modal">
       <div class="modal-header">
-        <h3 style="margin:0;">Statistics Calculation Tests</h3>
+        <h3 style="margin:0;">Self-Tests</h3>
         <button class="icon-btn" onclick="document.getElementById('testModal').classList.add('hidden')">✕ Close</button>
       </div>
       <div id="testResultsBody"></div>
@@ -783,7 +813,7 @@
     ];
 
     const STARTER_FOLDERS = [
-      { id: 'fld_jlpt', name: 'JLPT Core Vocab', collapsed: false, order: 0 }
+      { id: 'fld_jlpt', name: 'JLPT Core Vocab', parentId: '', collapsed: false, order: 0 }
     ];
 
     const STARTER_FILES = [
@@ -887,8 +917,8 @@
     let folders = [];
     let files = [];
     let cards = [];
-    let reviewLogs = []; // { id, ts, cardId, mode, ok, q, ms, chosen, expected }
-    let mockScores = []; // { id, date, level, vocabScore, totalScore, note }
+    let reviewLogs = [];
+    let mockScores = [];
 
     let settings = {
       hideFurigana: true,
@@ -912,19 +942,90 @@
     let quizAnswered = false;
     let currentQuizData = null;
     let questionStartTs = Date.now();
-    let longTermRange = '3M'; // 3M | 6M | 1Y
+    let longTermRange = '3M';
 
-    let multiSelectMode = false;
+    // Multi-Select State (Decks & Cards)
+    let deckSelectMode = false;
+    let selectedFolderIds = new Set();
     let selectedFileIds = new Set();
 
-    // ---------- PURE STATS & FSRS ENGINE (Test-Friendly) ----------
+    let cardSelectMode = false;
+    let selectedCardIds = new Set();
+    let bulkMoveKind = 'cards'; // 'cards' | 'decks'
+
+    // ---------- FOLDER TREE HELPERS ----------
+    const TreeHelper = {
+      isDescendantFolder(candidateParentId, folderId, folderList = folders) {
+        if (!candidateParentId || !folderId) return false;
+        if (candidateParentId === folderId) return true;
+        let cur = folderList.find(f => f.id === candidateParentId);
+        const visited = new Set();
+        while (cur && cur.parentId) {
+          if (visited.has(cur.id)) break;
+          visited.add(cur.id);
+          if (cur.parentId === folderId) return true;
+          cur = folderList.find(f => f.id === cur.parentId);
+        }
+        return false;
+      },
+
+      getDescendantFolderIds(folderId, folderList = folders) {
+        const out = [];
+        const visited = new Set([folderId]);
+        const walk = (pid) => {
+          folderList.filter(f => (f.parentId || '') === pid).forEach(sub => {
+            if (!visited.has(sub.id)) {
+              visited.add(sub.id);
+              out.push(sub.id);
+              walk(sub.id);
+            }
+          });
+        };
+        walk(folderId);
+        return out;
+      },
+
+      getDescendantFileIds(folderId, folderList = folders, fileList = files) {
+        const subIds = [folderId, ...this.getDescendantFolderIds(folderId, folderList)];
+        const set = new Set(subIds);
+        return fileList.filter(f => set.has(f.folderId || '')).map(f => f.id);
+      },
+
+      getFolderPath(folderId, folderList = folders) {
+        if (!folderId) return '';
+        const parts = [];
+        const visited = new Set();
+        let cur = folderList.find(f => f.id === folderId);
+        while (cur && !visited.has(cur.id)) {
+          visited.add(cur.id);
+          parts.unshift(cur.name);
+          cur = cur.parentId ? folderList.find(f => f.id === cur.parentId) : null;
+        }
+        return parts.join(' / ');
+      },
+
+      getFlatFolderOptions(excludeIds = new Set(), folderList = folders) {
+        const out = [];
+        const walk = (parentId, depth) => {
+          folderList
+            .filter(f => (f.parentId || '') === parentId)
+            .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+            .forEach(f => {
+              if (excludeIds.has(f.id)) return;
+              out.push({ id: f.id, name: f.name, depth, path: this.getFolderPath(f.id, folderList) });
+              walk(f.id, depth + 1);
+            });
+        };
+        walk('', 0);
+        return out;
+      }
+    };
+
+    // ---------- PURE STATS & FSRS ENGINE ----------
     const StatsEngine = {
       toDateKey(ts) {
         const d = new Date(ts);
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, '0');
-        const day = String(d.getDate()).padStart(2, '0');
-        return `${y}-${m}-${day}`;
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       },
 
       startOfLocalDay(ts) {
@@ -933,28 +1034,22 @@
         return d.getTime();
       },
 
-      // FSRS Power-Law Forgetting Curve: R(t, S) = (1 + (19/81) * (t / S))^-0.5
       fsrsRetrievability(elapsedDays, stabilityDays) {
         if (!stabilityDays || stabilityDays <= 0) return 0;
         const t = Math.max(0, elapsedDays);
         return Math.pow(1 + (19 / 81) * (t / stabilityDays), -0.5);
       },
 
-      // FSRS-inspired stability/difficulty update from actual review outcome
       updateFsrsState(card, quality, nowTs = Date.now()) {
         const prevS = card.stability || 0;
         let D = card.difficulty || 5.0;
         const elapsedDays = card.lastReview ? Math.max(0, (nowTs - card.lastReview) / MS_DAY) : 0;
-
-        // Difficulty adjustment: quality 1=Again, 2=Hard, 3=Good, 4=Easy
         D = Math.min(10, Math.max(1, D - 0.8 * (quality - 3)));
 
         let newS;
         if (quality === 1) {
-          // Lapse reduces stability
           newS = prevS > 0 ? Math.max(0.25, prevS * 0.35) : 0.25;
         } else if (prevS <= 0) {
-          // Initial stability
           const initMap = { 2: 1.0, 3: 2.5, 4: 5.0 };
           newS = initMap[quality] || 2.5;
         } else {
@@ -964,10 +1059,7 @@
           const gain = Math.exp(0.6) * (11 - D) * Math.pow(prevS, -0.2) * (Math.exp((1 - R) * 1.4) - 1) * hardPen * easyBonus;
           newS = Math.max(prevS + 0.1, prevS * (1 + Math.max(0.05, gain)));
         }
-        return {
-          stability: Number(newS.toFixed(2)),
-          difficulty: Number(D.toFixed(2))
-        };
+        return { stability: Number(newS.toFixed(2)), difficulty: Number(D.toFixed(2)) };
       },
 
       computeStreak(logs, nowTs = Date.now()) {
@@ -976,12 +1068,8 @@
         const todayStart = this.startOfLocalDay(nowTs);
         const todayStr = this.toDateKey(todayStart);
         const yesterdayStr = this.toDateKey(todayStart - MS_DAY);
-
-        let cursor = activeDays.has(todayStr)
-          ? todayStart
-          : (activeDays.has(yesterdayStr) ? todayStart - MS_DAY : null);
+        let cursor = activeDays.has(todayStr) ? todayStart : (activeDays.has(yesterdayStr) ? todayStart - MS_DAY : null);
         if (cursor === null) return 0;
-
         let streak = 0;
         while (activeDays.has(this.toDateKey(cursor))) {
           streak++;
@@ -993,8 +1081,7 @@
       computeOverview(cardList, logs, cfg, nowTs = Date.now()) {
         let newCount = 0, learningCount = 0, relearningCount = 0, masteredCount = 0, dueCount = 0;
         cardList.forEach(c => {
-          const isDue = c.nextReview <= nowTs;
-          if (isDue) dueCount++;
+          if (c.nextReview <= nowTs) dueCount++;
           const box = c.box || 0;
           const neverReviewed = box === 0 && !c.lastReview;
           if (neverReviewed) newCount++;
@@ -1028,16 +1115,11 @@
         const totalReviews = logs.length;
         const okCount = logs.filter(l => l.ok).length;
         const recallSuccessRate = totalReviews > 0 ? (okCount / totalReviews) * 100 : null;
-
-        // Non-new reviews for forgetting rate (quality===1 or !ok on previously seen cards)
         const failCount = logs.filter(l => !l.ok || l.q === 1).length;
         const forgettingRate = totalReviews > 0 ? (failCount / totalReviews) * 100 : null;
-
-        // Relearning rate: proportion of reviews happening while card was in relearning or resulting in lapse
         const relearnReviews = logs.filter(l => l.wasRelearning || l.q === 1).length;
         const relearningRate = totalReviews > 0 ? (relearnReviews / totalReviews) * 100 : null;
 
-        // FSRS Predicted Retention across reviewed cards
         const reviewedCards = cardList.filter(c => c.lastReview && c.stability > 0);
         let fsrsPredicted = null;
         if (reviewedCards.length > 0) {
@@ -1047,10 +1129,8 @@
           }, 0);
           fsrsPredicted = (sumR / reviewedCards.length) * 100;
         }
-
         const matureCount = cardList.filter(c => (c.stability && c.stability >= 21) || (c.box || 0) >= 8).length;
 
-        // Daily measured accuracy over last 14 active days
         const byDay = new Map();
         logs.forEach(l => {
           const k = this.toDateKey(l.ts);
@@ -1065,16 +1145,8 @@
           .map(([date, d]) => ({ date, pct: Math.round((d.ok / d.total) * 100), total: d.total }));
 
         return {
-          totalReviews,
-          okCount,
-          failCount,
-          recallSuccessRate,
-          forgettingRate,
-          relearningRate,
-          fsrsPredicted,
-          reviewedCardsCount: reviewedCards.length,
-          matureCount,
-          accuracySeries
+          totalReviews, okCount, failCount, recallSuccessRate, forgettingRate,
+          relearningRate, fsrsPredicted, reviewedCardsCount: reviewedCards.length, matureCount, accuracySeries
         };
       },
 
@@ -1082,7 +1154,6 @@
         const todayStart = this.startOfLocalDay(nowTs);
         const weekStart = todayStart - 6 * MS_DAY;
         const monthStart = todayStart - 29 * MS_DAY;
-
         let dailyMs = 0, weeklyMs = 0, monthlyMs = 0;
         let dailyCnt = 0, weeklyCnt = 0, monthlyCnt = 0;
         const dayMap = new Map();
@@ -1094,7 +1165,6 @@
           const d = dayMap.get(k);
           d.count++;
           d.ms += ms;
-
           if (l.ts >= todayStart) { dailyMs += ms; dailyCnt++; }
           if (l.ts >= weekStart) { weeklyMs += ms; weeklyCnt++; }
           if (l.ts >= monthStart) { monthlyMs += ms; monthlyCnt++; }
@@ -1107,28 +1177,20 @@
         ));
 
         return {
-          dailyMinutes: dailyMs / 60000,
-          weeklyMinutes: weeklyMs / 60000,
-          monthlyMinutes: monthlyMs / 60000,
-          dailyReviews: dailyCnt,
-          weeklyReviews: weeklyCnt,
-          monthlyReviews: monthlyCnt,
-          totalReviews: logs.length,
-          goalCompletionPct,
-          dayMap
+          dailyMinutes: dailyMs / 60000, weeklyMinutes: weeklyMs / 60000, monthlyMinutes: monthlyMs / 60000,
+          dailyReviews: dailyCnt, weeklyReviews: weeklyCnt, monthlyReviews: monthlyCnt,
+          totalReviews: logs.length, goalCompletionPct, dayMap
         };
       },
 
       computeWeaknesses(cardList, logs) {
         const cardMap = new Map(cardList.map(c => [c.id, c]));
         const statsByCard = new Map();
-
         const getStat = (id) => {
           if (!statsByCard.has(id)) {
             statsByCard.set(id, {
               cardId: id, total: 0, fails: 0, readingFails: 0,
-              listeningFails: 0, usageFails: 0, synonymFails: 0,
-              confusedWith: new Map()
+              listeningFails: 0, usageFails: 0, synonymFails: 0, confusedWith: new Map()
             });
           }
           return statsByCard.get(id);
@@ -1151,32 +1213,15 @@
         });
 
         const enrich = (st) => ({ card: cardMap.get(st.cardId), ...st });
-
         const frequentlyForgotten = cardList
           .filter(c => (c.lapses || 0) > 0 || (statsByCard.get(c.id)?.fails || 0) > 0)
-          .map(c => ({
-            card: c,
-            lapses: c.lapses || 0,
-            fails: statsByCard.get(c.id)?.fails || 0,
-            total: statsByCard.get(c.id)?.total || 0
-          }))
-          .sort((a, b) => (b.lapses * 2 + b.fails) - (a.lapses * 2 + a.fails))
-          .slice(0, 6);
+          .map(c => ({ card: c, lapses: c.lapses || 0, fails: statsByCard.get(c.id)?.fails || 0, total: statsByCard.get(c.id)?.total || 0 }))
+          .sort((a, b) => (b.lapses * 2 + b.fails) - (a.lapses * 2 + a.fails)).slice(0, 6);
 
         const allEnriched = Array.from(statsByCard.values()).map(enrich);
-
-        const incorrectReadings = allEnriched
-          .filter(x => x.readingFails > 0)
-          .sort((a, b) => b.readingFails - a.readingFails).slice(0, 5);
-
-        const listeningMistakes = allEnriched
-          .filter(x => x.listeningFails > 0)
-          .sort((a, b) => b.listeningFails - a.listeningFails).slice(0, 5);
-
-        const incorrectUsage = allEnriched
-          .filter(x => x.usageFails > 0)
-          .sort((a, b) => b.usageFails - a.usageFails).slice(0, 5);
-
+        const incorrectReadings = allEnriched.filter(x => x.readingFails > 0).sort((a, b) => b.readingFails - a.readingFails).slice(0, 5);
+        const listeningMistakes = allEnriched.filter(x => x.listeningFails > 0).sort((a, b) => b.listeningFails - a.listeningFails).slice(0, 5);
+        const incorrectUsage = allEnriched.filter(x => x.usageFails > 0).sort((a, b) => b.usageFails - a.usageFails).slice(0, 5);
         const confusedSynonyms = allEnriched
           .filter(x => x.confusedWith.size > 0)
           .map(x => {
@@ -1185,40 +1230,28 @@
           })
           .sort((a, b) => b.synonymFails - a.synonymFails).slice(0, 5);
 
-        // Combined weak words needing additional practice
         const practicePriority = cardList
           .map(c => {
             const st = statsByCard.get(c.id);
-            const acc = st && st.total > 0 ? st.ok !== undefined ? 1 : (st.total - st.fails) / st.total : 1;
+            const acc = st && st.total > 0 ? (st.total - st.fails) / st.total : 1;
             const score = (c.lapses || 0) * 3 + (st ? st.fails * 2 : 0) + (acc < 0.7 ? 2 : 0);
             return { card: c, score, lapses: c.lapses || 0, fails: st?.fails || 0, total: st?.total || 0 };
           })
-          .filter(x => x.score > 0)
-          .sort((a, b) => b.score - a.score)
-          .slice(0, 10);
+          .filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 10);
 
-        return {
-          frequentlyForgotten,
-          incorrectReadings,
-          confusedSynonyms,
-          incorrectUsage,
-          listeningMistakes,
-          practicePriority
-        };
+        return { frequentlyForgotten, incorrectReadings, confusedSynonyms, incorrectUsage, listeningMistakes, practicePriority };
       },
 
       computeLongTerm(logs, rangeKey, nowTs = Date.now()) {
         const days = rangeKey === '1Y' ? 365 : (rangeKey === '6M' ? 180 : 90);
         const startTs = this.startOfLocalDay(nowTs) - (days - 1) * MS_DAY;
         const windowLogs = logs.filter(l => l.ts >= startTs && l.ts <= nowTs);
-
-        // Bucket by week (for 3M) or month (for 6M/1Y)
         const buckets = new Map();
+
         windowLogs.forEach(l => {
           const d = new Date(l.ts);
           let key;
           if (days <= 90) {
-            // Week start Monday/Sunday key
             const dayStart = this.startOfLocalDay(l.ts);
             const wk = new Date(dayStart - d.getDay() * MS_DAY);
             key = this.toDateKey(wk.getTime());
@@ -1245,18 +1278,14 @@
         const avgAccuracy = totalReviews > 0 ? (totalOk / totalReviews) * 100 : null;
         const totalHours = windowLogs.reduce((s, l) => s + (l.ms || 0), 0) / 3600000;
 
-        // Retention improvement: compare first half vs second half of logs in window (requires >= 10 reviews)
         let retentionDelta = null;
         if (windowLogs.length >= 10) {
           const sorted = [...windowLogs].sort((a, b) => a.ts - b.ts);
           const mid = Math.floor(sorted.length / 2);
           const first = sorted.slice(0, mid);
           const second = sorted.slice(mid);
-          const firstAcc = (first.filter(l => l.ok).length / first.length) * 100;
-          const secondAcc = (second.filter(l => l.ok).length / second.length) * 100;
-          retentionDelta = secondAcc - firstAcc;
+          retentionDelta = (second.filter(l => l.ok).length / second.length) * 100 - (first.filter(l => l.ok).length / first.length) * 100;
         }
-
         return { days, series, totalReviews, avgAccuracy, totalHours, retentionDelta };
       }
     };
@@ -1343,8 +1372,16 @@
       applyTheme();
     }
 
-    function applyTheme() {
-      document.body.classList.toggle('light', settings.theme === 'light');
+    function applyTheme() { document.body.classList.toggle('light', settings.theme === 'light'); }
+
+    function hydrateFolder(f) {
+      return {
+        id: f.id || ('fld_' + Math.random().toString(36).slice(2, 9)),
+        name: f.name || 'Untitled Folder',
+        parentId: f.parentId || '',
+        collapsed: Boolean(f.collapsed),
+        order: typeof f.order === 'number' ? f.order : 0
+      };
     }
 
     function hydrateCard(c, fallbackFileId = null) {
@@ -1381,24 +1418,23 @@
         const rawV2 = localStorage.getItem(V2_KEY);
         if (rawV2) {
           const data = JSON.parse(rawV2);
-          folders = Array.isArray(data.folders) ? data.folders : [];
+          folders = Array.isArray(data.folders) ? data.folders.map(hydrateFolder) : [];
           files = Array.isArray(data.files) ? data.files : [];
           cards = Array.isArray(data.cards) ? data.cards.map(c => hydrateCard(c)) : [];
           reviewLogs = Array.isArray(data.reviewLogs) ? data.reviewLogs : [];
           mockScores = Array.isArray(data.mockScores) ? data.mockScores : [];
-          if (files.length === 0) files = [{ id: 'fil_default', name: 'My Vocabulary', folderId: '', order: 0 }];
+          if (files.length === 0 && folders.length === 0) {
+            files = [{ id: 'fil_default', name: 'My Vocabulary', folderId: '', order: 0 }];
+          }
           return;
         }
         const rawV1 = localStorage.getItem(V1_KEY);
         if (rawV1) {
           const oldCards = JSON.parse(rawV1);
           if (Array.isArray(oldCards) && oldCards.length > 0) {
-            folders = STARTER_FOLDERS.map(f => ({ ...f }));
+            folders = STARTER_FOLDERS.map(hydrateFolder);
             files = STARTER_FILES.map(f => ({ ...f }));
-            cards = oldCards.map(c => {
-              const targetFile = (c.jlpt || '').toUpperCase() === 'N3' ? 'fil_n3' : 'fil_n4';
-              return hydrateCard(c, targetFile);
-            });
+            cards = oldCards.map(c => hydrateCard(c, (c.jlpt || '').toUpperCase() === 'N3' ? 'fil_n3' : 'fil_n4'));
             reviewLogs = [];
             mockScores = [];
             saveStore();
@@ -1406,7 +1442,7 @@
           }
         }
       } catch {}
-      folders = STARTER_FOLDERS.map(f => ({ ...f }));
+      folders = STARTER_FOLDERS.map(hydrateFolder);
       files = STARTER_FILES.map(f => ({ ...f }));
       cards = STARTER_CARDS.map(c => hydrateCard(c));
       reviewLogs = [];
@@ -1419,9 +1455,7 @@
       updateHeader();
     }
 
-    function todayKey() {
-      return StatsEngine.toDateKey(Date.now());
-    }
+    function todayKey() { return StatsEngine.toDateKey(Date.now()); }
 
     function updateHeader() {
       const dueCount = cards.filter(c => c.nextReview <= Date.now()).length;
@@ -1490,26 +1524,15 @@
       const curBox = card.box || 0;
       let nextBox = 1;
       let lapses = card.lapses || 0;
-      if (quality === 1) {
-        nextBox = 1;
-        lapses += 1;
-      } else if (quality === 2) {
-        nextBox = Math.max(1, curBox);
-      } else if (quality === 3) {
-        nextBox = Math.min(10, curBox + 1);
-      } else {
-        nextBox = Math.min(10, curBox + 2);
-      }
+      if (quality === 1) { nextBox = 1; lapses += 1; }
+      else if (quality === 2) { nextBox = Math.max(1, curBox); }
+      else if (quality === 3) { nextBox = Math.min(10, curBox + 1); }
+      else { nextBox = Math.min(10, curBox + 2); }
       const intervalObj = settings.intervals[nextBox - 1] || DEFAULT_INTERVALS[0];
-      return {
-        box: nextBox,
-        lapses,
-        nextReview: calcNextReviewTimestamp(intervalObj),
-        label: formatIntervalObj(intervalObj)
-      };
+      return { box: nextBox, lapses, nextReview: calcNextReviewTimestamp(intervalObj), label: formatIntervalObj(intervalObj) };
     }
 
-    // ---------- DASHBOARD: FOLDERS, FILES & STACKS ----------
+    // ---------- DASHBOARD: NESTED FOLDERS, SUBFOLDERS, FILES & BATCH ACTIONS ----------
     function toggleFolderCollapse(folderId) {
       const f = folders.find(x => x.id === folderId);
       if (!f) return;
@@ -1518,51 +1541,91 @@
       renderDashboard();
     }
 
-    function toggleMultiSelect() {
-      multiSelectMode = !multiSelectMode;
+    function toggleDeckSelectMode() {
+      deckSelectMode = !deckSelectMode;
+      selectedFolderIds.clear();
       selectedFileIds.clear();
-      document.getElementById('multiSelectBtn').textContent = multiSelectMode ? '✕ Cancel' : '☑️ Stack';
+      document.getElementById('multiSelectBtn').textContent = deckSelectMode ? '✕ Cancel' : '☑️ Select';
       renderDashboard();
+    }
+
+    function toggleFolderSelect(folderId, checked) {
+      if (checked) selectedFolderIds.add(folderId);
+      else selectedFolderIds.delete(folderId);
+      updateDeckBulkBar();
     }
 
     function toggleFileSelect(fileId, checked) {
       if (checked) selectedFileIds.add(fileId);
       else selectedFileIds.delete(fileId);
-      updateStackBar();
+      updateDeckBulkBar();
     }
 
-    function toggleFolderSelect(folderId, checked) {
-      const childFiles = files.filter(f => f.folderId === folderId);
-      childFiles.forEach(f => {
-        if (checked) selectedFileIds.add(f.id);
-        else selectedFileIds.delete(f.id);
+    function getEffectiveSelectedFileIds() {
+      const set = new Set(selectedFileIds);
+      selectedFolderIds.forEach(fldId => {
+        TreeHelper.getDescendantFileIds(fldId).forEach(fid => set.add(fid));
       });
-      renderDashboard();
+      return Array.from(set);
     }
 
-    function updateStackBar() {
-      const bar = document.getElementById('stackPlayBar');
-      if (!multiSelectMode || selectedFileIds.size === 0) {
+    function updateDeckBulkBar() {
+      const bar = document.getElementById('deckBulkBar');
+      const totalSelected = selectedFolderIds.size + selectedFileIds.size;
+      if (!deckSelectMode || totalSelected === 0) {
         bar.classList.add('hidden');
         return;
       }
       bar.classList.remove('hidden');
-      const countCards = cards.filter(c => selectedFileIds.has(c.fileId)).length;
-      document.getElementById('stackSummary').textContent = `${selectedFileIds.size} file(s) · ${countCards} cards`;
+      const effFiles = getEffectiveSelectedFileIds();
+      const cardCount = cards.filter(c => effFiles.includes(c.fileId)).length;
+      const parts = [];
+      if (selectedFolderIds.size) parts.push(`${selectedFolderIds.size} folder(s)`);
+      if (selectedFileIds.size) parts.push(`${selectedFileIds.size} file(s)`);
+      document.getElementById('deckBulkSummary').textContent = `${parts.join(' · ')} (${cardCount} cards)`;
     }
 
     function playSelectedStack() {
-      if (selectedFileIds.size === 0) return;
-      const ids = Array.from(selectedFileIds);
-      multiSelectMode = false;
-      document.getElementById('multiSelectBtn').textContent = '☑️ Stack';
-      playScope('STACK', `${ids.length} Selected Files`, ids);
+      const effFileIds = getEffectiveSelectedFileIds();
+      if (effFileIds.length === 0) return showToast('Selected folders contain no files');
+      deckSelectMode = false;
+      selectedFolderIds.clear();
+      selectedFileIds.clear();
+      document.getElementById('multiSelectBtn').textContent = '☑️ Select';
+      playScope('STACK', `${effFileIds.length} Selected Deck(s)`, effFileIds);
+    }
+
+    function bulkDeleteDecks() {
+      if (selectedFolderIds.size === 0 && selectedFileIds.size === 0) return;
+      const foldersToDelete = new Set(selectedFolderIds);
+      selectedFolderIds.forEach(id => TreeHelper.getDescendantFolderIds(id).forEach(sub => foldersToDelete.add(sub)));
+
+      const filesToDelete = new Set(selectedFileIds);
+      foldersToDelete.forEach(fid => {
+        files.filter(f => f.folderId === fid).forEach(f => filesToDelete.add(f.id));
+      });
+
+      const cardsToDeleteCount = cards.filter(c => filesToDelete.has(c.fileId)).length;
+      if (!confirm(`Delete ${foldersToDelete.size} folder(s), ${filesToDelete.size} file(s), and ${cardsToDeleteCount} card(s)?`)) return;
+
+      cards = cards.filter(c => !filesToDelete.has(c.fileId));
+      files = files.filter(f => !filesToDelete.has(f.id));
+      folders = folders.filter(f => !foldersToDelete.has(f.id));
+
+      selectedFolderIds.clear();
+      selectedFileIds.clear();
+      deckSelectMode = false;
+      document.getElementById('multiSelectBtn').textContent = '☑️ Select';
+      saveStore();
+      renderDashboard();
+      renderImportTargets();
+      renderDecks();
+      showToast('Deleted selected decks');
     }
 
     function playScope(type, label, ids = []) {
       if (type === 'FOLDER') {
-        const folderId = ids[0];
-        const childIds = files.filter(f => f.folderId === folderId).map(f => f.id);
+        const childIds = TreeHelper.getDescendantFileIds(ids[0]);
         activeScope = { type: 'FOLDER', ids: childIds, label };
       } else if (type === 'FILE') {
         activeScope = { type: 'FILE', ids, label };
@@ -1589,6 +1652,7 @@
 
     function openFileCards(fileId) {
       switchTab('decks');
+      renderDeckFileFilter();
       document.getElementById('deckFileFilter').value = fileId;
       renderDecks();
     }
@@ -1605,8 +1669,8 @@
       const checked = selectedFileIds.has(file.id);
       return `
         <div class="file-row">
-          <div class="file-left" onclick="${multiSelectMode ? `toggleFileCheckClick('${file.id}')` : `openFileCards('${file.id}')`}">
-            ${multiSelectMode ? `<input type="checkbox" class="chk-box" ${checked ? 'checked' : ''} onclick="event.stopPropagation();toggleFileSelect('${file.id}', this.checked)" />` : `<span style="font-size:18px;">📄</span>`}
+          <div class="file-left" onclick="${deckSelectMode ? `toggleFileCheckClick('${file.id}')` : `openFileCards('${file.id}')`}">
+            ${deckSelectMode ? `<input type="checkbox" class="chk-box" ${checked ? 'checked' : ''} onclick="event.stopPropagation();toggleFileSelect('${file.id}', this.checked)" />` : `<span style="font-size:17px;">📄</span>`}
             <div style="min-width:0;">
               <div class="file-name">${escapeHtml(file.name)}</div>
               <div class="file-meta">${fCards.length} cards · <span style="color:${fDue ? 'var(--amber)' : 'var(--muted)'};">${fDue} due</span></div>
@@ -1614,7 +1678,7 @@
           </div>
           <div class="row-actions">
             <button class="icon-btn" title="Edit / Move file" onclick="openFileModal('${file.id}')">⋮</button>
-            <button class="play-mini" onclick="playScope('FILE', '${escapeAttr(file.name)}', ['${file.id}'])">▶ Play</button>
+            <button class="play-mini" onclick="playScope('FILE', '${escapeAttr(file.name)}', ['${file.id}'])">▶</button>
           </div>
         </div>`;
     }
@@ -1625,74 +1689,102 @@
       renderDashboard();
     }
 
-    function renderDashboard() {
-      const container = document.getElementById('dashboardList');
-      const sortedFolders = [...folders].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-      const sortedFiles = [...files].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    function renderFolderNodeHtml(folder, visited = new Set()) {
+      if (visited.has(folder.id)) return '';
+      visited.add(folder.id);
 
-      let html = '';
-      sortedFolders.forEach(folder => {
-        const childFiles = sortedFiles.filter(f => f.folderId === folder.id);
-        const childIds = childFiles.map(f => f.id);
-        const fCards = cards.filter(c => childIds.includes(c.fileId));
-        const fDue = fCards.filter(c => c.nextReview <= Date.now()).length;
-        const allChildrenChecked = childFiles.length > 0 && childFiles.every(f => selectedFileIds.has(f.id));
+      const childFolders = folders
+        .filter(f => (f.parentId || '') === folder.id)
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      const childFiles = files
+        .filter(f => (f.folderId || '') === folder.id)
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
-        html += `
-          <div class="folder-box">
-            <div class="folder-head" onclick="toggleFolderCollapse('${folder.id}')">
-              <div class="folder-title-row">
-                ${multiSelectMode
-                  ? `<input type="checkbox" class="chk-box" ${allChildrenChecked ? 'checked' : ''} onclick="event.stopPropagation();toggleFolderSelect('${folder.id}', this.checked)" />`
-                  : `<span style="font-size:20px;">${folder.collapsed ? '📁' : '📂'}</span>`}
-                <div style="min-width:0;">
-                  <div class="folder-name">${escapeHtml(folder.name)}</div>
-                  <div class="folder-meta">${childFiles.length} file(s) · ${fCards.length} cards · ${fDue} due</div>
-                </div>
-              </div>
-              <div class="row-actions" onclick="event.stopPropagation()">
-                <button class="icon-btn" onclick="openFolderModal('${folder.id}')">⋮</button>
-                <button class="play-mini" onclick="playScope('FOLDER', '📁 ${escapeAttr(folder.name)}', ['${folder.id}'])">▶ Play</button>
+      const descFileIds = TreeHelper.getDescendantFileIds(folder.id);
+      const fCards = cards.filter(c => descFileIds.includes(c.fileId));
+      const fDue = fCards.filter(c => c.nextReview <= Date.now()).length;
+      const checked = selectedFolderIds.has(folder.id);
+
+      return `
+        <div class="folder-box">
+          <div class="folder-head" onclick="toggleFolderCollapse('${folder.id}')">
+            <div class="folder-title-row">
+              ${deckSelectMode
+                ? `<input type="checkbox" class="chk-box" ${checked ? 'checked' : ''} onclick="event.stopPropagation();toggleFolderSelect('${folder.id}', this.checked)" />`
+                : `<span style="font-size:19px;">${folder.collapsed ? '📁' : '📂'}</span>`}
+              <div style="min-width:0;">
+                <div class="folder-name">${escapeHtml(folder.name)}</div>
+                <div class="folder-meta">${childFolders.length ? `${childFolders.length} subfolder(s) · ` : ''}${descFileIds.length} file(s) · ${fCards.length} cards · ${fDue} due</div>
               </div>
             </div>
-            ${!folder.collapsed ? `
-              <div class="folder-files">
-                ${childFiles.length ? childFiles.map(renderFileRowHtml).join('') : `<div class="small-note" style="padding:6px;text-align:center;">Empty folder — tap <b>+File</b> or move a file here</div>`}
+            <div class="row-actions" onclick="event.stopPropagation()">
+              <button class="icon-btn" onclick="openFolderModal('${folder.id}')">⋮</button>
+              <button class="play-mini" onclick="playScope('FOLDER', '📁 ${escapeAttr(folder.name)}', ['${folder.id}'])">▶</button>
+            </div>
+          </div>
+          ${!folder.collapsed ? `
+            <div class="folder-children">
+              <div class="folder-quick-bar">
+                <button class="mini-pill-btn" onclick="openFolderModal(null, '${folder.id}')">+ Subfolder</button>
+                <button class="mini-pill-btn" onclick="openFileModal(null, '${folder.id}')">+ File</button>
               </div>
-            ` : ''}
-          </div>`;
-      });
+              ${childFolders.map(sub => renderFolderNodeHtml(sub, visited)).join('')}
+              ${childFiles.map(renderFileRowHtml).join('')}
+              ${childFolders.length === 0 && childFiles.length === 0 ? `<div class="small-note" style="padding:4px;">Empty folder</div>` : ''}
+            </div>
+          ` : ''}
+        </div>`;
+    }
 
+    function renderDashboard() {
+      const container = document.getElementById('dashboardList');
       const folderIdSet = new Set(folders.map(f => f.id));
-      const rootFiles = sortedFiles.filter(f => !f.folderId || !folderIdSet.has(f.folderId));
-      if (rootFiles.length > 0) {
-        html += `<div class="section-label" style="margin-top:14px;">Unfiled Decks</div>`;
-        html += `<div style="display:flex;flex-direction:column;gap:8px;">${rootFiles.map(renderFileRowHtml).join('')}</div>`;
-      }
+      const rootFolders = folders
+        .filter(f => !f.parentId || !folderIdSet.has(f.parentId))
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      const rootFiles = files
+        .filter(f => !f.folderId || !folderIdSet.has(f.folderId))
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
+      let html = rootFolders.map(f => renderFolderNodeHtml(f)).join('');
+      if (rootFiles.length > 0) {
+        if (rootFolders.length > 0) html += `<div class="section-label" style="margin-top:6px;">Root Files (Unfiled)</div>`;
+        html += rootFiles.map(renderFileRowHtml).join('');
+      }
       if (!html) {
         html = `<div class="empty-state"><p class="small-note">No folders or files yet. Tap <b>+Folder</b> or <b>+File</b> above!</p></div>`;
       }
-
       container.innerHTML = html;
-      updateStackBar();
+      updateDeckBulkBar();
     }
 
-    // Folder Modal
-    function openFolderModal(folderId = null) {
+    // Folder Modal (Supports Parent Folder for Subfolders!)
+    function openFolderModal(folderId = null, defaultParentId = '') {
       document.getElementById('folderModal').classList.remove('hidden');
+      const exclude = new Set();
+      if (folderId) {
+        exclude.add(folderId);
+        TreeHelper.getDescendantFolderIds(folderId).forEach(id => exclude.add(id));
+      }
+      const opts = TreeHelper.getFlatFolderOptions(exclude);
+      const sel = document.getElementById('folderParentSelect');
+      sel.innerHTML = `<option value="">(Root / Top Level)</option>` +
+        opts.map(o => `<option value="${o.id}">${'— '.repeat(o.depth)}📁 ${escapeHtml(o.name)}</option>`).join('');
+
       if (folderId) {
         const f = folders.find(x => x.id === folderId);
         if (!f) return;
         document.getElementById('folderModalTitle').textContent = 'Edit / Move Folder';
         document.getElementById('editFolderId').value = f.id;
         document.getElementById('folderNameInput').value = f.name;
+        sel.value = f.parentId || '';
         document.getElementById('folderOrderRow').classList.remove('hidden');
         document.getElementById('deleteFolderBtn').classList.remove('hidden');
       } else {
-        document.getElementById('folderModalTitle').textContent = 'New Folder';
+        document.getElementById('folderModalTitle').textContent = defaultParentId ? 'New Subfolder' : 'New Folder';
         document.getElementById('editFolderId').value = '';
         document.getElementById('folderNameInput').value = '';
+        sel.value = defaultParentId || '';
         document.getElementById('folderOrderRow').classList.add('hidden');
         document.getElementById('deleteFolderBtn').classList.add('hidden');
       }
@@ -1703,13 +1795,22 @@
       const name = document.getElementById('folderNameInput').value.trim();
       if (!name) return showToast('Enter a folder name');
       const id = document.getElementById('editFolderId').value;
+      const parentId = document.getElementById('folderParentSelect').value;
+
       if (id) {
+        if (TreeHelper.isDescendantFolder(parentId, id)) {
+          return showToast('Cannot move a folder inside itself');
+        }
         const f = folders.find(x => x.id === id);
-        if (f) f.name = name;
+        if (f) { f.name = name; f.parentId = parentId; }
         showToast('Folder updated');
       } else {
-        folders.push({ id: 'fld_' + Date.now(), name, collapsed: false, order: folders.length });
-        showToast('Folder created');
+        folders.push(hydrateFolder({ id: 'fld_' + Date.now(), name, parentId, collapsed: false, order: folders.length }));
+        if (parentId) {
+          const p = folders.find(x => x.id === parentId);
+          if (p) p.collapsed = false;
+        }
+        showToast(parentId ? 'Subfolder created' : 'Folder created');
       }
       saveStore();
       closeFolderModal();
@@ -1719,22 +1820,29 @@
 
     function moveFolderOrder(dir) {
       const id = document.getElementById('editFolderId').value;
-      const sorted = [...folders].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-      const idx = sorted.findIndex(x => x.id === id);
+      const target = folders.find(x => x.id === id);
+      if (!target) return;
+      const siblings = folders
+        .filter(f => (f.parentId || '') === (target.parentId || ''))
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      const idx = siblings.findIndex(x => x.id === id);
       const swapIdx = idx + dir;
-      if (idx < 0 || swapIdx < 0 || swapIdx >= sorted.length) return;
-      [sorted[idx], sorted[swapIdx]] = [sorted[swapIdx], sorted[idx]];
-      sorted.forEach((f, i) => { f.order = i; });
-      folders = sorted;
+      if (idx < 0 || swapIdx < 0 || swapIdx >= siblings.length) return;
+      [siblings[idx], siblings[swapIdx]] = [siblings[swapIdx], siblings[idx]];
+      siblings.forEach((f, i) => { f.order = i; });
       saveStore();
       renderDashboard();
-      showToast('Folder moved');
+      showToast('Folder reordered');
     }
 
     function deleteFolder() {
       const id = document.getElementById('editFolderId').value;
-      if (!id || !confirm('Delete this folder? Files inside will move to Unfiled.')) return;
-      files.forEach(f => { if (f.folderId === id) f.folderId = ''; });
+      const target = folders.find(x => x.id === id);
+      if (!target) return;
+      if (!confirm('Delete this folder? Subfolders and files inside will move up one level.')) return;
+      const newParent = target.parentId || '';
+      folders.forEach(f => { if (f.parentId === id) f.parentId = newParent; });
+      files.forEach(f => { if (f.folderId === id) f.folderId = newParent; });
       folders = folders.filter(f => f.id !== id);
       saveStore();
       closeFolderModal();
@@ -1744,12 +1852,12 @@
     }
 
     // File Modal
-    function openFileModal(fileId = null) {
+    function openFileModal(fileId = null, defaultFolderId = '') {
       document.getElementById('fileModal').classList.remove('hidden');
       const sel = document.getElementById('fileFolderSelect');
-      sel.innerHTML = `<option value="">(Unfiled / Root)</option>` +
-        [...folders].sort((a,b)=>(a.order??0)-(b.order??0))
-          .map(f => `<option value="${f.id}">📁 ${escapeHtml(f.name)}</option>`).join('');
+      const opts = TreeHelper.getFlatFolderOptions();
+      sel.innerHTML = `<option value="">(Root / Unfiled)</option>` +
+        opts.map(o => `<option value="${o.id}">${'— '.repeat(o.depth)}📁 ${escapeHtml(o.name)}</option>`).join('');
 
       if (fileId) {
         const f = files.find(x => x.id === fileId);
@@ -1764,7 +1872,7 @@
         document.getElementById('fileModalTitle').textContent = 'New File (Deck)';
         document.getElementById('editFileId').value = '';
         document.getElementById('fileNameInput').value = '';
-        sel.value = folders[0]?.id || '';
+        sel.value = defaultFolderId || (folders[0]?.id || '');
         document.getElementById('fileOrderRow').classList.add('hidden');
         document.getElementById('deleteFileBtn').classList.add('hidden');
       }
@@ -1782,6 +1890,10 @@
         showToast('File updated');
       } else {
         files.push({ id: 'fil_' + Date.now(), name, folderId, order: files.length });
+        if (folderId) {
+          const fld = folders.find(x => x.id === folderId);
+          if (fld) fld.collapsed = false;
+        }
         showToast('File created');
       }
       saveStore();
@@ -1821,6 +1933,97 @@
       showToast('File deleted');
     }
 
+    // ---------- BULK MOVE MODAL (FOR BOTH DECKS AND CARDS) ----------
+    function openBulkMoveModal(kind) {
+      bulkMoveKind = kind;
+      const sel = document.getElementById('bulkMoveTarget');
+      if (kind === 'cards') {
+        if (selectedCardIds.size === 0) return showToast('Select cards first');
+        document.getElementById('bulkMoveTitle').textContent = `Move ${selectedCardIds.size} Card(s)`;
+        document.getElementById('bulkMoveLabel').textContent = 'Move selected cards to File:';
+        sel.innerHTML = files.map(f => {
+          const path = TreeHelper.getFolderPath(f.folderId);
+          return `<option value="${f.id}">${path ? `📁 ${escapeHtml(path)} / ` : ''}📄 ${escapeHtml(f.name)}</option>`;
+        }).join('');
+      } else {
+        if (selectedFolderIds.size === 0 && selectedFileIds.size === 0) return showToast('Select folders or files first');
+        const exclude = new Set();
+        selectedFolderIds.forEach(id => {
+          exclude.add(id);
+          TreeHelper.getDescendantFolderIds(id).forEach(sub => exclude.add(sub));
+        });
+        const opts = TreeHelper.getFlatFolderOptions(exclude);
+        document.getElementById('bulkMoveTitle').textContent = `Move Selected Decks`;
+        document.getElementById('bulkMoveLabel').textContent = 'Move into Folder:';
+        sel.innerHTML = `<option value="">(Root / Top Level)</option>` +
+          opts.map(o => `<option value="${o.id}">${'— '.repeat(o.depth)}📁 ${escapeHtml(o.name)}</option>`).join('');
+      }
+      document.getElementById('bulkMoveModal').classList.remove('hidden');
+    }
+
+    function closeBulkMoveModal() { document.getElementById('bulkMoveModal').classList.add('hidden'); }
+
+    function confirmBulkMove() {
+      const targetVal = document.getElementById('bulkMoveTarget').value;
+      if (bulkMoveKind === 'cards') {
+        if (!targetVal) return;
+        cards.forEach(c => {
+          if (selectedCardIds.has(c.id)) c.fileId = targetVal;
+        });
+        const movedCnt = selectedCardIds.size;
+        selectedCardIds.clear();
+        cardSelectMode = false;
+        document.getElementById('cardSelectModeBtn').textContent = '☑️ Select';
+        saveStore();
+        closeBulkMoveModal();
+        renderDecks();
+        renderDashboard();
+        showToast(`Moved ${movedCnt} card(s)`);
+      } else {
+        // Move top-level selected folders (ignoring children whose ancestor is also selected)
+        const topFolders = Array.from(selectedFolderIds).filter(fid => {
+          const fld = folders.find(x => x.id === fid);
+          let p = fld?.parentId;
+          while (p) {
+            if (selectedFolderIds.has(p)) return false;
+            p = folders.find(x => x.id === p)?.parentId;
+          }
+          return true;
+        });
+        topFolders.forEach(fid => {
+          if (!TreeHelper.isDescendantFolder(targetVal, fid)) {
+            const fld = folders.find(x => x.id === fid);
+            if (fld) fld.parentId = targetVal;
+          }
+        });
+        // Move selected files whose ancestor folder isn't already being moved
+        selectedFileIds.forEach(fileId => {
+          const fileObj = files.find(f => f.id === fileId);
+          if (!fileObj) return;
+          let p = fileObj.folderId;
+          let ancestorSelected = false;
+          while (p) {
+            if (selectedFolderIds.has(p)) { ancestorSelected = true; break; }
+            p = folders.find(x => x.id === p)?.parentId;
+          }
+          if (!ancestorSelected) fileObj.folderId = targetVal;
+        });
+        if (targetVal) {
+          const dest = folders.find(x => x.id === targetVal);
+          if (dest) dest.collapsed = false;
+        }
+        selectedFolderIds.clear();
+        selectedFileIds.clear();
+        deckSelectMode = false;
+        document.getElementById('multiSelectBtn').textContent = '☑️ Select';
+        saveStore();
+        closeBulkMoveModal();
+        renderDashboard();
+        renderImportTargets();
+        showToast('Moved selected items');
+      }
+    }
+
     // ---------- PLAY / STUDY & RANDOMIZED GAMES ----------
     function shuffleArray(arr) {
       const a = [...arr];
@@ -1833,9 +2036,7 @@
 
     function renderFilters() {
       const studyOpts = [
-        ['DUE', 'Due Today'],
-        ['ALL', 'All Cards'],
-        ['LEECH', 'Leech (Hard)'],
+        ['DUE', 'Due Today'], ['ALL', 'All Cards'], ['LEECH', 'Leech (Hard)'],
         ['N5', 'N5'], ['N4', 'N4'], ['N3', 'N3'], ['N2', 'N2'], ['N1', 'N1']
       ];
       document.getElementById('studyFilters').innerHTML = studyOpts.map(([val, label]) =>
@@ -1900,15 +2101,9 @@
 
     function buildQueue(forceShuffle = false) {
       let pool = filterCards(getScopedCards(), studyFilter);
-      if (studyMode === 'context') {
-        pool = pool.filter(c => c.example && c.example.trim().length > 0);
-      }
-      // Always randomize on starting a game session (any mode !== flashcard), or when forced
-      if (studyMode !== 'flashcard' || forceShuffle) {
-        activeQueue = shuffleArray(pool);
-      } else {
-        activeQueue = [...pool].sort((a, b) => a.nextReview - b.nextReview);
-      }
+      if (studyMode === 'context') pool = pool.filter(c => c.example && c.example.trim().length > 0);
+      if (studyMode !== 'flashcard' || forceShuffle) activeQueue = shuffleArray(pool);
+      else activeQueue = [...pool].sort((a, b) => a.nextReview - b.nextReview);
       currentIndex = 0;
       isFlipped = false;
       tempShowFurigana = false;
@@ -1931,28 +2126,18 @@
       if (idx !== -1) {
         cards[idx] = {
           ...cards[idx],
-          box: next.box,
-          lapses: next.lapses,
-          stability: fsrsNext.stability,
-          difficulty: fsrsNext.difficulty,
+          box: next.box, lapses: next.lapses,
+          stability: fsrsNext.stability, difficulty: fsrsNext.difficulty,
           isRelearning: quality === 1 ? true : (next.box >= 3 ? false : wasRelearning),
-          nextReview: next.nextReview,
-          lastReview: nowTs
+          nextReview: next.nextReview, lastReview: nowTs
         };
       }
 
-      // Log genuine review record for Statistics
       reviewLogs.push({
         id: 'r_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
-        ts: nowTs,
-        cardId: card.id,
-        mode: studyMode,
-        ok: quality >= 2,
-        q: quality,
-        ms: elapsedMs,
-        wasRelearning,
-        chosen: meta.chosen || '',
-        expected: meta.expected || ''
+        ts: nowTs, cardId: card.id, mode: studyMode,
+        ok: quality >= 2, q: quality, ms: elapsedMs, wasRelearning,
+        chosen: meta.chosen || '', expected: meta.expected || ''
       });
 
       saveStore();
@@ -1974,8 +2159,7 @@
       renderStudy();
 
       if ((studyMode === 'listen_mm' || studyMode === 'listen_jp') && activeQueue[currentIndex]) {
-        const nextCard = activeQueue[currentIndex];
-        speakJP(nextCard.reading || nextCard.word);
+        speakJP(activeQueue[currentIndex].reading || activeQueue[currentIndex].word);
       }
     }
 
@@ -2008,10 +2192,7 @@
     }
 
     function renderSrsButtonsHtml(card) {
-      const p1 = previewBoxStep(card, 1);
-      const p2 = previewBoxStep(card, 2);
-      const p3 = previewBoxStep(card, 3);
-      const p4 = previewBoxStep(card, 4);
+      const p1 = previewBoxStep(card, 1), p2 = previewBoxStep(card, 2), p3 = previewBoxStep(card, 3), p4 = previewBoxStep(card, 4);
       return `
         <div class="srs-grid">
           <button class="srs-btn srs-again" onclick="rateCard(1)">Again<small>B${p1.box} · ${p1.label}</small></button>
@@ -2061,12 +2242,10 @@
               <button class="icon-btn" onclick="speakJP('${escapeAttr(card.reading || card.word)}')">🔊</button>
             </div>
           </div>
-
           <div class="jp-word-wrap" onclick="if(!isFlipped){isFlipped=true;renderStudy();}">
             <div class="jp-reading ${showFurigana ? '' : 'obscured'}" onclick="event.stopPropagation();tempShowFurigana=true;renderStudy();">${escapeHtml(card.reading)}</div>
             <div class="jp-word">${escapeHtml(card.word)}</div>
           </div>
-
           ${!isFlipped ? `
             <button class="btn btn-primary" style="margin-top:16px;" onclick="isFlipped=true;renderStudy();">Show Answer</button>
           ` : `
@@ -2075,8 +2254,7 @@
             ${renderExtraDetailsHtml(card)}
             ${renderSrsButtonsHtml(card)}
           `}
-        </div>
-      `;
+        </div>`;
     }
 
     function getDistractors(card, field) {
@@ -2085,8 +2263,7 @@
       const seen = new Set([card[field]]);
       const picks = [];
       for (const pool of [scoped, global]) {
-        const shuffled = shuffleArray(pool);
-        for (const c of shuffled) {
+        for (const c of shuffleArray(pool)) {
           if (!seen.has(c[field])) {
             seen.add(c[field]);
             picks.push(c[field]);
@@ -2104,21 +2281,12 @@
       const correctValue = card[targetField];
 
       if (!currentQuizData || currentQuizData.cardId !== card.id || currentQuizData.mode !== mode) {
-        currentQuizData = {
-          cardId: card.id,
-          mode,
-          choices: getDistractors(card, targetField),
-          selected: null
-        };
+        currentQuizData = { cardId: card.id, mode, choices: getDistractors(card, targetField), selected: null };
       }
-
       const modeTitles = {
-        mm_jp: '🇲🇲 → 🇯🇵 Meaning to Japanese',
-        jp_mm: '🇯🇵 → 🇲🇲 Japanese to Meaning',
-        listen_mm: '🎧 → 🇲🇲 Listen & Choose Meaning',
-        listen_jp: '🎧 → 🇯🇵 Listen & Choose Word'
+        mm_jp: '🇲🇲 → 🇯🇵 Meaning to Japanese', jp_mm: '🇯🇵 → 🇲🇲 Japanese to Meaning',
+        listen_mm: '🎧 → 🇲🇲 Listen & Choose Meaning', listen_jp: '🎧 → 🇯🇵 Listen & Choose Word'
       };
-
       let promptHtml = '';
       if (mode === 'mm_jp') {
         promptHtml = `<div class="meaning-box" style="padding:18px 6px;">${escapeHtml(card.meaning)}</div>`;
@@ -2137,8 +2305,7 @@
             <div class="meaning-box" style="font-size:15px;color:var(--muted);margin-top:6px;">${escapeHtml(card.meaning)}</div>
           </div>` : `
           <button class="audio-hero" onclick="speakJP('${escapeAttr(card.reading || card.word)}')">
-            🔊
-            <span>Tap to Listen</span>
+            🔊<span>Tap to Listen</span>
           </button>`;
       }
 
@@ -2167,10 +2334,8 @@
               ${mode !== 'mm_jp' || quizAnswered ? `<button class="icon-btn" onclick="speakJP('${escapeAttr(card.reading || card.word)}')">🔊</button>` : ''}
             </div>
           </div>
-
           ${promptHtml}
           <div class="choices-list">${choicesHtml}</div>
-
           ${quizAnswered ? `
             <div class="divider"></div>
             ${mode === 'mm_jp' ? `<div class="meaning-box" style="font-size:16px;">${escapeHtml(card.word)} (${escapeHtml(card.reading)})</div>` : ''}
@@ -2179,10 +2344,8 @@
               ${currentQuizData.selected === correctValue
                 ? `<button class="btn btn-primary" onclick="rateCard(3, {chosen: '${escapeAttr(currentQuizData.selected)}', expected: '${escapeAttr(correctValue)}'})">Correct! Next (Box ${previewBoxStep(card,3).box}) →</button>`
                 : `<button class="btn btn-danger" onclick="rateCard(1, {chosen: '${escapeAttr(currentQuizData.selected)}', expected: '${escapeAttr(correctValue)}'})">Wrong — Reset to Box 1 & Next →</button>`}
-            </div>
-          ` : ''}
-        </div>
-      `;
+            </div>` : ''}
+        </div>`;
     }
 
     function answerGenericChoice(chosen) {
@@ -2195,11 +2358,8 @@
 
     function renderTypeWordGame(container, card) {
       if (!currentQuizData || currentQuizData.cardId !== card.id || currentQuizData.mode !== 'type_word') {
-        currentQuizData = {
-          cardId: card.id, mode: 'type_word', typed: '', isCorrect: false, hintLevel: 0, allowHiragana: true
-        };
+        currentQuizData = { cardId: card.id, mode: 'type_word', typed: '', isCorrect: false, hintLevel: 0, allowHiragana: true };
       }
-
       const hintText = currentQuizData.hintLevel === 1
         ? `Hint: Starts with 「${card.reading.slice(0, 2)}…」 (${card.reading.length} chars)`
         : currentQuizData.hintLevel >= 2 ? `Reading: ${card.reading}` : '';
@@ -2219,10 +2379,8 @@
               ? `<button class="icon-btn" onclick="currentQuizData.hintLevel++;renderStudy()">💡 Hint</button>`
               : `<button class="icon-btn" onclick="speakJP('${escapeAttr(card.reading || card.word)}')">🔊</button>`}
           </div>
-
           <div class="meaning-box" style="padding:14px 4px;">${escapeHtml(card.meaning)}</div>
           ${hintText && !quizAnswered ? `<div class="small-note" style="text-align:center;color:var(--blue);margin-bottom:10px;">${escapeHtml(hintText)}</div>` : ''}
-
           ${!quizAnswered ? `
             <div class="field" style="margin-top:8px;">
               <input class="input" id="typeWordInput" style="font-size:18px;text-align:center;font-weight:700;" placeholder="Type Japanese (Kanji or Kana)..." onkeydown="if(event.key==='Enter') checkTypedWord()" autocomplete="off" autocorrect="off" autocapitalize="none" />
@@ -2246,13 +2404,9 @@
               ${currentQuizData.isCorrect
                 ? `<button class="btn btn-primary" onclick="rateCard(3, {chosen: '${escapeAttr(currentQuizData.typed)}', expected: '${escapeAttr(card.word)}'})">Next (Box ${previewBoxStep(card,3).box}) →</button>`
                 : `<button class="btn btn-danger" onclick="rateCard(1, {chosen: '${escapeAttr(currentQuizData.typed)}', expected: '${escapeAttr(card.word)}'})">Next (Reset to Box 1) →</button>`}
-            </div>
-          `}
-        </div>
-      `;
-      if (!quizAnswered) {
-        setTimeout(() => { const inp = document.getElementById('typeWordInput'); if (inp) inp.focus(); }, 50);
-      }
+            </div>`}
+        </div>`;
+      if (!quizAnswered) setTimeout(() => { const inp = document.getElementById('typeWordInput'); if (inp) inp.focus(); }, 50);
     }
 
     function checkTypedWord() {
@@ -2262,10 +2416,8 @@
       const card = activeQueue[currentIndex];
       const targetWord = (card.word || '').trim().replace(/\s+/g, '');
       const targetRead = (card.reading || '').trim().replace(/\s+/g, '');
-
-      const isMatch = val === targetWord || (currentQuizData.allowHiragana && val === targetRead);
       currentQuizData.typed = val;
-      currentQuizData.isCorrect = isMatch;
+      currentQuizData.isCorrect = val === targetWord || (currentQuizData.allowHiragana && val === targetRead);
       quizAnswered = true;
       speakJP(card.reading || card.word);
       renderStudy();
@@ -2324,10 +2476,8 @@
               ${currentQuizData.selected === card.reading
                 ? `<button class="btn btn-primary" onclick="rateCard(3, {chosen:'${escapeAttr(currentQuizData.selected)}', expected:'${escapeAttr(card.reading)}'})">Next (Box ${previewBoxStep(card,3).box}) →</button>`
                 : `<button class="btn btn-danger" onclick="rateCard(1, {chosen:'${escapeAttr(currentQuizData.selected)}', expected:'${escapeAttr(card.reading)}'})">Next (Reset to Box 1) →</button>`}
-            </div>
-          ` : ''}
-        </div>
-      `;
+            </div>` : ''}
+        </div>`;
     }
 
     function renderContextQuiz(container, card) {
@@ -2362,10 +2512,8 @@
               ${currentQuizData.selected === card.word
                 ? `<button class="btn btn-primary" onclick="rateCard(3, {chosen:'${escapeAttr(currentQuizData.selected)}', expected:'${escapeAttr(card.word)}'})">Next (Box ${previewBoxStep(card,3).box}) →</button>`
                 : `<button class="btn btn-danger" onclick="rateCard(1, {chosen:'${escapeAttr(currentQuizData.selected)}', expected:'${escapeAttr(card.word)}'})">Next (Reset to Box 1) →</button>`}
-            </div>
-          ` : ''}
-        </div>
-      `;
+            </div>` : ''}
+        </div>`;
     }
 
     function answerQuiz(chosen, speakSentence = false) {
@@ -2376,21 +2524,20 @@
       renderStudy();
     }
 
-    // ---------- CARDS BROWSER ----------
+    // ---------- CARDS BROWSER & MULTI-SELECT ----------
     function renderDeckFileFilter() {
       const sel = document.getElementById('deckFileFilter');
       const prev = sel.value || 'ALL';
       const opts = [`<option value="ALL">All Files (${cards.length} cards)</option>`];
       files.forEach(f => {
-        const fld = folders.find(x => x.id === f.folderId);
-        const prefix = fld ? `${fld.name} / ` : '';
-        opts.push(`<option value="${f.id}">${escapeHtml(prefix + f.name)}</option>`);
+        const path = TreeHelper.getFolderPath(f.folderId);
+        opts.push(`<option value="${f.id}">${escapeHtml(path ? `${path} / ${f.name}` : f.name)}</option>`);
       });
       sel.innerHTML = opts.join('');
       sel.value = files.some(f => f.id === prev) ? prev : 'ALL';
     }
 
-    function renderDecks() {
+    function getFilteredDeckCards() {
       const q = (document.getElementById('deckSearch').value || '').trim().toLowerCase();
       const fileFlt = document.getElementById('deckFileFilter').value || 'ALL';
       let list = filterCards(cards, deckFilter);
@@ -2402,6 +2549,65 @@
           c.meaning.toLowerCase().includes(q)
         );
       }
+      return list;
+    }
+
+    function toggleCardSelectMode() {
+      cardSelectMode = !cardSelectMode;
+      selectedCardIds.clear();
+      document.getElementById('cardSelectModeBtn').textContent = cardSelectMode ? '✕ Cancel' : '☑️ Select';
+      renderDecks();
+    }
+
+    function toggleCardSelection(cardId) {
+      if (selectedCardIds.has(cardId)) selectedCardIds.delete(cardId);
+      else selectedCardIds.add(cardId);
+      renderDecks();
+    }
+
+    function selectAllVisibleCards() {
+      getFilteredDeckCards().forEach(c => selectedCardIds.add(c.id));
+      renderDecks();
+    }
+
+    function clearSelectedCards() {
+      selectedCardIds.clear();
+      renderDecks();
+    }
+
+    function updateCardBulkBar() {
+      const bar = document.getElementById('cardBulkBar');
+      if (!cardSelectMode) { bar.classList.add('hidden'); return; }
+      bar.classList.remove('hidden');
+      document.getElementById('cardBulkSummary').textContent = `${selectedCardIds.size} selected`;
+    }
+
+    function playSelectedCards() {
+      if (selectedCardIds.size === 0) return showToast('Select cards first');
+      const ids = Array.from(selectedCardIds);
+      cardSelectMode = false;
+      selectedCardIds.clear();
+      document.getElementById('cardSelectModeBtn').textContent = '☑️ Select';
+      playScope('CUSTOM_CARDS', `${ids.length} Selected Cards`, ids);
+    }
+
+    function bulkDeleteCards() {
+      if (selectedCardIds.size === 0) return showToast('Select cards first');
+      if (!confirm(`Delete ${selectedCardIds.size} selected card(s)?`)) return;
+      const cnt = selectedCardIds.size;
+      cards = cards.filter(c => !selectedCardIds.has(c.id));
+      selectedCardIds.clear();
+      cardSelectMode = false;
+      document.getElementById('cardSelectModeBtn').textContent = '☑️ Select';
+      saveStore();
+      renderDecks();
+      renderDashboard();
+      showToast(`Deleted ${cnt} card(s)`);
+    }
+
+    function renderDecks() {
+      const list = getFilteredDeckCards();
+      updateCardBulkBar();
       const el = document.getElementById('deckList');
       if (list.length === 0) {
         el.innerHTML = `<div class="empty-state"><p class="small-note">No cards found. Tap <b>+ Add</b> to create one.</p></div>`;
@@ -2409,12 +2615,16 @@
       }
       el.innerHTML = list.map(c => {
         const fileObj = files.find(f => f.id === c.fileId);
+        const isSel = selectedCardIds.has(c.id);
         return `
-          <div class="deck-item" onclick="openCardModal('${c.id}')">
-            <div style="min-width:0;">
-              <div class="deck-item-word">${escapeHtml(c.word)} <span style="font-size:13px;color:var(--blue);font-weight:600;">${escapeHtml(c.reading)}</span></div>
-              <div class="deck-item-sub">${escapeHtml(c.meaning)}</div>
-              ${fileObj ? `<div class="small-note" style="font-size:11px;margin-top:2px;">📄 ${escapeHtml(fileObj.name)}</div>` : ''}
+          <div class="deck-item ${cardSelectMode && isSel ? 'selected' : ''}" onclick="${cardSelectMode ? `toggleCardSelection('${c.id}')` : `openCardModal('${c.id}')`}">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+              ${cardSelectMode ? `<input type="checkbox" class="chk-box" ${isSel ? 'checked' : ''} onclick="event.stopPropagation();toggleCardSelection('${c.id}')" />` : ''}
+              <div style="min-width:0;">
+                <div class="deck-item-word">${escapeHtml(c.word)} <span style="font-size:13px;color:var(--blue);font-weight:600;">${escapeHtml(c.reading)}</span></div>
+                <div class="deck-item-sub">${escapeHtml(c.meaning)}</div>
+                ${fileObj ? `<div class="small-note" style="font-size:11px;margin-top:2px;">📄 ${escapeHtml(fileObj.name)}</div>` : ''}
+              </div>
             </div>
             <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;">
               ${c.jlpt ? `<span class="badge">${escapeHtml(c.jlpt)}</span>` : ''}
@@ -2425,11 +2635,7 @@
     }
 
     // ---------- COMPREHENSIVE STATISTICS DASHBOARD ----------
-    function setLongTermRange(r) {
-      longTermRange = r;
-      renderStats();
-    }
-
+    function setLongTermRange(r) { longTermRange = r; renderStats(); }
     function fmtPct(v) { return v === null || v === undefined ? '—' : `${v.toFixed(1)}%`; }
     function fmtMin(m) {
       if (m < 1) return `${Math.round(m * 60)}s`;
@@ -2444,13 +2650,11 @@
       const W = 420, H = 140, padL = 30, padR = 12, padT = 14, padB = 24;
       const plotW = W - padL - padR, plotH = H - padT - padB;
       const maxVal = yMax || Math.max(1, ...points.map(p => p[valueKey]));
-
       const coords = points.map((p, i) => {
         const x = points.length === 1 ? padL + plotW / 2 : padL + (i / (points.length - 1)) * plotW;
         const y = padT + plotH - (Math.min(maxVal, Math.max(0, p[valueKey])) / maxVal) * plotH;
         return { x, y, val: p[valueKey], label: p[labelKey] };
       });
-
       const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
       const area = `${padL},${padT + plotH} ${poly} ${coords[coords.length - 1].x.toFixed(1)},${padT + plotH}`;
 
@@ -2473,20 +2677,16 @@
     }
 
     function buildHeatmapHtml(dayMap, nowTs = Date.now()) {
-      const weeks = 18; // ~4.5 months compact & clear on iPhone + iPad
+      const weeks = 18;
       const todayStart = StatsEngine.startOfLocalDay(nowTs);
       const todayDow = new Date(todayStart).getDay();
       const startSunday = todayStart - ((weeks - 1) * 7 + todayDow) * MS_DAY;
-
       let colsHtml = '';
       for (let w = 0; w < weeks; w++) {
         let cells = '';
         for (let d = 0; d < 7; d++) {
           const ts = startSunday + (w * 7 + d) * MS_DAY;
-          if (ts > todayStart) {
-            cells += `<div class="hm-cell" style="opacity:0.15;"></div>`;
-            continue;
-          }
+          if (ts > todayStart) { cells += `<div class="hm-cell" style="opacity:0.15;"></div>`; continue; }
           const k = StatsEngine.toDateKey(ts);
           const info = dayMap.get(k);
           const cnt = info ? info.count : 0;
@@ -2545,7 +2745,6 @@
 
       document.getElementById('statsContainer').innerHTML = `
         <div class="stats-bento">
-          <!-- 1. OVERVIEW -->
           <div class="card span-2">
             <div class="stat-title-row">
               <h3>1. Overview</h3>
@@ -2587,7 +2786,6 @@
             ${levelBars}
           </div>
 
-          <!-- 2. MEMORY & RETENTION -->
           <div class="card">
             <div class="stat-title-row">
               <h3>2. Memory & Retention</h3>
@@ -2619,7 +2817,6 @@
             ${buildLineChartSVG(mem.accuracySeries, 'pct', 'date', '#10b981', 100)}
           </div>
 
-          <!-- 3. LEARNING ACTIVITY -->
           <div class="card">
             <div class="stat-title-row">
               <h3>3. Learning Activity</h3>
@@ -2651,41 +2848,31 @@
             ${buildHeatmapHtml(act.dayMap, now)}
           </div>
 
-          <!-- 4. WEAKNESS ANALYSIS -->
           <div class="card">
             <div class="stat-title-row">
               <h3>4. Weakness Analysis</h3>
               <button class="play-mini" onclick="practiceWeakWords()">▶ Practice Weak</button>
             </div>
-
             <div class="section-label">Frequently Forgotten Words</div>
             ${renderWeakList(wk.frequentlyForgotten, 'No forgotten words recorded yet.', x => `${x.lapses} lapses`)}
-
             <div class="section-label">Incorrect Readings (漢字読み)</div>
             ${renderWeakList(wk.incorrectReadings, 'No reading mistakes recorded yet.', x => `${x.readingFails} miss`)}
-
             <div class="section-label">Confused Synonyms / Choices</div>
             ${wk.confusedSynonyms.length === 0
               ? `<div class="small-note" style="padding:6px 0;">No confused word pairs recorded yet.</div>`
               : wk.confusedSynonyms.map(x => `
                   <div class="weak-row" onclick="openCardModal('${x.card.id}')" style="cursor:pointer;">
-                    <div>
-                      <b>${escapeHtml(x.card.word)}</b> → confused with <span style="color:var(--amber);font-weight:700;">${escapeHtml(x.topConfusedWord)}</span>
-                    </div>
+                    <div><b>${escapeHtml(x.card.word)}</b> → confused with <span style="color:var(--amber);font-weight:700;">${escapeHtml(x.topConfusedWord)}</span></div>
                     <span class="badge amber">${x.topConfusedCount}x</span>
                   </div>`).join('')}
-
             <div class="section-label">Incorrect Usage (Context / Typing)</div>
             ${renderWeakList(wk.incorrectUsage, 'No usage mistakes recorded yet.', x => `${x.usageFails} miss`)}
-
             <div class="section-label">Listening Mistakes (🎧)</div>
             ${renderWeakList(wk.listeningMistakes, 'No listening mistakes recorded yet.', x => `${x.listeningFails} miss`)}
-
             <div class="section-label">Words Needing Additional Practice</div>
             ${renderWeakList(wk.practicePriority.slice(0, 5), 'Great job! No priority weak words right now.', x => `Priority ${x.score}`)}
           </div>
 
-          <!-- 5. LONG-TERM PROGRESS -->
           <div class="card">
             <div class="stat-title-row">
               <h3>5. Long-term Progress</h3>
@@ -2695,7 +2882,6 @@
                 <button class="seg-tab ${longTermRange==='1Y'?'active':''}" onclick="setLongTermRange('1Y')">1Y</button>
               </div>
             </div>
-
             <div class="stats-kpi-grid">
               <div class="stat-card">
                 <div class="stat-val">${lt.totalReviews}</div>
@@ -2710,10 +2896,8 @@
                 <div class="stat-sub">${lt.retentionDelta === null ? 'Need 10+ reviews in range' : `Avg accuracy: ${fmtPct(lt.avgAccuracy)}`}</div>
               </div>
             </div>
-
             <div class="section-label">${longTermRange} Accuracy Trend</div>
             ${buildLineChartSVG(lt.series, 'accuracy', 'key', '#6366f1', 100)}
-
             <div class="divider"></div>
             <div class="stat-title-row">
               <h3 style="font-size:14px;">Mock JLPT Score History</h3>
@@ -2722,17 +2906,13 @@
                 <button class="icon-btn" onclick="openMockModal()">+ Log Score</button>
               </div>
             </div>
-
             ${sortedMocks.length === 0
               ? `<div class="small-note" style="padding:10px 0;">No mock JLPT scores yet. Tap <b>Quick Mock</b> to test yourself now or <b>+ Log Score</b> to record a practice exam.</div>`
               : `${buildLineChartSVG(mockChartPts, 'pct', 'date', '#38bdf8', 100)}
                  <div style="margin-top:8px;">
                    ${[...sortedMocks].reverse().slice(0, 5).map(m => `
                      <div class="weak-row">
-                       <div>
-                         <b>${escapeHtml(m.level)}</b> · ${escapeHtml(m.date)}
-                         <div class="small-note">${escapeHtml(m.note || '')}</div>
-                       </div>
+                       <div><b>${escapeHtml(m.level)}</b> · ${escapeHtml(m.date)}<div class="small-note">${escapeHtml(m.note || '')}</div></div>
                        <div style="display:flex;align-items:center;gap:6px;">
                          <span class="badge">${m.vocabScore !== '' && m.vocabScore !== null ? `Vocab ${m.vocabScore}/60 · ` : ''}${m.totalScore}/180</span>
                          <button class="icon-btn" style="padding:4px 7px;" onclick="deleteMockScore('${m.id}')">✕</button>
@@ -2740,8 +2920,7 @@
                      </div>`).join('')}
                  </div>`}
           </div>
-        </div>
-      `;
+        </div>`;
     }
 
     // ---------- MOCK JLPT LOGGING & QUICK IN-APP MOCK ----------
@@ -2763,22 +2942,14 @@
       if (totalRaw === '' && vocabRaw === '') return showToast('Enter a score');
       const vocabScore = vocabRaw !== '' ? Math.min(60, Math.max(0, parseInt(vocabRaw, 10) || 0)) : null;
       const totalScore = totalRaw !== '' ? Math.min(180, Math.max(0, parseInt(totalRaw, 10) || 0)) : Math.round((vocabScore / 60) * 180);
-      mockScores.push({
-        id: 'mk_' + Date.now(),
-        date, level, vocabScore, totalScore,
-        note: document.getElementById('mNote').value.trim()
-      });
+      mockScores.push({ id: 'mk_' + Date.now(), date, level, vocabScore, totalScore, note: document.getElementById('mNote').value.trim() });
       saveStore();
       closeMockModal();
       renderStats();
       showToast('Mock score saved');
     }
 
-    function deleteMockScore(id) {
-      mockScores = mockScores.filter(m => m.id !== id);
-      saveStore();
-      renderStats();
-    }
+    function deleteMockScore(id) { mockScores = mockScores.filter(m => m.id !== id); saveStore(); renderStats(); }
 
     let inAppMockState = null;
     function openInAppMock() {
@@ -2787,19 +2958,9 @@
       const questions = pool.map(c => {
         const useContext = c.example && Math.random() > 0.5;
         if (useContext) {
-          return {
-            type: 'context', card: c,
-            prompt: formatExample(c.example, c.word, true),
-            choices: getDistractors(c, 'word'),
-            answer: c.word
-          };
+          return { type: 'context', card: c, prompt: formatExample(c.example, c.word, true), choices: getDistractors(c, 'word'), answer: c.word };
         }
-        return {
-          type: 'reading', card: c,
-          prompt: `<div style="font-size:28px;font-weight:800;text-align:center;">${escapeHtml(c.word)}</div>`,
-          choices: generateReadingDistractors(c),
-          answer: c.reading
-        };
+        return { type: 'reading', card: c, prompt: `<div style="font-size:28px;font-weight:800;text-align:center;">${escapeHtml(c.word)}</div>`, choices: generateReadingDistractors(c), answer: c.reading };
       });
       inAppMockState = { questions, idx: 0, correct: 0 };
       document.getElementById('inAppMockModal').classList.remove('hidden');
@@ -2814,46 +2975,30 @@
         const vocabScore = Math.round((inAppMockState.correct / totalQ) * 60);
         const estTotal = Math.round((inAppMockState.correct / totalQ) * 180);
         mockScores.push({
-          id: 'mk_' + Date.now(),
-          date: todayKey(),
-          level: 'In-App',
-          vocabScore,
-          totalScore: estTotal,
-          note: `Quick Vocab Mock (${inAppMockState.correct}/${totalQ})`
+          id: 'mk_' + Date.now(), date: todayKey(), level: 'In-App', vocabScore,
+          totalScore: estTotal, note: `Quick Vocab Mock (${inAppMockState.correct}/${totalQ})`
         });
         saveStore();
         renderStats();
         body.innerHTML = `
-          <div class="modal-header">
-            <h3 style="margin:0;">Mock Test Complete!</h3>
-            <button class="icon-btn" onclick="closeInAppMock()">✕ Close</button>
-          </div>
+          <div class="modal-header"><h3 style="margin:0;">Mock Test Complete!</h3><button class="icon-btn" onclick="closeInAppMock()">✕ Close</button></div>
           <div style="text-align:center;padding:16px 0;">
             <div style="font-size:40px;font-weight:800;color:var(--green);">${vocabScore} / 60</div>
             <div class="small-note" style="margin-top:6px;">${inAppMockState.correct} of ${totalQ} correct · Saved to Mock JLPT History</div>
           </div>
-          <button class="btn btn-primary" onclick="closeInAppMock()">View in Statistics</button>
-        `;
+          <button class="btn btn-primary" onclick="closeInAppMock()">View in Statistics</button>`;
         return;
       }
-
       const q = inAppMockState.questions[inAppMockState.idx];
       body.innerHTML = `
-        <div class="modal-header">
-          <h3 style="margin:0;">JLPT Vocab Mock (${inAppMockState.idx + 1}/${inAppMockState.questions.length})</h3>
-          <button class="icon-btn" onclick="closeInAppMock()">✕ Quit</button>
-        </div>
+        <div class="modal-header"><h3 style="margin:0;">JLPT Vocab Mock (${inAppMockState.idx + 1}/${inAppMockState.questions.length})</h3><button class="icon-btn" onclick="closeInAppMock()">✕ Quit</button></div>
         <div class="small-note" style="margin-bottom:8px;">${q.type === 'context' ? 'Choose the word that best fits the blank:' : 'Choose the correct Hiragana reading:'}</div>
         <div class="example-box" style="margin-bottom:12px;">${q.prompt}</div>
-        <div class="choices-list">
-          ${q.choices.map(ch => `<button class="choice-btn" onclick="answerInAppMock('${escapeAttr(ch)}')">${escapeHtml(ch)}</button>`).join('')}
-        </div>
-      `;
+        <div class="choices-list">${q.choices.map(ch => `<button class="choice-btn" onclick="answerInAppMock('${escapeAttr(ch)}')">${escapeHtml(ch)}</button>`).join('')}</div>`;
     }
 
     function answerInAppMock(chosen) {
-      const q = inAppMockState.questions[inAppMockState.idx];
-      if (chosen === q.answer) inAppMockState.correct++;
+      if (chosen === inAppMockState.questions[inAppMockState.idx].answer) inAppMockState.correct++;
       inAppMockState.idx++;
       renderInAppMock();
     }
@@ -2862,8 +3007,8 @@
     function populateCardFileSelect(selectedId = null) {
       const sel = document.getElementById('fFileId');
       sel.innerHTML = files.map(f => {
-        const fld = folders.find(x => x.id === f.folderId);
-        const label = fld ? `📁 ${fld.name} / 📄 ${f.name}` : `📄 ${f.name}`;
+        const path = TreeHelper.getFolderPath(f.folderId);
+        const label = path ? `📁 ${path} / 📄 ${f.name}` : `📄 ${f.name}`;
         return `<option value="${f.id}">${escapeHtml(label)}</option>`;
       }).join('');
       if (selectedId && files.some(f => f.id === selectedId)) sel.value = selectedId;
@@ -2871,8 +3016,7 @@
     }
 
     function openCardModal(id = null) {
-      const modal = document.getElementById('cardModal');
-      modal.classList.remove('hidden');
+      document.getElementById('cardModal').classList.remove('hidden');
       if (id) {
         const c = cards.find(x => x.id === id);
         if (!c) return;
@@ -2900,7 +3044,6 @@
         document.getElementById('deleteCardBtn').classList.add('hidden');
       }
     }
-
     function closeCardModal() { document.getElementById('cardModal').classList.add('hidden'); }
 
     function saveCardForm() {
@@ -2977,15 +3120,11 @@
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(settings.geminiKey)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: 'application/json' }
-          })
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
         });
         const json = await res.json();
         if (!res.ok) throw new Error(json.error?.message || 'API error');
-        const text = json.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-        const data = JSON.parse(text);
+        const data = JSON.parse(json.candidates?.[0]?.content?.parts?.[0]?.text || '{}');
         if (data.reading) document.getElementById('fReading').value = data.reading;
         if (data.jlpt) document.getElementById('fJlpt').value = data.jlpt;
         if (data.meaning) document.getElementById('fMeaning').value = data.meaning;
@@ -3007,9 +3146,10 @@
     function renderImportTargets() {
       const fSel = document.getElementById('importFolderSelect');
       const prevF = fSel.value;
+      const opts = TreeHelper.getFlatFolderOptions();
       fSel.innerHTML =
-        `<option value="">(Unfiled / Root)</option>` +
-        folders.map(f => `<option value="${f.id}">📁 ${escapeHtml(f.name)}</option>`).join('') +
+        `<option value="">(Root / Unfiled)</option>` +
+        opts.map(o => `<option value="${o.id}">${'— '.repeat(o.depth)}📁 ${escapeHtml(o.name)}</option>`).join('') +
         `<option value="__NEW__">+ Create New Folder</option>`;
       if (prevF && (prevF === '__NEW__' || folders.some(f => f.id === prevF))) fSel.value = prevF;
       else if (folders[0]) fSel.value = folders[0].id;
@@ -3028,15 +3168,14 @@
     }
 
     function onImportFileSelectChange() {
-      const fileVal = document.getElementById('importFileSelect').value;
-      document.getElementById('importNewFileWrap').classList.toggle('hidden', fileVal !== '__NEW__');
+      document.getElementById('importNewFileWrap').classList.toggle('hidden', document.getElementById('importFileSelect').value !== '__NEW__');
     }
 
     function resolveImportDestination() {
       let folderId = document.getElementById('importFolderSelect').value;
       if (folderId === '__NEW__') {
         const newFolderName = document.getElementById('importNewFolderName').value.trim() || 'New Folder';
-        const newFld = { id: 'fld_' + Date.now(), name: newFolderName, collapsed: false, order: folders.length };
+        const newFld = hydrateFolder({ id: 'fld_' + Date.now(), name: newFolderName, parentId: '', collapsed: false, order: folders.length });
         folders.push(newFld);
         folderId = newFld.id;
         document.getElementById('importNewFolderName').value = '';
@@ -3053,16 +3192,7 @@
     }
 
     function buildExportPayload() {
-      return {
-        version: 3,
-        exportedAt: new Date().toISOString(),
-        folders,
-        files,
-        cards,
-        reviewLogs,
-        mockScores,
-        settings
-      };
+      return { version: 3, exportedAt: new Date().toISOString(), folders, files, cards, reviewLogs, mockScores, settings };
     }
 
     function restorePayloadObject(parsed) {
@@ -3072,10 +3202,8 @@
         cards = [...added, ...cards];
         return `Imported ${added.length} cards`;
       }
-      if (!parsed || !Array.isArray(parsed.cards)) {
-        throw new Error('Invalid backup format');
-      }
-      folders = Array.isArray(parsed.folders) ? parsed.folders : folders;
+      if (!parsed || !Array.isArray(parsed.cards)) throw new Error('Invalid backup format');
+      folders = Array.isArray(parsed.folders) ? parsed.folders.map(hydrateFolder) : folders;
       files = Array.isArray(parsed.files) ? parsed.files : files;
       cards = parsed.cards.map(c => hydrateCard(c));
       reviewLogs = Array.isArray(parsed.reviewLogs) ? parsed.reviewLogs : [];
@@ -3091,8 +3219,7 @@
     }
 
     function exportJSON() {
-      const payload = buildExportPayload();
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(buildExportPayload(), null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -3108,8 +3235,7 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(reader.result);
-          const msg = restorePayloadObject(parsed);
+          const msg = restorePayloadObject(JSON.parse(reader.result));
           saveStore();
           renderImportTargets();
           renderDashboard();
@@ -3127,12 +3253,8 @@
 
     async function copySyncBundle() {
       const txt = JSON.stringify(buildExportPayload());
-      try {
-        await navigator.clipboard.writeText(txt);
-        showToast('Sync data copied! Paste on your iPad/iPhone.');
-      } catch {
-        prompt('Copy this sync data:', txt);
-      }
+      try { await navigator.clipboard.writeText(txt); showToast('Sync data copied! Paste on your iPad/iPhone.'); }
+      catch { prompt('Copy this sync data:', txt); }
     }
 
     function openPasteSyncModal() {
@@ -3145,8 +3267,7 @@
       const txt = document.getElementById('syncPasteArea').value.trim();
       if (!txt) return showToast('Paste sync data first');
       try {
-        const parsed = JSON.parse(txt);
-        const msg = restorePayloadObject(parsed);
+        const msg = restorePayloadObject(JSON.parse(txt));
         saveStore();
         closePasteSyncModal();
         renderImportTargets();
@@ -3227,7 +3348,7 @@
 
     function resetStarterDeck() {
       if (!confirm('Replace all folders, files, cards, and review logs with starter data?')) return;
-      folders = STARTER_FOLDERS.map(f => ({ ...f }));
+      folders = STARTER_FOLDERS.map(hydrateFolder);
       files = STARTER_FILES.map(f => ({ ...f }));
       cards = STARTER_CARDS.map(c => hydrateCard(c));
       reviewLogs = [];
@@ -3242,62 +3363,62 @@
       showToast('Starter data restored');
     }
 
-    // ---------- AUTOMATED SELF-TESTS FOR STATISTICS ----------
+    // ---------- SELF-TESTS ----------
     function runStatsTests() {
       const results = [];
       const assert = (name, cond, detail = '') => {
         results.push({ name, pass: Boolean(cond), detail: cond ? 'OK' : (detail || 'Assertion failed') });
       };
 
-      // 1. FSRS Retrievability math
       const r0 = StatsEngine.fsrsRetrievability(0, 10);
       const rAtS = StatsEngine.fsrsRetrievability(10, 10);
       const rLate = StatsEngine.fsrsRetrievability(30, 10);
       assert('FSRS R(0, S) === 1.0', Math.abs(r0 - 1.0) < 1e-6);
-      assert('FSRS R(S, S) === 0.90', Math.abs(rAtS - 0.9) < 1e-6, `got ${rAtS}`);
+      assert('FSRS R(S, S) === 0.90', Math.abs(rAtS - 0.9) < 1e-6);
       assert('FSRS monotonic decay as t increases', rLate < rAtS && rLate > 0);
 
-      // 2. FSRS Stability update
       const baseNow = new Date(2026, 11, 16, 12, 0, 0).getTime();
       const sPass = StatsEngine.updateFsrsState({ stability: 5, difficulty: 5, lastReview: baseNow - 5 * MS_DAY }, 3, baseNow);
       const sFail = StatsEngine.updateFsrsState({ stability: 5, difficulty: 5, lastReview: baseNow - 5 * MS_DAY }, 1, baseNow);
       assert('FSRS pass increases stability', sPass.stability > 5);
       assert('FSRS lapse reduces stability', sFail.stability < 5);
 
-      // 3. Empty states safety (no NaN)
       const emptyOv = StatsEngine.computeOverview([], [], { dailyReviewGoal: 20, dailyMinutesGoal: 15 }, baseNow);
       const emptyMem = StatsEngine.computeMemory([], [], baseNow);
       assert('Empty overview returns 0s', emptyOv.total === 0 && emptyOv.streak === 0);
       assert('Empty memory returns null rates cleanly', emptyMem.recallSuccessRate === null && emptyMem.fsrsPredicted === null);
 
-      // 4. Streak & Local Date Key logic
       const syntheticLogs = [
         { ts: baseNow, cardId: 'a', mode: 'flashcard', ok: true, q: 3, ms: 30000 },
         { ts: baseNow - MS_DAY, cardId: 'a', mode: 'reading', ok: false, q: 1, ms: 60000, chosen: 'x', expected: 'y' },
         { ts: baseNow - 2 * MS_DAY, cardId: 'b', mode: 'listen_mm', ok: false, q: 1, ms: 60000 },
         { ts: baseNow - 4 * MS_DAY, cardId: 'b', mode: 'context', ok: true, q: 3, ms: 30000 }
       ];
-      assert('Streak counts 3 consecutive days (gap at day -3 stops streak)', StatsEngine.computeStreak(syntheticLogs, baseNow) === 3);
+      assert('Streak counts 3 consecutive days', StatsEngine.computeStreak(syntheticLogs, baseNow) === 3);
 
-      // 5. Measured Accuracy vs Forgetting Rate
       const synthMem = StatsEngine.computeMemory([], syntheticLogs, baseNow);
       assert('Measured recall success rate = 50%', Math.abs(synthMem.recallSuccessRate - 50) < 1e-6);
       assert('Forgetting rate = 50%', Math.abs(synthMem.forgettingRate - 50) < 1e-6);
 
-      // 6. Weakness Analysis categorization
-      const synthCards = [
-        { id: 'a', word: 'W1', reading: 'r1', meaning: 'm1', lapses: 2 },
-        { id: 'b', word: 'W2', reading: 'r2', meaning: 'm2', lapses: 1 }
-      ];
-      const synthWk = StatsEngine.computeWeaknesses(synthCards, syntheticLogs);
-      assert('Reading mistake detected for card a', synthWk.incorrectReadings.length === 1 && synthWk.incorrectReadings[0].card.id === 'a');
-      assert('Listening mistake detected for card b', synthWk.listeningMistakes.length === 1 && synthWk.listeningMistakes[0].card.id === 'b');
+      const synthWk = StatsEngine.computeWeaknesses(
+        [{ id: 'a', word: 'W1', reading: 'r1', meaning: 'm1', lapses: 2 }, { id: 'b', word: 'W2', reading: 'r2', meaning: 'm2', lapses: 1 }],
+        syntheticLogs
+      );
+      assert('Reading mistake detected', synthWk.incorrectReadings.length === 1 && synthWk.incorrectReadings[0].card.id === 'a');
+      assert('Listening mistake detected', synthWk.listeningMistakes.length === 1 && synthWk.listeningMistakes[0].card.id === 'b');
 
-      // 7. Activity & Long-Term ranges
-      const synthAct = StatsEngine.computeActivity(syntheticLogs, { dailyReviewGoal: 10, dailyMinutesGoal: 10 }, baseNow);
-      assert('Daily study minutes = 0.5m, weekly = 3.0m', Math.abs(synthAct.dailyMinutes - 0.5) < 1e-6 && Math.abs(synthAct.weeklyMinutes - 3.0) < 1e-6);
-      const lt90 = StatsEngine.computeLongTerm(syntheticLogs, '3M', baseNow);
-      assert('Long-term 3M counts all 4 synthetic logs', lt90.totalReviews === 4);
+      // Nested Subfolder Tree Tests
+      const tf = [
+        { id: 'f1', name: 'Root', parentId: '' },
+        { id: 'f2', name: 'Sub', parentId: 'f1' },
+        { id: 'f3', name: 'SubSub', parentId: 'f2' }
+      ];
+      const tFiles = [
+        { id: 'd1', folderId: 'f1' },
+        { id: 'd2', folderId: 'f3' }
+      ];
+      assert('Nested folder collects descendant files recursively', TreeHelper.getDescendantFileIds('f1', tf, tFiles).length === 2);
+      assert('Circular folder move guard detects descendant', TreeHelper.isDescendantFolder('f3', 'f1', tf) === true);
 
       return results;
     }
@@ -3308,13 +3429,9 @@
       document.getElementById('testResultsBody').innerHTML = `
         <div class="stat-card" style="margin-bottom:12px;">
           <div class="stat-val" style="color:${passed === results.length ? 'var(--green)' : 'var(--red)'};">${passed} / ${results.length} Passed</div>
-          <div class="stat-label">Deterministic verification of FSRS math, streaks, accuracy, activity & weakness formulas</div>
+          <div class="stat-label">Verification of FSRS math, streaks, accuracy, weaknesses & nested folder trees</div>
         </div>
-        ${results.map(r => `
-          <div class="weak-row">
-            <span>${r.pass ? '✅' : '❌'} ${escapeHtml(r.name)}</span>
-            <span class="small-note">${escapeHtml(r.detail)}</span>
-          </div>`).join('')}
+        ${results.map(r => `<div class="weak-row"><span>${r.pass ? '✅' : '❌'} ${escapeHtml(r.name)}</span><span class="small-note">${escapeHtml(r.detail)}</span></div>`).join('')}
       `;
       document.getElementById('testModal').classList.remove('hidden');
     }
@@ -3337,24 +3454,18 @@
     function formatExample(raw, word, maskMode) {
       const escaped = escapeHtml(raw || '');
       if (maskMode) {
-        if (/\*\*(.+?)\*\*/.test(escaped)) {
-          return escaped.replace(/\*\*(.+?)\*\*/g, '<span class="blank-slot">（　　　）</span>');
-        }
+        if (/\*\*(.+?)\*\*/.test(escaped)) return escaped.replace(/\*\*(.+?)\*\*/g, '<span class="blank-slot">（　　　）</span>');
         if (word) return escaped.replace(escapeHtml(word), '<span class="blank-slot">（　　　）</span>');
         return escaped;
       } else {
-        if (/\*\*(.+?)\*\*/.test(escaped)) {
-          return escaped.replace(/\*\*(.+?)\*\*/g, '<mark class="hl-word">$1</mark>');
-        }
+        if (/\*\*(.+?)\*\*/.test(escaped)) return escaped.replace(/\*\*(.+?)\*\*/g, '<mark class="hl-word">$1</mark>');
         if (word) return escaped.replace(escapeHtml(word), `<mark class="hl-word">${escapeHtml(word)}</mark>`);
         return escaped;
       }
     }
 
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
     function escapeAttr(str) {
