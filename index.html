@@ -26,6 +26,7 @@
       --red: #ef4444;
       --red-soft: rgba(239, 68, 68, 0.16);
       --blue: #38bdf8;
+      --purple: #c084fc;
       --radius: 16px;
       --safe-top: env(safe-area-inset-top, 12px);
       --safe-bottom: env(safe-area-inset-bottom, 12px);
@@ -54,9 +55,16 @@
 
     .app-shell {
       display: flex; flex-direction: column;
-      min-height: 100vh; max-width: 580px; margin: 0 auto;
+      min-height: 100vh; max-width: 620px; margin: 0 auto;
       padding-top: var(--safe-top);
       padding-bottom: calc(78px + var(--safe-bottom));
+    }
+
+    @media (min-width: 768px) {
+      .app-shell { max-width: 960px; }
+      #view-study .study-stage { max-width: 580px; margin: 0 auto; }
+      .stats-bento { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .stats-bento .span-2 { grid-column: span 2; }
     }
 
     header {
@@ -105,9 +113,7 @@
     .mode-btn span { display: block; font-size: 16px; margin-bottom: 3px; }
 
     /* Dashboard Folders & Files */
-    .dash-actions {
-      display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
-    }
+    .dash-actions { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .folder-box {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); margin-bottom: 12px; overflow: hidden;
@@ -140,10 +146,7 @@
       padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .play-mini:active { transform: scale(0.95); }
-
-    .chk-box {
-      width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0;
-    }
+    .chk-box { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
 
     .stack-bar {
       position: sticky; top: 52px; z-index: 12;
@@ -158,6 +161,7 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 18px; position: relative;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+      margin-bottom: 12px;
     }
     .card-top {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -171,6 +175,8 @@
     body.light .badge { color: var(--primary); }
     .badge.pos { background: var(--surface-2); color: var(--muted); }
     .badge.leech { background: var(--red-soft); color: var(--red); }
+    .badge.green { background: var(--green-soft); color: var(--green); }
+    .badge.amber { background: var(--amber-soft); color: var(--amber); }
 
     .icon-btn {
       background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
@@ -184,9 +190,7 @@
       font-size: 16px; color: var(--blue); font-weight: 600; min-height: 24px;
       margin-bottom: 4px; letter-spacing: 0.04em;
     }
-    .jp-reading.obscured {
-      filter: blur(6px); opacity: 0.35; user-select: none; cursor: pointer;
-    }
+    .jp-reading.obscured { filter: blur(6px); opacity: 0.35; user-select: none; cursor: pointer; }
     .jp-word { font-size: 36px; font-weight: 800; line-height: 1.25; letter-spacing: 0.03em; }
 
     .audio-hero {
@@ -198,7 +202,6 @@
     .audio-hero span { font-size: 11px; margin-top: 2px; color: var(--muted); }
 
     .divider { height: 1px; background: var(--border); margin: 14px 0; }
-
     .meaning-box { font-size: 18px; font-weight: 700; text-align: center; line-height: 1.5; }
     .section-label {
       font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
@@ -209,7 +212,6 @@
       background: var(--surface-2); border: 1px solid var(--border);
       padding: 6px 10px; border-radius: 8px; font-size: 13px; cursor: pointer;
     }
-
     .example-box {
       background: var(--bg); border: 1px solid var(--border);
       border-radius: 12px; padding: 12px 14px;
@@ -221,13 +223,11 @@
       border-radius: 5px; font-weight: 700;
     }
     body.light mark.hl-word { color: var(--primary); }
-
     .blank-slot {
       display: inline-block; min-width: 72px; text-align: center;
       border-bottom: 2px solid var(--primary); color: var(--primary);
       font-weight: 700; padding: 0 6px; margin: 0 2px;
     }
-
     .nuance-box {
       background: var(--amber-soft); border-left: 3px solid var(--amber);
       border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.55;
@@ -243,9 +243,7 @@
     .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .btn-danger { background: var(--red-soft); color: var(--red); border: 1px solid var(--red); }
 
-    .srs-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px;
-    }
+    .srs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
     .srs-btn {
       border: 1px solid var(--border); border-radius: 12px; padding: 10px 4px;
       cursor: pointer; text-align: center; font-weight: 700; font-size: 13px;
@@ -269,10 +267,8 @@
     .choice-btn.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); }
     .choice-btn.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); }
 
-    /* Intervals Grid in Settings */
-    .intervals-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 12px;
-    }
+    /* Intervals Grid */
+    .intervals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 12px; }
     .interval-slot {
       background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
       padding: 8px; display: flex; flex-direction: column; gap: 5px;
@@ -298,16 +294,53 @@
     .deck-item-word { font-size: 17px; font-weight: 700; }
     .deck-item-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
-    /* Stats */
-    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    /* Statistics Dashboard */
+    .stats-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (min-width: 768px) { .stats-kpi-grid.cols-4 { grid-template-columns: repeat(4, 1fr); } }
     .stat-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px;
     }
-    .stat-val { font-size: 25px; font-weight: 800; }
-    .stat-label { font-size: 12px; color: var(--muted); margin-top: 3px; }
-    .bar-track { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 6px; }
-    .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+    .stat-val { font-size: 22px; font-weight: 800; line-height: 1.2; }
+    .stat-label { font-size: 11px; color: var(--muted); margin-top: 3px; font-weight: 600; }
+    .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .bar-track { height: 9px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.3s; }
+    .segmented-bar {
+      display: flex; height: 12px; border-radius: 999px; overflow: hidden;
+      background: var(--surface-2); margin: 10px 0;
+    }
+    .seg { height: 100%; }
+
+    .chart-wrap { width: 100%; overflow-x: auto; margin-top: 8px; }
+    .chart-svg { width: 100%; height: auto; display: block; }
+    .heatmap-wrap { overflow-x: auto; padding-bottom: 4px; }
+    .heatmap-grid { display: flex; gap: 3px; }
+    .heatmap-col { display: flex; flex-direction: column; gap: 3px; }
+    .hm-cell {
+      width: 13px; height: 13px; border-radius: 3px; background: var(--surface-2);
+      cursor: pointer; border: 1px solid rgba(255,255,255,0.03);
+    }
+    body.light .hm-cell { border-color: rgba(0,0,0,0.05); }
+    .hm-1 { background: rgba(16, 185, 129, 0.28); }
+    .hm-2 { background: rgba(16, 185, 129, 0.52); }
+    .hm-3 { background: rgba(16, 185, 129, 0.78); }
+    .hm-4 { background: #10b981; }
+
+    .weak-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 9px 10px; border-radius: 10px; background: var(--bg);
+      border: 1px solid var(--border); margin-bottom: 7px; font-size: 13px;
+    }
+    .seg-tabs { display: flex; gap: 6px; background: var(--bg); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+    .seg-tab {
+      flex: 1; background: none; border: none; color: var(--muted); font-size: 12px;
+      font-weight: 700; padding: 6px 8px; border-radius: 7px; cursor: pointer;
+    }
+    .seg-tab.active { background: var(--primary); color: #fff; }
+
+    .stat-title-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .stat-title-row h3 { margin: 0; font-size: 15px; }
 
     /* Bottom Nav */
     nav.bottom-nav {
@@ -315,8 +348,9 @@
       background: var(--surface); border-top: 1px solid var(--border);
       padding: 6px 4px calc(6px + var(--safe-bottom));
       display: grid; grid-template-columns: repeat(5, 1fr);
-      max-width: 580px; margin: 0 auto; z-index: 20;
+      max-width: 620px; margin: 0 auto; z-index: 20;
     }
+    @media (min-width: 768px) { nav.bottom-nav { max-width: 960px; } }
     .nav-btn {
       background: none; border: none; color: var(--muted);
       display: flex; flex-direction: column; align-items: center; gap: 2px;
@@ -330,14 +364,14 @@
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
       display: flex; align-items: flex-end; justify-content: center; z-index: 50;
     }
+    @media (min-width: 768px) { .modal-backdrop { align-items: center; } }
     .modal {
       background: var(--bg); width: 100%; max-width: 580px; max-height: 90vh;
       border-radius: 20px 20px 0 0; padding: 18px 16px calc(24px + var(--safe-bottom));
       overflow-y: auto; border-top: 1px solid var(--border);
     }
-    .modal-header {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
-    }
+    @media (min-width: 768px) { .modal { border-radius: 20px; border: 1px solid var(--border); padding-bottom: 20px; } }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -385,28 +419,33 @@
 
       <!-- PLAY / STUDY & GAMES -->
       <section id="view-study" class="hidden">
-        <div class="playing-banner">
-          <div style="min-width:0;">
-            <div class="small-note" style="font-size:10px;text-transform:uppercase;font-weight:700;">Playing Deck</div>
-            <div id="playingScopeLabel" style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">All Decks</div>
+        <div class="study-stage">
+          <div class="playing-banner">
+            <div style="min-width:0;">
+              <div class="small-note" style="font-size:10px;text-transform:uppercase;font-weight:700;">Playing Deck</div>
+              <div id="playingScopeLabel" style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">All Decks</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="icon-btn" onclick="reshuffleSession()">🔀 Shuffle</button>
+              <button class="icon-btn" onclick="switchTab('dashboard')">Change</button>
+            </div>
           </div>
-          <button class="icon-btn" onclick="switchTab('dashboard')">Change</button>
+
+          <div class="filter-row" id="studyFilters"></div>
+
+          <div class="mode-scroll">
+            <button class="mode-btn active" data-mode="flashcard" onclick="setStudyMode('flashcard')"><span>🗂️</span>Flashcard</button>
+            <button class="mode-btn" data-mode="mm_jp" onclick="setStudyMode('mm_jp')"><span>🇲🇲→🇯🇵</span>Meaning→JP</button>
+            <button class="mode-btn" data-mode="jp_mm" onclick="setStudyMode('jp_mm')"><span>🇯🇵→🇲🇲</span>JP→Meaning</button>
+            <button class="mode-btn" data-mode="type_word" onclick="setStudyMode('type_word')"><span>⌨️</span>Type Word</button>
+            <button class="mode-btn" data-mode="listen_mm" onclick="setStudyMode('listen_mm')"><span>🎧→🇲🇲</span>Listen→Mean</button>
+            <button class="mode-btn" data-mode="listen_jp" onclick="setStudyMode('listen_jp')"><span>🎧→🇯🇵</span>Listen→Word</button>
+            <button class="mode-btn" data-mode="reading" onclick="setStudyMode('reading')"><span>あ</span>Kanji Read</button>
+            <button class="mode-btn" data-mode="context" onclick="setStudyMode('context')"><span>📝</span>Context Blank</button>
+          </div>
+
+          <div id="studyContainer"></div>
         </div>
-
-        <div class="filter-row" id="studyFilters"></div>
-
-        <div class="mode-scroll">
-          <button class="mode-btn active" data-mode="flashcard" onclick="setStudyMode('flashcard')"><span>🗂️</span>Flashcard</button>
-          <button class="mode-btn" data-mode="mm_jp" onclick="setStudyMode('mm_jp')"><span>🇲🇲→🇯🇵</span>Meaning→JP</button>
-          <button class="mode-btn" data-mode="jp_mm" onclick="setStudyMode('jp_mm')"><span>🇯🇵→🇲🇲</span>JP→Meaning</button>
-          <button class="mode-btn" data-mode="type_word" onclick="setStudyMode('type_word')"><span>⌨️</span>Type Word</button>
-          <button class="mode-btn" data-mode="listen_mm" onclick="setStudyMode('listen_mm')"><span>🎧→🇲🇲</span>Listen→Mean</button>
-          <button class="mode-btn" data-mode="listen_jp" onclick="setStudyMode('listen_jp')"><span>🎧→🇯🇵</span>Listen→Word</button>
-          <button class="mode-btn" data-mode="reading" onclick="setStudyMode('reading')"><span>あ</span>Kanji Read</button>
-          <button class="mode-btn" data-mode="context" onclick="setStudyMode('context')"><span>📝</span>Context Blank</button>
-        </div>
-
-        <div id="studyContainer"></div>
       </section>
 
       <!-- CARDS BROWSER -->
@@ -422,7 +461,7 @@
         <div id="deckList"></div>
       </section>
 
-      <!-- STATS VIEW -->
+      <!-- STATISTICS DASHBOARD -->
       <section id="view-stats" class="hidden">
         <div id="statsContainer"></div>
       </section>
@@ -434,6 +473,20 @@
           <p class="small-note" style="margin-top:0;">Adjust how long until the next review at each Box (1 to 10). "Again" resets to Box 1, "Good" moves +1 Box, "Easy" moves +2 Boxes.</p>
           <div class="intervals-grid" id="intervalsGrid"></div>
           <button class="btn btn-secondary" onclick="resetDefaultIntervals()">Reset Default 10 Intervals</button>
+        </div>
+
+        <div class="card" style="margin-bottom:12px;">
+          <h3 style="margin:0 0 8px;">Daily Study Goals</h3>
+          <div class="row-2">
+            <div class="field" style="margin-bottom:0;">
+              <label>Daily Review Goal (cards)</label>
+              <input class="input" type="number" min="1" id="dailyReviewGoalInput" onchange="saveGoalInputs()" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>Daily Study Goal (minutes)</label>
+              <input class="input" type="number" min="1" id="dailyMinutesGoalInput" onchange="saveGoalInputs()" />
+            </div>
+          </div>
         </div>
 
         <div class="card" style="margin-bottom:12px;">
@@ -486,10 +539,15 @@
           <input type="file" id="importCsvInput" accept=".csv,text/csv" class="hidden" onchange="importCSVFile(event)" />
 
           <div class="divider"></div>
-          <div style="font-weight:700;font-size:14px;margin-bottom:6px;">Full App Backup (All Folders, Files & Progress)</div>
+          <div style="font-weight:700;font-size:14px;margin-bottom:6px;">Cross-Device Sync & Full Backup (All Cards + Statistics)</div>
+          <p class="small-note" style="margin-top:0;">Preserves all folders, files, cards, review history, study minutes, weakness logs, and mock JLPT scores so you can view stats on both iPhone & iPad.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+            <button class="btn btn-secondary" onclick="exportJSON()">⬇️ Export JSON File</button>
+            <button class="btn btn-secondary" onclick="document.getElementById('importJsonInput').click()">⬆️ Import JSON File</button>
+          </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <button class="btn btn-secondary" onclick="exportJSON()">⬇️ Export JSON</button>
-            <button class="btn btn-secondary" onclick="document.getElementById('importJsonInput').click()">⬆️ Import JSON</button>
+            <button class="btn btn-secondary" onclick="copySyncBundle()">📋 Copy Sync Data</button>
+            <button class="btn btn-secondary" onclick="openPasteSyncModal()">📥 Paste Sync Data</button>
           </div>
           <input type="file" id="importJsonInput" accept=".json" class="hidden" onchange="importJSON(event)" />
         </div>
@@ -508,8 +566,11 @@
         </div>
 
         <div class="card">
-          <h3 style="margin:0 0 8px;">Starter Data</h3>
-          <button class="btn btn-danger" onclick="resetStarterDeck()">Reset / Restore Starter Folders & Cards</button>
+          <h3 style="margin:0 0 8px;">Diagnostics & Starter Data</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button class="btn btn-secondary" onclick="runAndShowTests()">🧪 Run Statistics Calculation Self-Tests</button>
+            <button class="btn btn-danger" onclick="resetStarterDeck()">Reset / Restore Starter Folders & Cards</button>
+          </div>
         </div>
       </section>
     </main>
@@ -635,6 +696,70 @@
     </div>
   </div>
 
+  <!-- LOG MOCK JLPT MODAL -->
+  <div id="mockModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeMockModal()">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="margin:0;">Log Mock JLPT Score</h3>
+        <button class="icon-btn" onclick="closeMockModal()">✕ Close</button>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Date</label>
+          <input class="input" type="date" id="mDate" />
+        </div>
+        <div class="field">
+          <label>JLPT Level</label>
+          <input class="input" id="mLevel" placeholder="e.g. N3" />
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Vocab/Language Knowledge (/60)</label>
+          <input class="input" type="number" min="0" max="60" id="mVocabScore" placeholder="e.g. 46" />
+        </div>
+        <div class="field">
+          <label>Total Mock Score (/180)</label>
+          <input class="input" type="number" min="0" max="180" id="mTotalScore" placeholder="e.g. 135" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Note (optional)</label>
+        <input class="input" id="mNote" placeholder="e.g. Official Practice Workbook #1" />
+      </div>
+      <button class="btn btn-primary" onclick="saveMockScore()">Save Mock Score</button>
+    </div>
+  </div>
+
+  <!-- IN-APP MOCK JLPT TEST MODAL -->
+  <div id="inAppMockModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeInAppMock()">
+    <div class="modal" id="inAppMockBody"></div>
+  </div>
+
+  <!-- PASTE SYNC MODAL -->
+  <div id="pasteSyncModal" class="modal-backdrop hidden" onclick="if(event.target===this) closePasteSyncModal()">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="margin:0;">Paste Cross-Device Sync Data</h3>
+        <button class="icon-btn" onclick="closePasteSyncModal()">✕ Close</button>
+      </div>
+      <p class="small-note" style="margin-top:0;">On your other device (iPhone/iPad), tap <b>Copy Sync Data</b> in Settings, then paste it below to restore all decks and statistics.</p>
+      <textarea id="syncPasteArea" placeholder="Paste exported JSON sync data here..."></textarea>
+      <button class="btn btn-primary" style="margin-top:10px;" onclick="applyPastedSync()">Restore Decks & Statistics</button>
+    </div>
+  </div>
+
+  <!-- TEST RESULTS MODAL -->
+  <div id="testModal" class="modal-backdrop hidden" onclick="if(event.target===this) document.getElementById('testModal').classList.add('hidden')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="margin:0;">Statistics Calculation Tests</h3>
+        <button class="icon-btn" onclick="document.getElementById('testModal').classList.add('hidden')">✕ Close</button>
+      </div>
+      <div id="testResultsBody"></div>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <script>
@@ -642,6 +767,7 @@
     const V1_KEY = 'nihongo_jlpt_srs_v1';
     const SETTINGS_KEY = 'nihongo_jlpt_settings_v2';
     const OLD_SETTINGS_KEY = 'nihongo_jlpt_settings_v1';
+    const MS_DAY = 86400000;
 
     const DEFAULT_INTERVALS = [
       { value: 10, unit: 'm' },
@@ -761,13 +887,16 @@
     let folders = [];
     let files = [];
     let cards = [];
+    let reviewLogs = []; // { id, ts, cardId, mode, ok, q, ms, chosen, expected }
+    let mockScores = []; // { id, date, level, vocabScore, totalScore, note }
+
     let settings = {
       hideFurigana: true,
       theme: 'dark',
       geminiKey: '',
       geminiModel: 'gemini-3.5-flash-lite',
-      streak: 0,
-      lastStudyDate: '',
+      dailyReviewGoal: 20,
+      dailyMinutesGoal: 15,
       intervals: DEFAULT_INTERVALS.map(x => ({ ...x }))
     };
 
@@ -775,23 +904,370 @@
     let studyFilter = 'DUE';
     let deckFilter = 'ALL';
     let studyMode = 'flashcard';
-    let activeScope = { type: 'ALL', ids: [], label: 'All Decks' }; // type: ALL | FOLDER | FILE | STACK
+    let activeScope = { type: 'ALL', ids: [], label: 'All Decks' };
     let activeQueue = [];
     let currentIndex = 0;
     let isFlipped = false;
     let tempShowFurigana = false;
     let quizAnswered = false;
     let currentQuizData = null;
+    let questionStartTs = Date.now();
+    let longTermRange = '3M'; // 3M | 6M | 1Y
 
-    // Dashboard Multi-Select Stack
     let multiSelectMode = false;
     let selectedFileIds = new Set();
 
+    // ---------- PURE STATS & FSRS ENGINE (Test-Friendly) ----------
+    const StatsEngine = {
+      toDateKey(ts) {
+        const d = new Date(ts);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      },
+
+      startOfLocalDay(ts) {
+        const d = new Date(ts);
+        d.setHours(0, 0, 0, 0);
+        return d.getTime();
+      },
+
+      // FSRS Power-Law Forgetting Curve: R(t, S) = (1 + (19/81) * (t / S))^-0.5
+      fsrsRetrievability(elapsedDays, stabilityDays) {
+        if (!stabilityDays || stabilityDays <= 0) return 0;
+        const t = Math.max(0, elapsedDays);
+        return Math.pow(1 + (19 / 81) * (t / stabilityDays), -0.5);
+      },
+
+      // FSRS-inspired stability/difficulty update from actual review outcome
+      updateFsrsState(card, quality, nowTs = Date.now()) {
+        const prevS = card.stability || 0;
+        let D = card.difficulty || 5.0;
+        const elapsedDays = card.lastReview ? Math.max(0, (nowTs - card.lastReview) / MS_DAY) : 0;
+
+        // Difficulty adjustment: quality 1=Again, 2=Hard, 3=Good, 4=Easy
+        D = Math.min(10, Math.max(1, D - 0.8 * (quality - 3)));
+
+        let newS;
+        if (quality === 1) {
+          // Lapse reduces stability
+          newS = prevS > 0 ? Math.max(0.25, prevS * 0.35) : 0.25;
+        } else if (prevS <= 0) {
+          // Initial stability
+          const initMap = { 2: 1.0, 3: 2.5, 4: 5.0 };
+          newS = initMap[quality] || 2.5;
+        } else {
+          const R = this.fsrsRetrievability(elapsedDays, prevS);
+          const hardPen = quality === 2 ? 0.8 : 1.0;
+          const easyBonus = quality === 4 ? 1.35 : 1.0;
+          const gain = Math.exp(0.6) * (11 - D) * Math.pow(prevS, -0.2) * (Math.exp((1 - R) * 1.4) - 1) * hardPen * easyBonus;
+          newS = Math.max(prevS + 0.1, prevS * (1 + Math.max(0.05, gain)));
+        }
+        return {
+          stability: Number(newS.toFixed(2)),
+          difficulty: Number(D.toFixed(2))
+        };
+      },
+
+      computeStreak(logs, nowTs = Date.now()) {
+        if (!logs || logs.length === 0) return 0;
+        const activeDays = new Set(logs.map(l => this.toDateKey(l.ts)));
+        const todayStart = this.startOfLocalDay(nowTs);
+        const todayStr = this.toDateKey(todayStart);
+        const yesterdayStr = this.toDateKey(todayStart - MS_DAY);
+
+        let cursor = activeDays.has(todayStr)
+          ? todayStart
+          : (activeDays.has(yesterdayStr) ? todayStart - MS_DAY : null);
+        if (cursor === null) return 0;
+
+        let streak = 0;
+        while (activeDays.has(this.toDateKey(cursor))) {
+          streak++;
+          cursor -= MS_DAY;
+        }
+        return streak;
+      },
+
+      computeOverview(cardList, logs, cfg, nowTs = Date.now()) {
+        let newCount = 0, learningCount = 0, relearningCount = 0, masteredCount = 0, dueCount = 0;
+        cardList.forEach(c => {
+          const isDue = c.nextReview <= nowTs;
+          if (isDue) dueCount++;
+          const box = c.box || 0;
+          const neverReviewed = box === 0 && !c.lastReview;
+          if (neverReviewed) newCount++;
+          else if (c.isRelearning || (c.lapses > 0 && box <= 1 && c.lastReview)) relearningCount++;
+          else if (box >= 8 || (c.stability && c.stability >= 21)) masteredCount++;
+          else learningCount++;
+        });
+
+        const todayStart = this.startOfLocalDay(nowTs);
+        const weekStart = todayStart - 6 * MS_DAY;
+        const todayLogs = logs.filter(l => l.ts >= todayStart && l.ts <= nowTs);
+        const weekLogs = logs.filter(l => l.ts >= weekStart && l.ts <= nowTs);
+        const reviewGoal = Math.max(1, cfg.dailyReviewGoal || 20);
+        const minGoal = Math.max(1, cfg.dailyMinutesGoal || 15);
+        const todayMinutes = todayLogs.reduce((s, l) => s + (l.ms || 0), 0) / 60000;
+
+        return {
+          total: cardList.length,
+          newCount, learningCount, relearningCount, masteredCount, dueCount,
+          todayReviews: todayLogs.length,
+          weekReviews: weekLogs.length,
+          dailyReviewPct: Math.min(100, Math.round((todayLogs.length / reviewGoal) * 100)),
+          weeklyReviewPct: Math.min(100, Math.round((weekLogs.length / (reviewGoal * 7)) * 100)),
+          todayMinutes,
+          dailyMinutesPct: Math.min(100, Math.round((todayMinutes / minGoal) * 100)),
+          streak: this.computeStreak(logs, nowTs)
+        };
+      },
+
+      computeMemory(cardList, logs, nowTs = Date.now()) {
+        const totalReviews = logs.length;
+        const okCount = logs.filter(l => l.ok).length;
+        const recallSuccessRate = totalReviews > 0 ? (okCount / totalReviews) * 100 : null;
+
+        // Non-new reviews for forgetting rate (quality===1 or !ok on previously seen cards)
+        const failCount = logs.filter(l => !l.ok || l.q === 1).length;
+        const forgettingRate = totalReviews > 0 ? (failCount / totalReviews) * 100 : null;
+
+        // Relearning rate: proportion of reviews happening while card was in relearning or resulting in lapse
+        const relearnReviews = logs.filter(l => l.wasRelearning || l.q === 1).length;
+        const relearningRate = totalReviews > 0 ? (relearnReviews / totalReviews) * 100 : null;
+
+        // FSRS Predicted Retention across reviewed cards
+        const reviewedCards = cardList.filter(c => c.lastReview && c.stability > 0);
+        let fsrsPredicted = null;
+        if (reviewedCards.length > 0) {
+          const sumR = reviewedCards.reduce((sum, c) => {
+            const elapsed = Math.max(0, (nowTs - c.lastReview) / MS_DAY);
+            return sum + this.fsrsRetrievability(elapsed, c.stability);
+          }, 0);
+          fsrsPredicted = (sumR / reviewedCards.length) * 100;
+        }
+
+        const matureCount = cardList.filter(c => (c.stability && c.stability >= 21) || (c.box || 0) >= 8).length;
+
+        // Daily measured accuracy over last 14 active days
+        const byDay = new Map();
+        logs.forEach(l => {
+          const k = this.toDateKey(l.ts);
+          if (!byDay.has(k)) byDay.set(k, { ok: 0, total: 0 });
+          const entry = byDay.get(k);
+          entry.total++;
+          if (l.ok) entry.ok++;
+        });
+        const accuracySeries = Array.from(byDay.entries())
+          .sort((a, b) => a[0].localeCompare(b[0]))
+          .slice(-14)
+          .map(([date, d]) => ({ date, pct: Math.round((d.ok / d.total) * 100), total: d.total }));
+
+        return {
+          totalReviews,
+          okCount,
+          failCount,
+          recallSuccessRate,
+          forgettingRate,
+          relearningRate,
+          fsrsPredicted,
+          reviewedCardsCount: reviewedCards.length,
+          matureCount,
+          accuracySeries
+        };
+      },
+
+      computeActivity(logs, cfg, nowTs = Date.now()) {
+        const todayStart = this.startOfLocalDay(nowTs);
+        const weekStart = todayStart - 6 * MS_DAY;
+        const monthStart = todayStart - 29 * MS_DAY;
+
+        let dailyMs = 0, weeklyMs = 0, monthlyMs = 0;
+        let dailyCnt = 0, weeklyCnt = 0, monthlyCnt = 0;
+        const dayMap = new Map();
+
+        logs.forEach(l => {
+          const ms = l.ms || 0;
+          const k = this.toDateKey(l.ts);
+          if (!dayMap.has(k)) dayMap.set(k, { count: 0, ms: 0 });
+          const d = dayMap.get(k);
+          d.count++;
+          d.ms += ms;
+
+          if (l.ts >= todayStart) { dailyMs += ms; dailyCnt++; }
+          if (l.ts >= weekStart) { weeklyMs += ms; weeklyCnt++; }
+          if (l.ts >= monthStart) { monthlyMs += ms; monthlyCnt++; }
+        });
+
+        const minGoal = Math.max(1, cfg.dailyMinutesGoal || 15);
+        const revGoal = Math.max(1, cfg.dailyReviewGoal || 20);
+        const goalCompletionPct = Math.min(100, Math.round(
+          ((Math.min(1, dailyCnt / revGoal) + Math.min(1, (dailyMs / 60000) / minGoal)) / 2) * 100
+        ));
+
+        return {
+          dailyMinutes: dailyMs / 60000,
+          weeklyMinutes: weeklyMs / 60000,
+          monthlyMinutes: monthlyMs / 60000,
+          dailyReviews: dailyCnt,
+          weeklyReviews: weeklyCnt,
+          monthlyReviews: monthlyCnt,
+          totalReviews: logs.length,
+          goalCompletionPct,
+          dayMap
+        };
+      },
+
+      computeWeaknesses(cardList, logs) {
+        const cardMap = new Map(cardList.map(c => [c.id, c]));
+        const statsByCard = new Map();
+
+        const getStat = (id) => {
+          if (!statsByCard.has(id)) {
+            statsByCard.set(id, {
+              cardId: id, total: 0, fails: 0, readingFails: 0,
+              listeningFails: 0, usageFails: 0, synonymFails: 0,
+              confusedWith: new Map()
+            });
+          }
+          return statsByCard.get(id);
+        };
+
+        logs.forEach(l => {
+          if (!cardMap.has(l.cardId)) return;
+          const st = getStat(l.cardId);
+          st.total++;
+          if (!l.ok) {
+            st.fails++;
+            if (l.mode === 'reading') st.readingFails++;
+            if (l.mode === 'listen_mm' || l.mode === 'listen_jp') st.listeningFails++;
+            if (l.mode === 'context' || l.mode === 'type_word') st.usageFails++;
+            if ((l.mode === 'mm_jp' || l.mode === 'jp_mm' || l.mode === 'context') && l.chosen && l.chosen !== l.expected) {
+              st.synonymFails++;
+              st.confusedWith.set(l.chosen, (st.confusedWith.get(l.chosen) || 0) + 1);
+            }
+          }
+        });
+
+        const enrich = (st) => ({ card: cardMap.get(st.cardId), ...st });
+
+        const frequentlyForgotten = cardList
+          .filter(c => (c.lapses || 0) > 0 || (statsByCard.get(c.id)?.fails || 0) > 0)
+          .map(c => ({
+            card: c,
+            lapses: c.lapses || 0,
+            fails: statsByCard.get(c.id)?.fails || 0,
+            total: statsByCard.get(c.id)?.total || 0
+          }))
+          .sort((a, b) => (b.lapses * 2 + b.fails) - (a.lapses * 2 + a.fails))
+          .slice(0, 6);
+
+        const allEnriched = Array.from(statsByCard.values()).map(enrich);
+
+        const incorrectReadings = allEnriched
+          .filter(x => x.readingFails > 0)
+          .sort((a, b) => b.readingFails - a.readingFails).slice(0, 5);
+
+        const listeningMistakes = allEnriched
+          .filter(x => x.listeningFails > 0)
+          .sort((a, b) => b.listeningFails - a.listeningFails).slice(0, 5);
+
+        const incorrectUsage = allEnriched
+          .filter(x => x.usageFails > 0)
+          .sort((a, b) => b.usageFails - a.usageFails).slice(0, 5);
+
+        const confusedSynonyms = allEnriched
+          .filter(x => x.confusedWith.size > 0)
+          .map(x => {
+            const topConfused = Array.from(x.confusedWith.entries()).sort((a, b) => b[1] - a[1])[0];
+            return { ...x, topConfusedWord: topConfused[0], topConfusedCount: topConfused[1] };
+          })
+          .sort((a, b) => b.synonymFails - a.synonymFails).slice(0, 5);
+
+        // Combined weak words needing additional practice
+        const practicePriority = cardList
+          .map(c => {
+            const st = statsByCard.get(c.id);
+            const acc = st && st.total > 0 ? st.ok !== undefined ? 1 : (st.total - st.fails) / st.total : 1;
+            const score = (c.lapses || 0) * 3 + (st ? st.fails * 2 : 0) + (acc < 0.7 ? 2 : 0);
+            return { card: c, score, lapses: c.lapses || 0, fails: st?.fails || 0, total: st?.total || 0 };
+          })
+          .filter(x => x.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 10);
+
+        return {
+          frequentlyForgotten,
+          incorrectReadings,
+          confusedSynonyms,
+          incorrectUsage,
+          listeningMistakes,
+          practicePriority
+        };
+      },
+
+      computeLongTerm(logs, rangeKey, nowTs = Date.now()) {
+        const days = rangeKey === '1Y' ? 365 : (rangeKey === '6M' ? 180 : 90);
+        const startTs = this.startOfLocalDay(nowTs) - (days - 1) * MS_DAY;
+        const windowLogs = logs.filter(l => l.ts >= startTs && l.ts <= nowTs);
+
+        // Bucket by week (for 3M) or month (for 6M/1Y)
+        const buckets = new Map();
+        windowLogs.forEach(l => {
+          const d = new Date(l.ts);
+          let key;
+          if (days <= 90) {
+            // Week start Monday/Sunday key
+            const dayStart = this.startOfLocalDay(l.ts);
+            const wk = new Date(dayStart - d.getDay() * MS_DAY);
+            key = this.toDateKey(wk.getTime());
+          } else {
+            key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+          }
+          if (!buckets.has(key)) buckets.set(key, { key, reviews: 0, ok: 0, ms: 0 });
+          const b = buckets.get(key);
+          b.reviews++;
+          if (l.ok) b.ok++;
+          b.ms += (l.ms || 0);
+        });
+
+        const series = Array.from(buckets.values())
+          .sort((a, b) => a.key.localeCompare(b.key))
+          .map(b => ({
+            ...b,
+            accuracy: b.reviews > 0 ? Math.round((b.ok / b.reviews) * 100) : 0,
+            minutes: Math.round(b.ms / 60000)
+          }));
+
+        const totalReviews = windowLogs.length;
+        const totalOk = windowLogs.filter(l => l.ok).length;
+        const avgAccuracy = totalReviews > 0 ? (totalOk / totalReviews) * 100 : null;
+        const totalHours = windowLogs.reduce((s, l) => s + (l.ms || 0), 0) / 3600000;
+
+        // Retention improvement: compare first half vs second half of logs in window (requires >= 10 reviews)
+        let retentionDelta = null;
+        if (windowLogs.length >= 10) {
+          const sorted = [...windowLogs].sort((a, b) => a.ts - b.ts);
+          const mid = Math.floor(sorted.length / 2);
+          const first = sorted.slice(0, mid);
+          const second = sorted.slice(mid);
+          const firstAcc = (first.filter(l => l.ok).length / first.length) * 100;
+          const secondAcc = (second.filter(l => l.ok).length / second.length) * 100;
+          retentionDelta = secondAcc - firstAcc;
+        }
+
+        return { days, series, totalReviews, avgAccuracy, totalHours, retentionDelta };
+      }
+    };
+
+    // ---------- APP INIT & STORAGE ----------
     function init() {
       loadSettings();
       loadStore();
       applyTheme();
       renderIntervalsUI();
+      renderGoalInputs();
       renderImportTargets();
       renderDashboard();
       renderFilters();
@@ -837,6 +1313,19 @@
       showToast('Settings saved');
     }
 
+    function renderGoalInputs() {
+      document.getElementById('dailyReviewGoalInput').value = settings.dailyReviewGoal || 20;
+      document.getElementById('dailyMinutesGoalInput').value = settings.dailyMinutesGoal || 15;
+    }
+
+    function saveGoalInputs() {
+      settings.dailyReviewGoal = Math.max(1, parseInt(document.getElementById('dailyReviewGoalInput').value, 10) || 20);
+      settings.dailyMinutesGoal = Math.max(1, parseInt(document.getElementById('dailyMinutesGoalInput').value, 10) || 15);
+      saveSettings();
+      if (currentTab === 'stats') renderStats();
+      showToast('Study goals updated');
+    }
+
     function updateSettingsUI() {
       document.getElementById('toggleFuriganaBtn').textContent = settings.hideFurigana ? 'ON' : 'OFF';
       document.getElementById('toggleThemeBtn').textContent = settings.theme === 'light' ? '☀️ Light' : '🌙 Dark';
@@ -859,6 +1348,12 @@
     }
 
     function hydrateCard(c, fallbackFileId = null) {
+      const box = typeof c.box === 'number' ? Math.max(0, Math.min(10, c.box)) : Math.min(10, c.reps || 0);
+      let stability = typeof c.stability === 'number' ? c.stability : 0;
+      if (stability === 0 && box > 0 && c.lastReview) {
+        const item = settings.intervals[box - 1] || DEFAULT_INTERVALS[0];
+        stability = item.unit === 'd' ? item.value : (item.unit === 'h' ? item.value / 24 : item.value / 1440);
+      }
       return {
         id: c.id || ('id_' + Math.random().toString(36).slice(2, 10)),
         fileId: c.fileId || fallbackFileId || (files[0]?.id || 'fil_default'),
@@ -871,8 +1366,11 @@
         example: c.example || '',
         exampleMeaning: c.exampleMeaning || '',
         nuance: c.nuance || '',
-        box: typeof c.box === 'number' ? Math.max(0, Math.min(10, c.box)) : Math.min(10, c.reps || 0),
+        box,
         lapses: typeof c.lapses === 'number' ? c.lapses : 0,
+        stability,
+        difficulty: typeof c.difficulty === 'number' ? c.difficulty : 5.0,
+        isRelearning: Boolean(c.isRelearning),
         nextReview: typeof c.nextReview === 'number' ? c.nextReview : Date.now(),
         lastReview: c.lastReview || null
       };
@@ -886,10 +1384,11 @@
           folders = Array.isArray(data.folders) ? data.folders : [];
           files = Array.isArray(data.files) ? data.files : [];
           cards = Array.isArray(data.cards) ? data.cards.map(c => hydrateCard(c)) : [];
+          reviewLogs = Array.isArray(data.reviewLogs) ? data.reviewLogs : [];
+          mockScores = Array.isArray(data.mockScores) ? data.mockScores : [];
           if (files.length === 0) files = [{ id: 'fil_default', name: 'My Vocabulary', folderId: '', order: 0 }];
           return;
         }
-        // Migrate from v1 if present
         const rawV1 = localStorage.getItem(V1_KEY);
         if (rawV1) {
           const oldCards = JSON.parse(rawV1);
@@ -900,6 +1399,8 @@
               const targetFile = (c.jlpt || '').toUpperCase() === 'N3' ? 'fil_n3' : 'fil_n4';
               return hydrateCard(c, targetFile);
             });
+            reviewLogs = [];
+            mockScores = [];
             saveStore();
             return;
           }
@@ -908,32 +1409,24 @@
       folders = STARTER_FOLDERS.map(f => ({ ...f }));
       files = STARTER_FILES.map(f => ({ ...f }));
       cards = STARTER_CARDS.map(c => hydrateCard(c));
+      reviewLogs = [];
+      mockScores = [];
       saveStore();
     }
 
     function saveStore() {
-      localStorage.setItem(V2_KEY, JSON.stringify({ folders, files, cards }));
+      localStorage.setItem(V2_KEY, JSON.stringify({ folders, files, cards, reviewLogs, mockScores }));
       updateHeader();
     }
 
     function todayKey() {
-      const d = new Date();
-      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-    }
-
-    function updateStreak() {
-      const today = todayKey();
-      if (settings.lastStudyDate === today) return;
-      const yesterday = new Date(Date.now() - 86400000);
-      const yKey = `${yesterday.getFullYear()}-${yesterday.getMonth() + 1}-${yesterday.getDate()}`;
-      settings.streak = (settings.lastStudyDate === yKey) ? (settings.streak + 1) : 1;
-      settings.lastStudyDate = today;
-      saveSettings();
+      return StatsEngine.toDateKey(Date.now());
     }
 
     function updateHeader() {
       const dueCount = cards.filter(c => c.nextReview <= Date.now()).length;
-      document.getElementById('headerStats').textContent = `🔥 ${settings.streak}d · ${dueCount} due`;
+      const streak = StatsEngine.computeStreak(reviewLogs);
+      document.getElementById('headerStats').textContent = `🔥 ${streak}d · ${dueCount} due`;
     }
 
     function switchTab(tab) {
@@ -945,7 +1438,7 @@
       if (tab === 'study') { renderFilters(); buildQueue(); renderStudy(); }
       if (tab === 'decks') { renderFilters(); renderDeckFileFilter(); renderDecks(); }
       if (tab === 'stats') renderStats();
-      if (tab === 'settings') { renderIntervalsUI(); renderImportTargets(); }
+      if (tab === 'settings') { renderIntervalsUI(); renderGoalInputs(); renderImportTargets(); }
     }
 
     // ---------- 10 INTERVALS SRS ----------
@@ -967,12 +1460,8 @@
     }
 
     function updateIntervalSlot(idx, key, val) {
-      if (key === 'value') {
-        const num = Math.max(1, parseInt(val, 10) || 1);
-        settings.intervals[idx].value = num;
-      } else {
-        settings.intervals[idx].unit = val;
-      }
+      if (key === 'value') settings.intervals[idx].value = Math.max(1, parseInt(val, 10) || 1);
+      else settings.intervals[idx].unit = val;
       saveSettings();
       if (currentTab === 'study') renderStudy();
       showToast(`Box ${idx + 1} updated`);
@@ -985,9 +1474,7 @@
       showToast('Reset to 10 default intervals');
     }
 
-    function formatIntervalObj(item) {
-      return `${item.value}${item.unit}`;
-    }
+    function formatIntervalObj(item) { return `${item.value}${item.unit}`; }
 
     function calcNextReviewTimestamp(item) {
       const val = Math.max(1, item.value || 1);
@@ -1081,15 +1568,23 @@
         activeScope = { type: 'FILE', ids, label };
       } else if (type === 'STACK') {
         activeScope = { type: 'STACK', ids, label };
+      } else if (type === 'CUSTOM_CARDS') {
+        activeScope = { type: 'CUSTOM_CARDS', ids, label };
       } else {
         activeScope = { type: 'ALL', ids: [], label: 'All Decks' };
       }
       document.getElementById('playingScopeLabel').textContent = activeScope.label;
-      // Default to DUE if any due, otherwise ALL so user can play right away!
       const scopedCards = getScopedCards();
       const dueInScope = scopedCards.filter(c => c.nextReview <= Date.now());
-      studyFilter = dueInScope.length > 0 ? 'DUE' : 'ALL';
+      studyFilter = (type === 'CUSTOM_CARDS' || dueInScope.length === 0) ? 'ALL' : 'DUE';
       switchTab('study');
+    }
+
+    function practiceWeakWords() {
+      const wk = StatsEngine.computeWeaknesses(cards, reviewLogs);
+      if (wk.practicePriority.length === 0) return showToast('No weak words recorded yet!');
+      const weakIds = wk.practicePriority.map(x => x.card.id);
+      playScope('CUSTOM_CARDS', `Weak Words (${weakIds.length})`, weakIds);
     }
 
     function openFileCards(fileId) {
@@ -1100,6 +1595,7 @@
 
     function getScopedCards() {
       if (activeScope.type === 'ALL') return cards;
+      if (activeScope.type === 'CUSTOM_CARDS') return cards.filter(c => activeScope.ids.includes(c.id));
       return cards.filter(c => activeScope.ids.includes(c.fileId));
     }
 
@@ -1135,7 +1631,6 @@
       const sortedFiles = [...files].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
       let html = '';
-
       sortedFolders.forEach(folder => {
         const childFiles = sortedFiles.filter(f => f.folderId === folder.id);
         const childIds = childFiles.map(f => f.id);
@@ -1326,7 +1821,16 @@
       showToast('File deleted');
     }
 
-    // ---------- PLAY / STUDY & 8 MODES ----------
+    // ---------- PLAY / STUDY & RANDOMIZED GAMES ----------
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
     function renderFilters() {
       const studyOpts = [
         ['DUE', 'Due Today'],
@@ -1375,6 +1879,15 @@
       }
     }
 
+    function reshuffleSession() {
+      buildQueue(true);
+      renderStudy();
+      if ((studyMode === 'listen_mm' || studyMode === 'listen_jp') && activeQueue[currentIndex]) {
+        speakJP(activeQueue[currentIndex].reading || activeQueue[currentIndex].word);
+      }
+      showToast('Session shuffled randomly');
+    }
+
     function filterCards(list, filter) {
       const now = Date.now();
       if (filter === 'DUE') return list.filter(c => c.nextReview <= now);
@@ -1385,28 +1898,63 @@
       return list;
     }
 
-    function buildQueue() {
+    function buildQueue(forceShuffle = false) {
       let pool = filterCards(getScopedCards(), studyFilter);
       if (studyMode === 'context') {
         pool = pool.filter(c => c.example && c.example.trim().length > 0);
       }
-      activeQueue = [...pool].sort((a, b) => a.nextReview - b.nextReview);
+      // Always randomize on starting a game session (any mode !== flashcard), or when forced
+      if (studyMode !== 'flashcard' || forceShuffle) {
+        activeQueue = shuffleArray(pool);
+      } else {
+        activeQueue = [...pool].sort((a, b) => a.nextReview - b.nextReview);
+      }
       currentIndex = 0;
       isFlipped = false;
       tempShowFurigana = false;
       quizAnswered = false;
       currentQuizData = null;
+      questionStartTs = Date.now();
     }
 
-    function rateCard(quality) {
+    function rateCard(quality, meta = {}) {
       const card = activeQueue[currentIndex];
       if (!card) return;
+      const nowTs = Date.now();
+      const elapsedMs = Math.max(500, Math.min(180000, nowTs - questionStartTs));
+
       const next = previewBoxStep(card, quality);
+      const fsrsNext = StatsEngine.updateFsrsState(card, quality, nowTs);
       const idx = cards.findIndex(c => c.id === card.id);
+      const wasRelearning = Boolean(card.isRelearning);
+
       if (idx !== -1) {
-        cards[idx] = { ...cards[idx], box: next.box, lapses: next.lapses, nextReview: next.nextReview, lastReview: Date.now() };
+        cards[idx] = {
+          ...cards[idx],
+          box: next.box,
+          lapses: next.lapses,
+          stability: fsrsNext.stability,
+          difficulty: fsrsNext.difficulty,
+          isRelearning: quality === 1 ? true : (next.box >= 3 ? false : wasRelearning),
+          nextReview: next.nextReview,
+          lastReview: nowTs
+        };
       }
-      updateStreak();
+
+      // Log genuine review record for Statistics
+      reviewLogs.push({
+        id: 'r_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
+        ts: nowTs,
+        cardId: card.id,
+        mode: studyMode,
+        ok: quality >= 2,
+        q: quality,
+        ms: elapsedMs,
+        wasRelearning,
+        chosen: meta.chosen || '',
+        expected: meta.expected || ''
+      });
+
       saveStore();
 
       if (quality === 1) {
@@ -1422,7 +1970,9 @@
       tempShowFurigana = false;
       quizAnswered = false;
       currentQuizData = null;
+      questionStartTs = Date.now();
       renderStudy();
+
       if ((studyMode === 'listen_mm' || studyMode === 'listen_jp') && activeQueue[currentIndex]) {
         const nextCard = activeQueue[currentIndex];
         speakJP(nextCard.reading || nextCard.word);
@@ -1431,6 +1981,7 @@
 
     function renderStudy() {
       const container = document.getElementById('studyContainer');
+      questionStartTs = Date.now();
       if (activeQueue.length === 0) {
         container.innerHTML = `
           <div class="empty-state">
@@ -1534,7 +2085,7 @@
       const seen = new Set([card[field]]);
       const picks = [];
       for (const pool of [scoped, global]) {
-        const shuffled = [...pool].sort(() => Math.random() - 0.5);
+        const shuffled = shuffleArray(pool);
         for (const c of shuffled) {
           if (!seen.has(c[field])) {
             seen.add(c[field]);
@@ -1544,7 +2095,7 @@
         }
         if (picks.length === 3) break;
       }
-      return [card[field], ...picks].sort(() => Math.random() - 0.5);
+      return shuffleArray([card[field], ...picks]);
     }
 
     function renderChoiceGame(container, card, mode) {
@@ -1570,9 +2121,7 @@
 
       let promptHtml = '';
       if (mode === 'mm_jp') {
-        promptHtml = `
-          <div class="meaning-box" style="padding:18px 6px;">${escapeHtml(card.meaning)}</div>
-        `;
+        promptHtml = `<div class="meaning-box" style="padding:18px 6px;">${escapeHtml(card.meaning)}</div>`;
       } else if (mode === 'jp_mm') {
         const showFuri = !settings.hideFurigana || tempShowFurigana || quizAnswered;
         promptHtml = `
@@ -1581,7 +2130,6 @@
             <div class="jp-word">${escapeHtml(card.word)}</div>
           </div>`;
       } else {
-        // Listen modes
         promptHtml = quizAnswered ? `
           <div class="jp-word-wrap">
             <div class="jp-reading">${escapeHtml(card.reading)}</div>
@@ -1629,8 +2177,8 @@
             ${renderExtraDetailsHtml(card)}
             <div style="margin-top:14px;">
               ${currentQuizData.selected === correctValue
-                ? `<button class="btn btn-primary" onclick="rateCard(3)">Correct! Next (Box ${previewBoxStep(card,3).box}) →</button>`
-                : `<button class="btn btn-danger" onclick="rateCard(1)">Wrong — Reset to Box 1 & Next →</button>`}
+                ? `<button class="btn btn-primary" onclick="rateCard(3, {chosen: '${escapeAttr(currentQuizData.selected)}', expected: '${escapeAttr(correctValue)}'})">Correct! Next (Box ${previewBoxStep(card,3).box}) →</button>`
+                : `<button class="btn btn-danger" onclick="rateCard(1, {chosen: '${escapeAttr(currentQuizData.selected)}', expected: '${escapeAttr(correctValue)}'})">Wrong — Reset to Box 1 & Next →</button>`}
             </div>
           ` : ''}
         </div>
@@ -1645,24 +2193,16 @@
       renderStudy();
     }
 
-    // Mode: Show Meaning & Type Word
     function renderTypeWordGame(container, card) {
       if (!currentQuizData || currentQuizData.cardId !== card.id || currentQuizData.mode !== 'type_word') {
         currentQuizData = {
-          cardId: card.id,
-          mode: 'type_word',
-          typed: '',
-          isCorrect: false,
-          hintLevel: 0,
-          allowHiragana: true
+          cardId: card.id, mode: 'type_word', typed: '', isCorrect: false, hintLevel: 0, allowHiragana: true
         };
       }
 
       const hintText = currentQuizData.hintLevel === 1
         ? `Hint: Starts with 「${card.reading.slice(0, 2)}…」 (${card.reading.length} chars)`
-        : currentQuizData.hintLevel >= 2
-          ? `Reading: ${card.reading}`
-          : '';
+        : currentQuizData.hintLevel >= 2 ? `Reading: ${card.reading}` : '';
 
       container.innerHTML = `
         <div class="small-note" style="margin-bottom:8px;display:flex;justify-content:space-between;">
@@ -1704,17 +2244,14 @@
             ${renderExtraDetailsHtml(card)}
             <div style="margin-top:14px;">
               ${currentQuizData.isCorrect
-                ? `<button class="btn btn-primary" onclick="rateCard(3)">Next (Box ${previewBoxStep(card,3).box}) →</button>`
-                : `<button class="btn btn-danger" onclick="rateCard(1)">Next (Reset to Box 1) →</button>`}
+                ? `<button class="btn btn-primary" onclick="rateCard(3, {chosen: '${escapeAttr(currentQuizData.typed)}', expected: '${escapeAttr(card.word)}'})">Next (Box ${previewBoxStep(card,3).box}) →</button>`
+                : `<button class="btn btn-danger" onclick="rateCard(1, {chosen: '${escapeAttr(currentQuizData.typed)}', expected: '${escapeAttr(card.word)}'})">Next (Reset to Box 1) →</button>`}
             </div>
           `}
         </div>
       `;
       if (!quizAnswered) {
-        setTimeout(() => {
-          const inp = document.getElementById('typeWordInput');
-          if (inp) inp.focus();
-        }, 50);
+        setTimeout(() => { const inp = document.getElementById('typeWordInput'); if (inp) inp.focus(); }, 50);
       }
     }
 
@@ -1734,7 +2271,6 @@
       renderStudy();
     }
 
-    // Kanji Reading & Context Blank
     function generateReadingDistractors(card) {
       const target = card.reading;
       const pool = new Set();
@@ -1753,9 +2289,9 @@
       for (const c of cards) {
         if (c.id !== card.id && c.reading && c.reading !== target) pool.add(c.reading);
       }
-      const distractors = Array.from(pool).sort(() => Math.random() - 0.5).slice(0, 3);
+      const distractors = shuffleArray(Array.from(pool)).slice(0, 3);
       while (distractors.length < 3) distractors.push(target + 'る'.repeat(distractors.length + 1));
-      return [target, ...distractors].sort(() => Math.random() - 0.5);
+      return shuffleArray([target, ...distractors]);
     }
 
     function renderReadingQuiz(container, card) {
@@ -1786,8 +2322,8 @@
           ${quizAnswered ? `
             <div style="margin-top:14px;">
               ${currentQuizData.selected === card.reading
-                ? `<button class="btn btn-primary" onclick="rateCard(3)">Next (Box ${previewBoxStep(card,3).box}) →</button>`
-                : `<button class="btn btn-danger" onclick="rateCard(1)">Next (Reset to Box 1) →</button>`}
+                ? `<button class="btn btn-primary" onclick="rateCard(3, {chosen:'${escapeAttr(currentQuizData.selected)}', expected:'${escapeAttr(card.reading)}'})">Next (Box ${previewBoxStep(card,3).box}) →</button>`
+                : `<button class="btn btn-danger" onclick="rateCard(1, {chosen:'${escapeAttr(currentQuizData.selected)}', expected:'${escapeAttr(card.reading)}'})">Next (Reset to Box 1) →</button>`}
             </div>
           ` : ''}
         </div>
@@ -1824,8 +2360,8 @@
               <div class="meaning-box" style="font-size:15px;margin-bottom:8px;">${escapeHtml(card.word)} (${escapeHtml(card.reading)}) — ${escapeHtml(card.meaning)}</div>
               ${card.nuance ? `<div class="nuance-box" style="margin-bottom:12px;">${escapeHtml(card.nuance)}</div>` : ''}
               ${currentQuizData.selected === card.word
-                ? `<button class="btn btn-primary" onclick="rateCard(3)">Next (Box ${previewBoxStep(card,3).box}) →</button>`
-                : `<button class="btn btn-danger" onclick="rateCard(1)">Next (Reset to Box 1) →</button>`}
+                ? `<button class="btn btn-primary" onclick="rateCard(3, {chosen:'${escapeAttr(currentQuizData.selected)}', expected:'${escapeAttr(card.word)}'})">Next (Box ${previewBoxStep(card,3).box}) →</button>`
+                : `<button class="btn btn-danger" onclick="rateCard(1, {chosen:'${escapeAttr(currentQuizData.selected)}', expected:'${escapeAttr(card.word)}'})">Next (Reset to Box 1) →</button>`}
             </div>
           ` : ''}
         </div>
@@ -1888,40 +2424,438 @@
       }).join('');
     }
 
-    // ---------- STATS ----------
+    // ---------- COMPREHENSIVE STATISTICS DASHBOARD ----------
+    function setLongTermRange(r) {
+      longTermRange = r;
+      renderStats();
+    }
+
+    function fmtPct(v) { return v === null || v === undefined ? '—' : `${v.toFixed(1)}%`; }
+    function fmtMin(m) {
+      if (m < 1) return `${Math.round(m * 60)}s`;
+      if (m < 60) return `${Math.round(m)}m`;
+      return `${(m / 60).toFixed(1)}h`;
+    }
+
+    function buildLineChartSVG(points, valueKey, labelKey, strokeColor = '#6366f1', yMax = 100) {
+      if (!points || points.length === 0) {
+        return `<div class="small-note" style="padding:18px;text-align:center;">No review history yet. Complete reviews to plot this chart.</div>`;
+      }
+      const W = 420, H = 140, padL = 30, padR = 12, padT = 14, padB = 24;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const maxVal = yMax || Math.max(1, ...points.map(p => p[valueKey]));
+
+      const coords = points.map((p, i) => {
+        const x = points.length === 1 ? padL + plotW / 2 : padL + (i / (points.length - 1)) * plotW;
+        const y = padT + plotH - (Math.min(maxVal, Math.max(0, p[valueKey])) / maxVal) * plotH;
+        return { x, y, val: p[valueKey], label: p[labelKey] };
+      });
+
+      const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+      const area = `${padL},${padT + plotH} ${poly} ${coords[coords.length - 1].x.toFixed(1)},${padT + plotH}`;
+
+      return `
+        <div class="chart-wrap">
+          <svg class="chart-svg" viewBox="0 0 ${W} ${H}">
+            <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="var(--border)" stroke-dasharray="3,3" />
+            <line x1="${padL}" y1="${padT + plotH / 2}" x2="${W - padR}" y2="${padT + plotH / 2}" stroke="var(--border)" stroke-dasharray="3,3" />
+            <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--border)" />
+            <text x="4" y="${padT + 4}" fill="var(--muted)" font-size="9">${maxVal}${yMax === 100 ? '%' : ''}</text>
+            <text x="4" y="${padT + plotH / 2 + 4}" fill="var(--muted)" font-size="9">${Math.round(maxVal / 2)}${yMax === 100 ? '%' : ''}</text>
+            <text x="4" y="${padT + plotH + 3}" fill="var(--muted)" font-size="9">0</text>
+            ${coords.length > 1 ? `<polygon points="${area}" fill="${strokeColor}" opacity="0.14" />` : ''}
+            ${coords.length > 1 ? `<polyline fill="none" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />` : ''}
+            ${coords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.5" fill="${strokeColor}" />`).join('')}
+            <text x="${coords[0].x.toFixed(1)}" y="${H - 5}" fill="var(--muted)" font-size="9" text-anchor="start">${escapeHtml(String(coords[0].label).slice(5))}</text>
+            ${coords.length > 1 ? `<text x="${coords[coords.length - 1].x.toFixed(1)}" y="${H - 5}" fill="var(--muted)" font-size="9" text-anchor="end">${escapeHtml(String(coords[coords.length - 1].label).slice(5))}</text>` : ''}
+          </svg>
+        </div>`;
+    }
+
+    function buildHeatmapHtml(dayMap, nowTs = Date.now()) {
+      const weeks = 18; // ~4.5 months compact & clear on iPhone + iPad
+      const todayStart = StatsEngine.startOfLocalDay(nowTs);
+      const todayDow = new Date(todayStart).getDay();
+      const startSunday = todayStart - ((weeks - 1) * 7 + todayDow) * MS_DAY;
+
+      let colsHtml = '';
+      for (let w = 0; w < weeks; w++) {
+        let cells = '';
+        for (let d = 0; d < 7; d++) {
+          const ts = startSunday + (w * 7 + d) * MS_DAY;
+          if (ts > todayStart) {
+            cells += `<div class="hm-cell" style="opacity:0.15;"></div>`;
+            continue;
+          }
+          const k = StatsEngine.toDateKey(ts);
+          const info = dayMap.get(k);
+          const cnt = info ? info.count : 0;
+          const mins = info ? Math.round(info.ms / 60000) : 0;
+          const lvl = cnt === 0 ? '' : (cnt <= 5 ? 'hm-1' : cnt <= 15 ? 'hm-2' : cnt <= 30 ? 'hm-3' : 'hm-4');
+          cells += `<div class="hm-cell ${lvl}" title="${k}: ${cnt} reviews (${mins}m)" onclick="showToast('${k}: ${cnt} reviews · ${mins} min')"></div>`;
+        }
+        colsHtml += `<div class="heatmap-col">${cells}</div>`;
+      }
+      return `<div class="heatmap-wrap"><div class="heatmap-grid">${colsHtml}</div></div>`;
+    }
+
     function renderStats() {
       const now = Date.now();
-      const due = cards.filter(c => c.nextReview <= now).length;
-      const mastered = cards.filter(c => (c.box || 0) >= 8).length;
-      const leeches = cards.filter(c => c.lapses >= 3).length;
-      const levels = ['N5','N4','N3','N2','N1'];
+      const ov = StatsEngine.computeOverview(cards, reviewLogs, settings, now);
+      const mem = StatsEngine.computeMemory(cards, reviewLogs, now);
+      const act = StatsEngine.computeActivity(reviewLogs, settings, now);
+      const wk = StatsEngine.computeWeaknesses(cards, reviewLogs);
+      const lt = StatsEngine.computeLongTerm(reviewLogs, longTermRange, now);
 
+      const totSafe = Math.max(1, ov.total);
+      const pNew = (ov.newCount / totSafe) * 100;
+      const pLearn = (ov.learningCount / totSafe) * 100;
+      const pRelearn = (ov.relearningCount / totSafe) * 100;
+      const pMast = (ov.masteredCount / totSafe) * 100;
+
+      const levels = ['N5','N4','N3','N2','N1'];
       const levelBars = levels.map(lvl => {
         const lvlCards = cards.filter(c => (c.jlpt || '').toUpperCase().includes(lvl));
         const lvlMastered = lvlCards.filter(c => (c.box || 0) >= 8).length;
         const pct = lvlCards.length ? Math.round((lvlMastered / lvlCards.length) * 100) : 0;
         return `
-          <div style="margin-bottom:10px;">
-            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;">
+          <div style="margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;">
               <span>JLPT ${lvl}</span>
-              <span class="small-note">${lvlMastered}/${lvlCards.length} Box 8+ (${pct}%)</span>
+              <span class="small-note">${lvlMastered}/${lvlCards.length} mastered (${pct}%)</span>
             </div>
             <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
           </div>`;
       }).join('');
 
+      const renderWeakList = (items, emptyMsg, fmtRight) => {
+        if (!items || items.length === 0) return `<div class="small-note" style="padding:6px 0;">${emptyMsg}</div>`;
+        return items.map(it => `
+          <div class="weak-row" onclick="openCardModal('${it.card.id}')" style="cursor:pointer;">
+            <div>
+              <b>${escapeHtml(it.card.word)}</b> <span class="small-note">${escapeHtml(it.card.reading)}</span>
+              <div class="small-note">${escapeHtml(it.card.meaning)}</div>
+            </div>
+            <span class="badge leech">${fmtRight(it)}</span>
+          </div>`).join('');
+      };
+
+      const sortedMocks = [...mockScores].sort((a, b) => a.date.localeCompare(b.date));
+      const mockChartPts = sortedMocks.map(m => ({ date: m.date, pct: Math.round((m.totalScore / 180) * 100), raw: m }));
+
       document.getElementById('statsContainer').innerHTML = `
-        <div class="stats-grid">
-          <div class="stat-card"><div class="stat-val">🔥 ${settings.streak}</div><div class="stat-label">Day Study Streak</div></div>
-          <div class="stat-card"><div class="stat-val">${due}</div><div class="stat-label">Due for Review</div></div>
-          <div class="stat-card"><div class="stat-val" style="color:var(--green);">${mastered}</div><div class="stat-label">Mastered (Box 8–10)</div></div>
-          <div class="stat-card"><div class="stat-val" style="color:var(--red);">${leeches}</div><div class="stat-label">Leech Words (3+ lapses)</div></div>
-        </div>
-        <div class="card">
-          <h3 style="margin:0 0 12px;">Progress by JLPT Level (${cards.length} Total)</h3>
-          ${levelBars}
+        <div class="stats-bento">
+          <!-- 1. OVERVIEW -->
+          <div class="card span-2">
+            <div class="stat-title-row">
+              <h3>1. Overview</h3>
+              <span class="badge green">🔥 ${ov.streak} Day Streak</span>
+            </div>
+            <div class="stats-kpi-grid cols-4">
+              <div class="stat-card"><div class="stat-val">${ov.total}</div><div class="stat-label">Total Vocabulary</div></div>
+              <div class="stat-card"><div class="stat-val" style="color:var(--amber);">${ov.dueCount}</div><div class="stat-label">Review Due</div></div>
+              <div class="stat-card"><div class="stat-val" style="color:var(--green);">${ov.masteredCount}</div><div class="stat-label">Mastered (Box 8+)</div></div>
+              <div class="stat-card"><div class="stat-val" style="color:var(--red);">${ov.relearningCount}</div><div class="stat-label">Relearning</div></div>
+            </div>
+            <div class="segmented-bar">
+              <div class="seg" style="width:${pNew}%;background:var(--blue);" title="New"></div>
+              <div class="seg" style="width:${pLearn}%;background:var(--primary);" title="Learning"></div>
+              <div class="seg" style="width:${pRelearn}%;background:var(--red);" title="Relearning"></div>
+              <div class="seg" style="width:${pMast}%;background:var(--green);" title="Mastered"></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);margin-bottom:12px;">
+              <span>🔵 New: <b>${ov.newCount}</b></span>
+              <span>🟣 Learning: <b>${ov.learningCount}</b></span>
+              <span>🔴 Relearning: <b>${ov.relearningCount}</b></span>
+              <span>🟢 Mastered: <b>${ov.masteredCount}</b></span>
+            </div>
+            <div class="row-2">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;">
+                  <span>Daily Progress</span><span>${ov.todayReviews}/${settings.dailyReviewGoal} (${ov.dailyReviewPct}%)</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${ov.dailyReviewPct}%;background:var(--green);"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;">
+                  <span>Weekly Progress</span><span>${ov.weekReviews}/${settings.dailyReviewGoal * 7} (${ov.weeklyReviewPct}%)</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${ov.weeklyReviewPct}%;background:var(--blue);"></div></div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            ${levelBars}
+          </div>
+
+          <!-- 2. MEMORY & RETENTION -->
+          <div class="card">
+            <div class="stat-title-row">
+              <h3>2. Memory & Retention</h3>
+              <span class="badge pos">${mem.totalReviews} reviews</span>
+            </div>
+            <div class="stats-kpi-grid">
+              <div class="stat-card">
+                <div class="stat-val" style="color:var(--green);">${fmtPct(mem.recallSuccessRate)}</div>
+                <div class="stat-label">Measured Recall Success</div>
+                <div class="stat-sub">${mem.okCount}/${mem.totalReviews} actual reviews</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-val" style="color:var(--blue);">${fmtPct(mem.fsrsPredicted)}</div>
+                <div class="stat-label">FSRS Predicted Retention</div>
+                <div class="stat-sub">Model estimate (${mem.reviewedCardsCount} cards)</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-val" style="color:var(--red);">${fmtPct(mem.forgettingRate)}</div>
+                <div class="stat-label">Forgetting Rate</div>
+                <div class="stat-sub">Relearning rate: ${fmtPct(mem.relearningRate)}</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-val">${mem.matureCount}</div>
+                <div class="stat-label">Mature Vocabulary</div>
+                <div class="stat-sub">Stability ≥ 21d or Box 8+</div>
+              </div>
+            </div>
+            <div class="section-label">Measured Review Accuracy Over Time</div>
+            ${buildLineChartSVG(mem.accuracySeries, 'pct', 'date', '#10b981', 100)}
+          </div>
+
+          <!-- 3. LEARNING ACTIVITY -->
+          <div class="card">
+            <div class="stat-title-row">
+              <h3>3. Learning Activity</h3>
+              <span class="badge">${act.goalCompletionPct}% Daily Goal</span>
+            </div>
+            <div class="stats-kpi-grid">
+              <div class="stat-card">
+                <div class="stat-val">${fmtMin(act.dailyMinutes)}</div>
+                <div class="stat-label">Today Study Time</div>
+                <div class="stat-sub">Goal: ${settings.dailyMinutesGoal}m</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-val">${fmtMin(act.weeklyMinutes)}</div>
+                <div class="stat-label">Weekly Study Time</div>
+                <div class="stat-sub">30d: ${fmtMin(act.monthlyMinutes)}</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-val">${act.dailyReviews}</div>
+                <div class="stat-label">Today Reviews</div>
+                <div class="stat-sub">7d: ${act.weeklyReviews} · 30d: ${act.monthlyReviews}</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-val">${act.totalReviews}</div>
+                <div class="stat-label">All-Time Reviews</div>
+                <div class="stat-sub">Goal completion: ${act.goalCompletionPct}%</div>
+              </div>
+            </div>
+            <div class="section-label">Activity Calendar Heatmap (Tap any square)</div>
+            ${buildHeatmapHtml(act.dayMap, now)}
+          </div>
+
+          <!-- 4. WEAKNESS ANALYSIS -->
+          <div class="card">
+            <div class="stat-title-row">
+              <h3>4. Weakness Analysis</h3>
+              <button class="play-mini" onclick="practiceWeakWords()">▶ Practice Weak</button>
+            </div>
+
+            <div class="section-label">Frequently Forgotten Words</div>
+            ${renderWeakList(wk.frequentlyForgotten, 'No forgotten words recorded yet.', x => `${x.lapses} lapses`)}
+
+            <div class="section-label">Incorrect Readings (漢字読み)</div>
+            ${renderWeakList(wk.incorrectReadings, 'No reading mistakes recorded yet.', x => `${x.readingFails} miss`)}
+
+            <div class="section-label">Confused Synonyms / Choices</div>
+            ${wk.confusedSynonyms.length === 0
+              ? `<div class="small-note" style="padding:6px 0;">No confused word pairs recorded yet.</div>`
+              : wk.confusedSynonyms.map(x => `
+                  <div class="weak-row" onclick="openCardModal('${x.card.id}')" style="cursor:pointer;">
+                    <div>
+                      <b>${escapeHtml(x.card.word)}</b> → confused with <span style="color:var(--amber);font-weight:700;">${escapeHtml(x.topConfusedWord)}</span>
+                    </div>
+                    <span class="badge amber">${x.topConfusedCount}x</span>
+                  </div>`).join('')}
+
+            <div class="section-label">Incorrect Usage (Context / Typing)</div>
+            ${renderWeakList(wk.incorrectUsage, 'No usage mistakes recorded yet.', x => `${x.usageFails} miss`)}
+
+            <div class="section-label">Listening Mistakes (🎧)</div>
+            ${renderWeakList(wk.listeningMistakes, 'No listening mistakes recorded yet.', x => `${x.listeningFails} miss`)}
+
+            <div class="section-label">Words Needing Additional Practice</div>
+            ${renderWeakList(wk.practicePriority.slice(0, 5), 'Great job! No priority weak words right now.', x => `Priority ${x.score}`)}
+          </div>
+
+          <!-- 5. LONG-TERM PROGRESS -->
+          <div class="card">
+            <div class="stat-title-row">
+              <h3>5. Long-term Progress</h3>
+              <div class="seg-tabs">
+                <button class="seg-tab ${longTermRange==='3M'?'active':''}" onclick="setLongTermRange('3M')">3M</button>
+                <button class="seg-tab ${longTermRange==='6M'?'active':''}" onclick="setLongTermRange('6M')">6M</button>
+                <button class="seg-tab ${longTermRange==='1Y'?'active':''}" onclick="setLongTermRange('1Y')">1Y</button>
+              </div>
+            </div>
+
+            <div class="stats-kpi-grid">
+              <div class="stat-card">
+                <div class="stat-val">${lt.totalReviews}</div>
+                <div class="stat-label">${longTermRange} Total Reviews</div>
+                <div class="stat-sub">${lt.totalHours.toFixed(1)} hrs studied</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-val" style="color:${lt.retentionDelta === null ? 'var(--text)' : (lt.retentionDelta >= 0 ? 'var(--green)' : 'var(--red)')};">
+                  ${lt.retentionDelta === null ? '—' : `${lt.retentionDelta >= 0 ? '+' : ''}${lt.retentionDelta.toFixed(1)}%`}
+                </div>
+                <div class="stat-label">Retention Improvement</div>
+                <div class="stat-sub">${lt.retentionDelta === null ? 'Need 10+ reviews in range' : `Avg accuracy: ${fmtPct(lt.avgAccuracy)}`}</div>
+              </div>
+            </div>
+
+            <div class="section-label">${longTermRange} Accuracy Trend</div>
+            ${buildLineChartSVG(lt.series, 'accuracy', 'key', '#6366f1', 100)}
+
+            <div class="divider"></div>
+            <div class="stat-title-row">
+              <h3 style="font-size:14px;">Mock JLPT Score History</h3>
+              <div style="display:flex;gap:6px;">
+                <button class="icon-btn" onclick="openInAppMock()">📝 Quick Mock</button>
+                <button class="icon-btn" onclick="openMockModal()">+ Log Score</button>
+              </div>
+            </div>
+
+            ${sortedMocks.length === 0
+              ? `<div class="small-note" style="padding:10px 0;">No mock JLPT scores yet. Tap <b>Quick Mock</b> to test yourself now or <b>+ Log Score</b> to record a practice exam.</div>`
+              : `${buildLineChartSVG(mockChartPts, 'pct', 'date', '#38bdf8', 100)}
+                 <div style="margin-top:8px;">
+                   ${[...sortedMocks].reverse().slice(0, 5).map(m => `
+                     <div class="weak-row">
+                       <div>
+                         <b>${escapeHtml(m.level)}</b> · ${escapeHtml(m.date)}
+                         <div class="small-note">${escapeHtml(m.note || '')}</div>
+                       </div>
+                       <div style="display:flex;align-items:center;gap:6px;">
+                         <span class="badge">${m.vocabScore !== '' && m.vocabScore !== null ? `Vocab ${m.vocabScore}/60 · ` : ''}${m.totalScore}/180</span>
+                         <button class="icon-btn" style="padding:4px 7px;" onclick="deleteMockScore('${m.id}')">✕</button>
+                       </div>
+                     </div>`).join('')}
+                 </div>`}
+          </div>
         </div>
       `;
+    }
+
+    // ---------- MOCK JLPT LOGGING & QUICK IN-APP MOCK ----------
+    function openMockModal() {
+      document.getElementById('mockModal').classList.remove('hidden');
+      document.getElementById('mDate').value = todayKey();
+      document.getElementById('mLevel').value = 'N3';
+      document.getElementById('mVocabScore').value = '';
+      document.getElementById('mTotalScore').value = '';
+      document.getElementById('mNote').value = '';
+    }
+    function closeMockModal() { document.getElementById('mockModal').classList.add('hidden'); }
+
+    function saveMockScore() {
+      const date = document.getElementById('mDate').value || todayKey();
+      const level = document.getElementById('mLevel').value.trim().toUpperCase() || 'N3';
+      const vocabRaw = document.getElementById('mVocabScore').value;
+      const totalRaw = document.getElementById('mTotalScore').value;
+      if (totalRaw === '' && vocabRaw === '') return showToast('Enter a score');
+      const vocabScore = vocabRaw !== '' ? Math.min(60, Math.max(0, parseInt(vocabRaw, 10) || 0)) : null;
+      const totalScore = totalRaw !== '' ? Math.min(180, Math.max(0, parseInt(totalRaw, 10) || 0)) : Math.round((vocabScore / 60) * 180);
+      mockScores.push({
+        id: 'mk_' + Date.now(),
+        date, level, vocabScore, totalScore,
+        note: document.getElementById('mNote').value.trim()
+      });
+      saveStore();
+      closeMockModal();
+      renderStats();
+      showToast('Mock score saved');
+    }
+
+    function deleteMockScore(id) {
+      mockScores = mockScores.filter(m => m.id !== id);
+      saveStore();
+      renderStats();
+    }
+
+    let inAppMockState = null;
+    function openInAppMock() {
+      if (cards.length < 4) return showToast('Need at least 4 cards to run a mock test');
+      const pool = shuffleArray(cards).slice(0, Math.min(10, cards.length));
+      const questions = pool.map(c => {
+        const useContext = c.example && Math.random() > 0.5;
+        if (useContext) {
+          return {
+            type: 'context', card: c,
+            prompt: formatExample(c.example, c.word, true),
+            choices: getDistractors(c, 'word'),
+            answer: c.word
+          };
+        }
+        return {
+          type: 'reading', card: c,
+          prompt: `<div style="font-size:28px;font-weight:800;text-align:center;">${escapeHtml(c.word)}</div>`,
+          choices: generateReadingDistractors(c),
+          answer: c.reading
+        };
+      });
+      inAppMockState = { questions, idx: 0, correct: 0 };
+      document.getElementById('inAppMockModal').classList.remove('hidden');
+      renderInAppMock();
+    }
+    function closeInAppMock() { document.getElementById('inAppMockModal').classList.add('hidden'); }
+
+    function renderInAppMock() {
+      const body = document.getElementById('inAppMockBody');
+      if (inAppMockState.idx >= inAppMockState.questions.length) {
+        const totalQ = inAppMockState.questions.length;
+        const vocabScore = Math.round((inAppMockState.correct / totalQ) * 60);
+        const estTotal = Math.round((inAppMockState.correct / totalQ) * 180);
+        mockScores.push({
+          id: 'mk_' + Date.now(),
+          date: todayKey(),
+          level: 'In-App',
+          vocabScore,
+          totalScore: estTotal,
+          note: `Quick Vocab Mock (${inAppMockState.correct}/${totalQ})`
+        });
+        saveStore();
+        renderStats();
+        body.innerHTML = `
+          <div class="modal-header">
+            <h3 style="margin:0;">Mock Test Complete!</h3>
+            <button class="icon-btn" onclick="closeInAppMock()">✕ Close</button>
+          </div>
+          <div style="text-align:center;padding:16px 0;">
+            <div style="font-size:40px;font-weight:800;color:var(--green);">${vocabScore} / 60</div>
+            <div class="small-note" style="margin-top:6px;">${inAppMockState.correct} of ${totalQ} correct · Saved to Mock JLPT History</div>
+          </div>
+          <button class="btn btn-primary" onclick="closeInAppMock()">View in Statistics</button>
+        `;
+        return;
+      }
+
+      const q = inAppMockState.questions[inAppMockState.idx];
+      body.innerHTML = `
+        <div class="modal-header">
+          <h3 style="margin:0;">JLPT Vocab Mock (${inAppMockState.idx + 1}/${inAppMockState.questions.length})</h3>
+          <button class="icon-btn" onclick="closeInAppMock()">✕ Quit</button>
+        </div>
+        <div class="small-note" style="margin-bottom:8px;">${q.type === 'context' ? 'Choose the word that best fits the blank:' : 'Choose the correct Hiragana reading:'}</div>
+        <div class="example-box" style="margin-bottom:12px;">${q.prompt}</div>
+        <div class="choices-list">
+          ${q.choices.map(ch => `<button class="choice-btn" onclick="answerInAppMock('${escapeAttr(ch)}')">${escapeHtml(ch)}</button>`).join('')}
+        </div>
+      `;
+    }
+
+    function answerInAppMock(chosen) {
+      const q = inAppMockState.questions[inAppMockState.idx];
+      if (chosen === q.answer) inAppMockState.correct++;
+      inAppMockState.idx++;
+      renderInAppMock();
     }
 
     // ---------- CARD MODAL ----------
@@ -1981,11 +2915,7 @@
       const jlpt = /^n[1-5]$/i.test(jlptRaw) ? jlptRaw.toUpperCase() : jlptRaw;
 
       const data = {
-        fileId,
-        word,
-        reading: reading || word,
-        meaning,
-        jlpt,
+        fileId, word, reading: reading || word, meaning, jlpt,
         pos: document.getElementById('fPos').value.trim(),
         collocations: collocs,
         example: document.getElementById('fExample').value.trim(),
@@ -2007,6 +2937,7 @@
       renderDecks();
       renderStudy();
       renderDashboard();
+      if (currentTab === 'stats') renderStats();
     }
 
     function deleteCurrentEditCard() {
@@ -2019,6 +2950,7 @@
       renderDecks();
       renderStudy();
       renderDashboard();
+      if (currentTab === 'stats') renderStats();
       showToast('Card deleted');
     }
 
@@ -2071,7 +3003,7 @@
       }
     }
 
-    // ---------- IMPORT TARGETS & BACKUP ----------
+    // ---------- IMPORT TARGETS, CROSS-DEVICE SYNC & BACKUP ----------
     function renderImportTargets() {
       const fSel = document.getElementById('importFolderSelect');
       const prevF = fSel.value;
@@ -2087,12 +3019,8 @@
     function onImportFolderChange() {
       const folderVal = document.getElementById('importFolderSelect').value;
       document.getElementById('importNewFolderWrap').classList.toggle('hidden', folderVal !== '__NEW__');
-
       const fileSel = document.getElementById('importFileSelect');
-      const matchingFiles = folderVal === '__NEW__'
-        ? []
-        : files.filter(f => (f.folderId || '') === folderVal);
-
+      const matchingFiles = folderVal === '__NEW__' ? [] : files.filter(f => (f.folderId || '') === folderVal);
       fileSel.innerHTML =
         matchingFiles.map(f => `<option value="${f.id}">📄 ${escapeHtml(f.name)}</option>`).join('') +
         `<option value="__NEW__">+ Create New File</option>`;
@@ -2113,7 +3041,6 @@
         folderId = newFld.id;
         document.getElementById('importNewFolderName').value = '';
       }
-
       let fileId = document.getElementById('importFileSelect').value;
       if (fileId === '__NEW__' || !fileId) {
         const newFileName = document.getElementById('importNewFileName').value.trim() || 'Imported Deck';
@@ -2125,8 +3052,46 @@
       return fileId;
     }
 
+    function buildExportPayload() {
+      return {
+        version: 3,
+        exportedAt: new Date().toISOString(),
+        folders,
+        files,
+        cards,
+        reviewLogs,
+        mockScores,
+        settings
+      };
+    }
+
+    function restorePayloadObject(parsed) {
+      if (Array.isArray(parsed)) {
+        const targetFileId = resolveImportDestination();
+        const added = parsed.map(c => hydrateCard(c, targetFileId));
+        cards = [...added, ...cards];
+        return `Imported ${added.length} cards`;
+      }
+      if (!parsed || !Array.isArray(parsed.cards)) {
+        throw new Error('Invalid backup format');
+      }
+      folders = Array.isArray(parsed.folders) ? parsed.folders : folders;
+      files = Array.isArray(parsed.files) ? parsed.files : files;
+      cards = parsed.cards.map(c => hydrateCard(c));
+      reviewLogs = Array.isArray(parsed.reviewLogs) ? parsed.reviewLogs : [];
+      mockScores = Array.isArray(parsed.mockScores) ? parsed.mockScores : [];
+      if (parsed.settings && typeof parsed.settings === 'object') {
+        settings = { ...settings, ...parsed.settings };
+        saveSettings();
+        applyTheme();
+        renderIntervalsUI();
+        renderGoalInputs();
+      }
+      return `Restored ${cards.length} cards, ${reviewLogs.length} review logs & ${mockScores.length} mock scores`;
+    }
+
     function exportJSON() {
-      const payload = { version: 2, folders, files, cards };
+      const payload = buildExportPayload();
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -2134,7 +3099,7 @@
       a.download = `nihongo-srs-backup-${todayKey()}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Full backup exported');
+      showToast('Full backup + stats exported');
     }
 
     function importJSON(e) {
@@ -2144,30 +3109,55 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          if (Array.isArray(parsed)) {
-            const targetFileId = resolveImportDestination();
-            const added = parsed.map(c => hydrateCard(c, targetFileId));
-            cards = [...added, ...cards];
-            showToast(`Imported ${added.length} cards`);
-          } else if (parsed && Array.isArray(parsed.cards)) {
-            folders = Array.isArray(parsed.folders) ? parsed.folders : folders;
-            files = Array.isArray(parsed.files) ? parsed.files : files;
-            cards = parsed.cards.map(c => hydrateCard(c));
-            showToast(`Restored ${cards.length} cards & ${files.length} files`);
-          } else {
-            throw new Error('Invalid backup format');
-          }
+          const msg = restorePayloadObject(parsed);
           saveStore();
           renderImportTargets();
           renderDashboard();
           buildQueue();
           renderDecks();
+          renderStats();
+          showToast(msg);
         } catch (err) {
           showToast('Import failed: ' + err.message);
         }
       };
       reader.readAsText(file);
       e.target.value = '';
+    }
+
+    async function copySyncBundle() {
+      const txt = JSON.stringify(buildExportPayload());
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('Sync data copied! Paste on your iPad/iPhone.');
+      } catch {
+        prompt('Copy this sync data:', txt);
+      }
+    }
+
+    function openPasteSyncModal() {
+      document.getElementById('syncPasteArea').value = '';
+      document.getElementById('pasteSyncModal').classList.remove('hidden');
+    }
+    function closePasteSyncModal() { document.getElementById('pasteSyncModal').classList.add('hidden'); }
+
+    function applyPastedSync() {
+      const txt = document.getElementById('syncPasteArea').value.trim();
+      if (!txt) return showToast('Paste sync data first');
+      try {
+        const parsed = JSON.parse(txt);
+        const msg = restorePayloadObject(parsed);
+        saveStore();
+        closePasteSyncModal();
+        renderImportTargets();
+        renderDashboard();
+        buildQueue();
+        renderDecks();
+        renderStats();
+        showToast(msg);
+      } catch (err) {
+        showToast('Invalid sync data: ' + err.message);
+      }
     }
 
     function parseCSVRows(text) {
@@ -2205,15 +3195,9 @@
       const targetFileId = resolveImportDestination();
       validRows.forEach(r => {
         cards.unshift(hydrateCard({
-          word: r[0],
-          reading: r[1] || r[0],
-          meaning: r[2],
-          jlpt: r[3] || '',
-          pos: r[4] || '',
+          word: r[0], reading: r[1] || r[0], meaning: r[2], jlpt: r[3] || '', pos: r[4] || '',
           collocations: r[5] ? r[5].split('|').map(x => x.trim()).filter(Boolean) : [],
-          example: r[6] || '',
-          exampleMeaning: r[7] || '',
-          nuance: r[8] || ''
+          example: r[6] || '', exampleMeaning: r[7] || '', nuance: r[8] || ''
         }, targetFileId));
       });
 
@@ -2242,17 +3226,97 @@
     }
 
     function resetStarterDeck() {
-      if (!confirm('Replace all folders, files, and cards with starter data?')) return;
+      if (!confirm('Replace all folders, files, cards, and review logs with starter data?')) return;
       folders = STARTER_FOLDERS.map(f => ({ ...f }));
       files = STARTER_FILES.map(f => ({ ...f }));
       cards = STARTER_CARDS.map(c => hydrateCard(c));
+      reviewLogs = [];
+      mockScores = [];
       saveStore();
       renderImportTargets();
       renderDashboard();
       buildQueue();
       renderDecks();
       renderStudy();
+      renderStats();
       showToast('Starter data restored');
+    }
+
+    // ---------- AUTOMATED SELF-TESTS FOR STATISTICS ----------
+    function runStatsTests() {
+      const results = [];
+      const assert = (name, cond, detail = '') => {
+        results.push({ name, pass: Boolean(cond), detail: cond ? 'OK' : (detail || 'Assertion failed') });
+      };
+
+      // 1. FSRS Retrievability math
+      const r0 = StatsEngine.fsrsRetrievability(0, 10);
+      const rAtS = StatsEngine.fsrsRetrievability(10, 10);
+      const rLate = StatsEngine.fsrsRetrievability(30, 10);
+      assert('FSRS R(0, S) === 1.0', Math.abs(r0 - 1.0) < 1e-6);
+      assert('FSRS R(S, S) === 0.90', Math.abs(rAtS - 0.9) < 1e-6, `got ${rAtS}`);
+      assert('FSRS monotonic decay as t increases', rLate < rAtS && rLate > 0);
+
+      // 2. FSRS Stability update
+      const baseNow = new Date(2026, 11, 16, 12, 0, 0).getTime();
+      const sPass = StatsEngine.updateFsrsState({ stability: 5, difficulty: 5, lastReview: baseNow - 5 * MS_DAY }, 3, baseNow);
+      const sFail = StatsEngine.updateFsrsState({ stability: 5, difficulty: 5, lastReview: baseNow - 5 * MS_DAY }, 1, baseNow);
+      assert('FSRS pass increases stability', sPass.stability > 5);
+      assert('FSRS lapse reduces stability', sFail.stability < 5);
+
+      // 3. Empty states safety (no NaN)
+      const emptyOv = StatsEngine.computeOverview([], [], { dailyReviewGoal: 20, dailyMinutesGoal: 15 }, baseNow);
+      const emptyMem = StatsEngine.computeMemory([], [], baseNow);
+      assert('Empty overview returns 0s', emptyOv.total === 0 && emptyOv.streak === 0);
+      assert('Empty memory returns null rates cleanly', emptyMem.recallSuccessRate === null && emptyMem.fsrsPredicted === null);
+
+      // 4. Streak & Local Date Key logic
+      const syntheticLogs = [
+        { ts: baseNow, cardId: 'a', mode: 'flashcard', ok: true, q: 3, ms: 30000 },
+        { ts: baseNow - MS_DAY, cardId: 'a', mode: 'reading', ok: false, q: 1, ms: 60000, chosen: 'x', expected: 'y' },
+        { ts: baseNow - 2 * MS_DAY, cardId: 'b', mode: 'listen_mm', ok: false, q: 1, ms: 60000 },
+        { ts: baseNow - 4 * MS_DAY, cardId: 'b', mode: 'context', ok: true, q: 3, ms: 30000 }
+      ];
+      assert('Streak counts 3 consecutive days (gap at day -3 stops streak)', StatsEngine.computeStreak(syntheticLogs, baseNow) === 3);
+
+      // 5. Measured Accuracy vs Forgetting Rate
+      const synthMem = StatsEngine.computeMemory([], syntheticLogs, baseNow);
+      assert('Measured recall success rate = 50%', Math.abs(synthMem.recallSuccessRate - 50) < 1e-6);
+      assert('Forgetting rate = 50%', Math.abs(synthMem.forgettingRate - 50) < 1e-6);
+
+      // 6. Weakness Analysis categorization
+      const synthCards = [
+        { id: 'a', word: 'W1', reading: 'r1', meaning: 'm1', lapses: 2 },
+        { id: 'b', word: 'W2', reading: 'r2', meaning: 'm2', lapses: 1 }
+      ];
+      const synthWk = StatsEngine.computeWeaknesses(synthCards, syntheticLogs);
+      assert('Reading mistake detected for card a', synthWk.incorrectReadings.length === 1 && synthWk.incorrectReadings[0].card.id === 'a');
+      assert('Listening mistake detected for card b', synthWk.listeningMistakes.length === 1 && synthWk.listeningMistakes[0].card.id === 'b');
+
+      // 7. Activity & Long-Term ranges
+      const synthAct = StatsEngine.computeActivity(syntheticLogs, { dailyReviewGoal: 10, dailyMinutesGoal: 10 }, baseNow);
+      assert('Daily study minutes = 0.5m, weekly = 3.0m', Math.abs(synthAct.dailyMinutes - 0.5) < 1e-6 && Math.abs(synthAct.weeklyMinutes - 3.0) < 1e-6);
+      const lt90 = StatsEngine.computeLongTerm(syntheticLogs, '3M', baseNow);
+      assert('Long-term 3M counts all 4 synthetic logs', lt90.totalReviews === 4);
+
+      return results;
+    }
+
+    function runAndShowTests() {
+      const results = runStatsTests();
+      const passed = results.filter(r => r.pass).length;
+      document.getElementById('testResultsBody').innerHTML = `
+        <div class="stat-card" style="margin-bottom:12px;">
+          <div class="stat-val" style="color:${passed === results.length ? 'var(--green)' : 'var(--red)'};">${passed} / ${results.length} Passed</div>
+          <div class="stat-label">Deterministic verification of FSRS math, streaks, accuracy, activity & weakness formulas</div>
+        </div>
+        ${results.map(r => `
+          <div class="weak-row">
+            <span>${r.pass ? '✅' : '❌'} ${escapeHtml(r.name)}</span>
+            <span class="small-note">${escapeHtml(r.detail)}</span>
+          </div>`).join('')}
+      `;
+      document.getElementById('testModal').classList.remove('hidden');
     }
 
     // ---------- SPEECH & HELPERS ----------
@@ -2309,5 +3373,3 @@
   </script>
 </body>
 </html>
-
----
