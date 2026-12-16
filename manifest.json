@@ -1,0 +1,11 @@
+{
+  "name": "Nihongo JLPT SRS",
+  "short_name": "JLPT Vocab",
+  "description": "Japanese JLPT Vocabulary Flashcards with Spaced Repetition & Context Quizzes",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait"
+}
