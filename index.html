@@ -98,10 +98,8 @@
       .stats-bento .span-2 { grid-column: span 2; }
     }
 
-    /* Passport Leather Header */
     header {
-      margin: 6px 12px 6px;
-      padding: 11px 14px;
+      margin: 6px 12px 6px; padding: 11px 14px;
       background: linear-gradient(135deg, var(--cover), var(--cover-2));
       border: 1.5px solid rgba(217, 181, 91, 0.45);
       border-radius: 16px;
@@ -115,8 +113,7 @@
       width: 32px; height: 32px; border-radius: 999px;
       border: 1.5px solid var(--gold); color: var(--gold);
       display: flex; align-items: center; justify-content: center;
-      font-size: 16px; flex-shrink: 0;
-      background: rgba(217, 181, 91, 0.08);
+      font-size: 16px; flex-shrink: 0; background: rgba(217, 181, 91, 0.08);
     }
     .brand-title { font-weight: 800; font-size: 15px; letter-spacing: 0.04em; color: var(--gold); line-height: 1.1; }
     .brand-sub { font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em; opacity: 0.8; text-transform: uppercase; }
@@ -137,7 +134,6 @@
     main { flex: 1; padding: 10px 14px 28px; }
     .hidden { display: none !important; }
 
-    /* Pills & Chips */
     .filter-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
     .filter-row::-webkit-scrollbar { display: none; }
     .chip {
@@ -147,7 +143,6 @@
     }
     .chip.active { background: var(--cover); border-color: var(--gold); color: var(--gold); box-shadow: 0 3px 8px rgba(19, 60, 51, 0.22); }
 
-    /* Mode Selector */
     .mode-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 14px; scrollbar-width: none; }
     .mode-scroll::-webkit-scrollbar { display: none; }
     .mode-btn {
@@ -161,7 +156,6 @@
     .mode-btn.active { border-style: solid; border-color: var(--primary); background: var(--primary-soft); color: var(--text); transform: translateY(-2px); }
     .mode-btn span { display: block; font-size: 17px; margin-bottom: 3px; }
 
-    /* Scrapbook Washi Tape & Paper Card */
     .card {
       background: var(--surface); border: 1.5px solid var(--border);
       border-radius: var(--radius); padding: 22px 18px 18px;
@@ -202,7 +196,6 @@
     .ink-stamp.bad { border-color: var(--red); color: var(--red); }
     .ink-stamp.info { border-color: var(--blue); color: var(--blue); }
 
-    /* Dashboard Manila Folders, Subfolders & Index Files */
     .dash-actions { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .folder-box { background: var(--kraft); border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px rgba(48, 36, 18, 0.08); }
     .folder-head { padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; background: linear-gradient(180deg, rgba(255,255,255,0.22), transparent); }
@@ -301,7 +294,6 @@
     .deck-item-word { font-size: 17px; font-weight: 700; }
     .deck-item-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
-    /* Passport Stamp Book */
     .passport-stamps-grid { display: flex; gap: 10px; overflow-x: auto; padding: 6px 2px 10px; scrollbar-width: none; }
     .passport-stamps-grid::-webkit-scrollbar { display: none; }
     .p-stamp { flex: 0 0 auto; width: 94px; min-height: 88px; border-radius: 12px; padding: 8px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; transition: transform 0.15s; font-family: var(--mono); }
@@ -315,43 +307,20 @@
     .p-stamp-title { font-size: 10px; font-weight: 900; letter-spacing: 0.05em; }
     .p-stamp-sub { font-size: 9px; opacity: 0.85; }
 
-    /* Period Switcher & Calendars */
-    .period-panel {
-      background: var(--surface); border: 1.5px solid var(--border);
-      border-radius: 16px; padding: 12px 14px; margin-bottom: 12px;
-      box-shadow: var(--shadow);
-    }
-    .period-nav-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; flex-wrap: wrap;
-    }
+    .period-panel { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+    .period-nav-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 
-    /* 7-Day Bar Chart */
-    .bar7-grid {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
-      align-items: end; height: 120px; padding-top: 14px;
-    }
-    .bar7-col {
-      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-      height: 100%; cursor: pointer;
-    }
-    .bar7-fill {
-      width: 100%; max-width: 30px; min-height: 4px; border-radius: 6px 6px 2px 2px;
-      background: var(--primary); transition: 0.2s;
-    }
+    .bar7-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 120px; padding-top: 14px; }
+    .bar7-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; cursor: pointer; }
+    .bar7-fill { width: 100%; max-width: 30px; min-height: 4px; border-radius: 6px 6px 2px 2px; background: var(--primary); transition: 0.2s; }
     .bar7-col.selected .bar7-fill { background: var(--red); box-shadow: 0 0 0 2px var(--gold); }
     .bar7-cnt { font-family: var(--mono); font-size: 10px; font-weight: 800; color: var(--muted); margin-bottom: 3px; }
     .bar7-lbl { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 4px; }
     .bar7-col.selected .bar7-lbl { color: var(--red); font-weight: 900; }
 
-    /* Month Calendar Grid */
     .month-cal-head { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-family: var(--mono); font-size: 10px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
     .month-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-    .mcal-cell {
-      aspect-ratio: 1 / 0.88; border-radius: 8px; padding: 3px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      cursor: pointer; font-family: var(--mono); font-size: 11px; font-weight: 700;
-    }
+    .mcal-cell { aspect-ratio: 1 / 0.88; border-radius: 8px; padding: 3px; background: var(--surface-2); border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; font-family: var(--mono); font-size: 11px; font-weight: 700; }
     .mcal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
     .mcal-cell.hm-1 { background: rgba(29, 122, 79, 0.22); }
     .mcal-cell.hm-2 { background: rgba(29, 122, 79, 0.42); }
@@ -360,7 +329,6 @@
     .mcal-cell.selected { outline: 2.5px solid var(--red); outline-offset: -1px; }
     .mcal-sub { font-size: 9px; opacity: 0.85; }
 
-    /* Statistics Dashboard */
     .stats-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
     @media (min-width: 768px) { .stats-kpi-grid.cols-4 { grid-template-columns: repeat(4, 1fr); } }
     .stat-card { background: var(--surface-2); border: 1px dashed var(--border); border-radius: 12px; padding: 11px; }
@@ -394,7 +362,6 @@
     .stat-title-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .stat-title-row h3 { margin: 0; font-size: 15px; }
 
-    /* Bottom Nav */
     nav.bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: linear-gradient(180deg, var(--cover-2), var(--cover));
@@ -409,7 +376,6 @@
     .nav-btn.active { color: var(--gold); background: rgba(217, 181, 91, 0.14); }
     .nav-btn span { font-size: 18px; }
 
-    /* Modal */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(12, 20, 17, 0.72); display: flex; align-items: flex-end; justify-content: center; z-index: 50; backdrop-filter: blur(3px); }
     @media (min-width: 768px) { .modal-backdrop { align-items: center; } }
     .modal { background: var(--surface); width: 100%; max-width: 580px; max-height: 90vh; border-radius: 22px 22px 0 0; padding: 18px 16px calc(24px + var(--safe-bottom)); overflow-y: auto; border-top: 2px solid var(--gold); }
@@ -442,7 +408,6 @@
     </header>
 
     <main>
-      <!-- DASHBOARD -->
       <section id="view-dashboard">
         <div class="dash-actions">
           <button class="btn btn-primary" style="flex:1;padding:11px;" onclick="playScope('ALL', 'All Decks')">▶ Play All Due</button>
@@ -463,7 +428,6 @@
         <div id="dashboardList" style="display:flex;flex-direction:column;gap:10px;"></div>
       </section>
 
-      <!-- PLAY / STUDY & GAMES -->
       <section id="view-study" class="hidden">
         <div class="study-stage">
           <div class="playing-banner">
@@ -494,7 +458,6 @@
         </div>
       </section>
 
-      <!-- CARDS BROWSER -->
       <section id="view-decks" class="hidden">
         <div class="search-bar">
           <input class="input" id="deckSearch" type="search" placeholder="Search Kanji, kana, meaning..." oninput="renderDecks()" />
@@ -520,12 +483,10 @@
         <div id="deckList"></div>
       </section>
 
-      <!-- PASSPORT / STATISTICS DASHBOARD -->
       <section id="view-stats" class="hidden">
         <div id="statsContainer"></div>
       </section>
 
-      <!-- SETTINGS VIEW -->
       <section id="view-settings" class="hidden">
         <div class="card">
           <div class="washi-tape"></div>
@@ -744,51 +705,142 @@
       { value: 120, unit: 'd' }
     ];
 
-    const STARTER_FOLDERS = [{ id: 'fld_jlpt', name: 'JLPT Core Vocab', parentId: '', collapsed: false, order: 0 }];
+    const STARTER_FOLDERS = [
+      { id: 'fld_jlpt', name: 'JLPT Core Vocab', parentId: '', collapsed: false, order: 0 }
+    ];
+
     const STARTER_FILES = [
       { id: 'fil_n4', name: 'N4 Essential Words', folderId: 'fld_jlpt', order: 0 },
       { id: 'fil_n3', name: 'N3 Essential Words', folderId: 'fld_jlpt', order: 1 }
     ];
 
     const STARTER_CARDS = [
-      { id: 'c1', fileId: 'fil_n4', word: '申し込む', reading: 'もうしこむ', meaning: 'လျှောက်ထားသည် / to apply for, sign up', jlpt: 'N4', pos: '他動詞 (Group 1)', collocations: ['テストに申し込む', '参加を申し込む'], example: '来月のJLPTに**申し込む**つもりです。', exampleMeaning: "I plan to apply for next month's JLPT. / နောက်လ JLPT စာမေးပွဲအတွက် လျှောက်ထားဖို့ စီစဉ်ထားပါတယ်။", nuance: 'Used for formal applications (exams, events, courses). Use に for the event/test and を for what you request.' },
-      { id: 'c2', fileId: 'fil_n3', word: 'せっかく', reading: 'せっかく', meaning: 'တကူးတက၊ အခွင့်ကောင်းကြုံတုန်း / with much trouble, rare chance', jlpt: 'N3', pos: '副詞 (Adverb)', collocations: ['せっかくの機会', 'せっかく来たのに'], example: '**せっかく**日本に来たので、富士山を見たいです。', exampleMeaning: 'Since I came all the way to Japan, I want to see Mt. Fuji. / တကူးတက ဂျပန်ကို ရောက်လာတုန်း ဖူဂျီတောင်ကို ကြည့်ချင်ပါတယ်။', nuance: 'Often paired with ので (take advantage of a rare chance) or のに (feeling it is a waste if missed).' },
-      { id: 'c3', fileId: 'fil_n4', word: '払う', reading: 'はらう', meaning: 'ပေးချေသည်၊ (အာရုံ) စိုက်သည် / to pay, pay attention', jlpt: 'N4', pos: '他動詞 (Group 1)', collocations: ['お金を払う', '注意を払う', '敬意を払う'], example: '運転する時は、周りに注意を**払って**ください。', exampleMeaning: 'When driving, please pay attention to your surroundings. / ကားမောင်းတဲ့အခါ ပတ်ဝန်းကျင်ကို အာရုံစိုက် (သတိထား) ပါ။', nuance: 'Beyond money, JLPT loves the collocation 注意を払う (pay attention) and 敬意を払う (show respect).' },
-      { id: 'c4', fileId: 'fil_n4', word: '必ず', reading: 'かならず', meaning: 'မဖြစ်မနေ၊ သေချာပေါက် / without fail, certainly', jlpt: 'N4', pos: '副詞 (Adverb)', collocations: ['必ず守る', '必ず確認する'], example: '提出する前に、**必ず**名前を確認してください。', exampleMeaning: 'Before submitting, please check your name without fail. / မတင်ခင် နာမည်ကို မဖြစ်မနေ စစ်ဆေးပါ။', nuance: 'Stronger than きっと (which is a guess). 必ず expresses certainty, a rule, or a promise.' },
-      { id: 'c5', fileId: 'fil_n4', word: '間に合う', reading: 'まにあう', meaning: 'အချိန်မီသည် / to be in time for', jlpt: 'N4', pos: '自動詞 (Group 1)', collocations: ['電車に間に合う', '締切に間に合う'], example: '急いだおかげで、最終電車に**間に合いました**。', exampleMeaning: 'Thanks to hurrying, I made it in time for the last train. / အမြန်သွားလိုက်လို့ နောက်ဆုံးရထားကို အချိန်မီသွားခဲ့တယ်။', nuance: 'Always takes the particle に (e.g., 授業に間に合う). Opposite is 遅れる (to be late).' },
-      { id: 'c6', fileId: 'fil_n3', word: 'きっかけ', reading: 'きっかけ', meaning: 'အကြောင်းအရင်း၊ အစပြုရာ / trigger, chance', jlpt: 'N3', pos: '名詞 (Noun)', collocations: ['〜をきっかけに', '話すきっかけ'], example: 'アニメを**きっかけ**に、日本語の勉強を始めました。', exampleMeaning: 'Triggered by anime, I started studying Japanese. / Anime ကို အကြောင်းပြုပြီး ဂျပန်စာ စတင်လေ့လာခဲ့ပါတယ်။', nuance: 'Pattern: [Noun]をきっかけに = taking [Noun] as the starting point/motivation.' },
-      { id: 'c7', fileId: 'fil_n4', word: '遠慮する', reading: 'えんりょする', meaning: 'အားနာသည်၊ ချင့်ချိန်ရှောင်ကြဉ်သည် / to hold back, refrain', jlpt: 'N4', pos: '自動詞・他動詞 (Group 3)', collocations: ['遠慮なく食べる', '質問を遠慮する'], example: '分からないことがあれば、**遠慮なく**聞いてくださいね。', exampleMeaning: "If there's anything you don't understand, please ask without hesitation. / နားမလည်တာရှိရင် အားမနာဘဲ မေးပါနော်။", nuance: '遠慮なく (without holding back) and ご遠慮ください (please refrain from ~, polite sign) appear constantly in JLPT!' },
-      { id: 'c8', fileId: 'fil_n3', word: '確認する', reading: 'かくにんする', meaning: 'အတည်ပြုစစ်ဆေးသည် / to check, confirm', jlpt: 'N3', pos: '他動詞 (Group 3)', collocations: ['予約を確認する', 'メールで確認する'], example: '空港へ行く前に、パスポートを**確認した**ほうがいいです。', exampleMeaning: 'Before going to the airport, you should check your passport. / လေဆိပ်မသွားခင် Passport ကို စစ်ဆေးထားသင့်ပါတယ်။', nuance: 'More formal/accurate than 見る when checking details, schedules, reservations, or mistakes.' },
-      { id: 'c9', fileId: 'fil_n4', word: '片付ける', reading: 'かたづける', meaning: 'သိမ်းဆည်းရှင်းလင်းသည် / to tidy up, finish up', jlpt: 'N4', pos: '他動詞 (Group 2)', collocations: ['部屋を片付ける', '仕事を片付ける'], example: '友達が来る前に、急いで部屋を**片付けました**。', exampleMeaning: 'Before my friend came, I quickly tidied up my room. / သူငယ်ချင်းမလာခင် အခန်းကို အမြန်ရှင်းလင်းသိမ်းဆည်းလိုက်တယ်။', nuance: '他動詞 (片付ける = someone tidies something) vs 自動詞 (片付く = things get tidied/settled).' },
-      { id: 'c10', fileId: 'fil_n4', word: 'おかげで', reading: 'おかげで', meaning: '...ကျေးဇူးကြောင့် / thanks to (positive result)', jlpt: 'N4', pos: '表現 (Expression)', collocations: ['あなたのおかげで', '練習のおかげで'], example: '先生に教えてもらった**おかげで**、JLPTに合格できました。', exampleMeaning: 'Thanks to the teacher teaching me, I passed the JLPT. / ဆရာသင်ပေးတဲ့ ကျေးဇူးကြောင့် JLPT အောင်မြင်ခဲ့ပါတယ်။', nuance: 'Only used for GOOD results! For bad results, use せいで (because of).' }
+      {
+        id: 'c1', fileId: 'fil_n4', word: '申し込む', reading: 'もうしこむ',
+        meaning: 'လျှောက်ထားသည် / to apply for, sign up', jlpt: 'N4', pos: '他動詞 (Group 1)',
+        collocations: ['テストに申し込む', '参加を申し込む'],
+        example: '来月のJLPTに**申し込む**つもりです。',
+        exampleMeaning: "I plan to apply for next month's JLPT. / နောက်လ JLPT စာမေးပွဲအတွက် လျှောက်ထားဖို့ စီစဉ်ထားပါတယ်။",
+        nuance: 'Used for formal applications (exams, events, courses). Use に for the event/test and を for what you request.'
+      },
+      {
+        id: 'c2', fileId: 'fil_n3', word: 'せっかく', reading: 'せっかく',
+        meaning: 'တကူးတက၊ အခွင့်ကောင်းကြုံတုန်း / with much trouble, rare chance', jlpt: 'N3', pos: '副詞 (Adverb)',
+        collocations: ['せっかくの機会', 'せっかく来たのに'],
+        example: '**せっかく**日本に来たので、富士山を見たいです。',
+        exampleMeaning: 'Since I came all the way to Japan, I want to see Mt. Fuji. / တကူးတက ဂျပန်ကို ရောက်လာတုန်း ဖူဂျီတောင်ကို ကြည့်ချင်ပါတယ်။',
+        nuance: 'Often paired with ので (take advantage of a rare chance) or のに (feeling it is a waste if missed).'
+      },
+      {
+        id: 'c3', fileId: 'fil_n4', word: '払う', reading: 'はらう',
+        meaning: 'ပေးချေသည်၊ (အာရုံ) စိုက်သည် / to pay, pay attention', jlpt: 'N4', pos: '他動詞 (Group 1)',
+        collocations: ['お金を払う', '注意を払う', '敬意を払う'],
+        example: '運転する時は、周りに注意を**払って**ください。',
+        exampleMeaning: 'When driving, please pay attention to your surroundings. / ကားမောင်းတဲ့အခါ ပတ်ဝန်းကျင်ကို အာရုံစိုက် (သတိထား) ပါ။',
+        nuance: 'Beyond money, JLPT loves the collocation 注意を払う (pay attention) and 敬意を払う (show respect).'
+      },
+      {
+        id: 'c4', fileId: 'fil_n4', word: '必ず', reading: 'かならず',
+        meaning: 'မဖြစ်မနေ၊ သေချာပေါက် / without fail, certainly', jlpt: 'N4', pos: '副詞 (Adverb)',
+        collocations: ['必ず守る', '必ず確認する'],
+        example: '提出する前に、**必ず**名前を確認してください。',
+        exampleMeaning: 'Before submitting, please check your name without fail. / မတင်ခင် နာမည်ကို မဖြစ်မနေ စစ်ဆေးပါ။',
+        nuance: 'Stronger than きっと (which is a guess). 必ず expresses certainty, a rule, or a promise.'
+      },
+      {
+        id: 'c5', fileId: 'fil_n4', word: '間に合う', reading: 'まにあう',
+        meaning: 'အချိန်မီသည် / to be in time for', jlpt: 'N4', pos: '自動詞 (Group 1)',
+        collocations: ['電車に間に合う', '締切に間に合う'],
+        example: '急いだおかげで、最終電車に**間に合いました**。',
+        exampleMeaning: 'Thanks to hurrying, I made it in time for the last train. / အမြန်သွားလိုက်လို့ နောက်ဆုံးရထားကို အချိန်မီသွားခဲ့တယ်။',
+        nuance: 'Always takes the particle に (e.g., 授業に間に合う). Opposite is 遅れる (to be late).'
+      },
+      {
+        id: 'c6', fileId: 'fil_n3', word: 'きっかけ', reading: 'きっかけ',
+        meaning: 'အကြောင်းအရင်း၊ အစပြုရာ / trigger, chance', jlpt: 'N3', pos: '名詞 (Noun)',
+        collocations: ['〜をきっかけに', '話すきっかけ'],
+        example: 'アニメを**きっかけ**に、日本語の勉強を始めました。',
+        exampleMeaning: 'Triggered by anime, I started studying Japanese. / Anime ကို အကြောင်းပြုပြီး ဂျပန်စာ စတင်လေ့လာခဲ့ပါတယ်။',
+        nuance: 'Pattern: [Noun]をきっかけに = taking [Noun] as the starting point/motivation.'
+      },
+      {
+        id: 'c7', fileId: 'fil_n4', word: '遠慮する', reading: 'えんりょする',
+        meaning: 'အားနာသည်၊ ချင့်ချိန်ရှောင်ကြဉ်သည် / to hold back, refrain', jlpt: 'N4', pos: '自動詞・他動詞 (Group 3)',
+        collocations: ['遠慮なく食べる', '質問を遠慮する'],
+        example: '分からないことがあれば、**遠慮なく**聞いてくださいね。',
+        exampleMeaning: "If there's anything you don't understand, please ask without hesitation. / နားမလည်တာရှိရင် အားမနာဘဲ မေးပါနော်။",
+        nuance: '遠慮なく (without holding back) and ご遠慮ください (please refrain from ~, polite sign) appear constantly in JLPT!'
+      },
+      {
+        id: 'c8', fileId: 'fil_n3', word: '確認する', reading: 'かくにんする',
+        meaning: 'အတည်ပြုစစ်ဆေးသည် / to check, confirm', jlpt: 'N3', pos: '他動詞 (Group 3)',
+        collocations: ['予約を確認する', 'メールで確認する'],
+        example: '空港へ行く前に、パスポートを**確認した**ほうがいいです。',
+        exampleMeaning: 'Before going to the airport, you should check your passport. / လေဆိပ်မသွားခင် Passport ကို စစ်ဆေးထားသင့်ပါတယ်။',
+        nuance: 'More formal/accurate than 見る when checking details, schedules, reservations, or mistakes.'
+      },
+      {
+        id: 'c9', fileId: 'fil_n4', word: '片付ける', reading: 'かたづける',
+        meaning: 'သိမ်းဆည်းရှင်းလင်းသည် / to tidy up, finish up', jlpt: 'N4', pos: '他動詞 (Group 2)',
+        collocations: ['部屋を片付ける', '仕事を片付ける'],
+        example: '友達が来る前に、急いで部屋を**片付けました**。',
+        exampleMeaning: 'Before my friend came, I quickly tidied up my room. / သူငယ်ချင်းမလာခင် အခန်းကို အမြန်ရှင်းလင်းသိမ်းဆည်းလိုက်တယ်။',
+        nuance: '他動詞 (片付ける = someone tidies something) vs 自動詞 (片付く = things get tidied/settled).'
+      },
+      {
+        id: 'c10', fileId: 'fil_n4', word: 'おかげで', reading: 'おかげで',
+        meaning: '...ကျေးဇူးကြောင့် / thanks to (positive result)', jlpt: 'N4', pos: '表現 (Expression)',
+        collocations: ['あなたのおかげで', '練習のおかげで'],
+        example: '先生に教えてもらった**おかげで**、JLPTに合格できました。',
+        exampleMeaning: 'Thanks to the teacher teaching me, I passed the JLPT. / ဆရာသင်ပေးတဲ့ ကျေးဇူးကြောင့် JLPT အောင်မြင်ခဲ့ပါတယ်။',
+        nuance: 'Only used for GOOD results! For bad results, use せいで (because of).'
+      }
     ];
 
     let folders = [], files = [], cards = [], reviewLogs = [], mockScores = [];
 
     let settings = {
-      hideFurigana: true, theme: 'light', geminiKey: '', geminiModel: 'gemini-3.5-flash-lite',
-      dailyReviewGoal: 20, dailyMinutesGoal: 15, intervals: DEFAULT_INTERVALS.map(x => ({ ...x }))
+      hideFurigana: true,
+      theme: 'light',
+      geminiKey: '',
+      geminiModel: 'gemini-3.5-flash-lite',
+      dailyReviewGoal: 20,
+      dailyMinutesGoal: 15,
+      intervals: DEFAULT_INTERVALS.map(x => ({ ...x }))
     };
 
-    let currentTab = 'dashboard', studyFilter = 'DUE', deckFilter = 'ALL', studyMode = 'flashcard';
+    let currentTab = 'dashboard';
+    let studyFilter = 'DUE';
+    let deckFilter = 'ALL';
+    let studyMode = 'flashcard';
     let activeScope = { type: 'ALL', ids: [], label: 'All Decks' };
-    let activeQueue = [], currentIndex = 0, isFlipped = false, tempShowFurigana = false, quizAnswered = false, currentQuizData = null;
-    let questionStartTs = Date.now(), longTermRange = '3M';
+    let activeQueue = [];
+    let currentIndex = 0;
+    let isFlipped = false;
+    let tempShowFurigana = false;
+    let quizAnswered = false;
+    let currentQuizData = null;
+    let questionStartTs = Date.now();
+    let longTermRange = '3M';
 
-    // Stats Time Views & Any-Date Inspector State
-    let statsViewMode = '7D'; // '7D' | 'MONTH' | 'YEAR' | 'ALL'
-    let statsWeekOffset = 0;  // 0 = ending today, -1 = prev 7 days
-    let statsSelectedMonth = ''; // 'YYYY-MM'
+    let statsViewMode = '7D';
+    let statsWeekOffset = 0;
+    let statsSelectedMonth = '';
     let statsSelectedYear = String(new Date().getFullYear());
-    let statsInspectDate = ''; // 'YYYY-MM-DD'
+    let statsInspectDate = '';
 
     let deckSelectMode = false, selectedFolderIds = new Set(), selectedFileIds = new Set();
     let cardSelectMode = false, selectedCardIds = new Set(), bulkMoveKind = 'cards';
 
     const MODE_LABELS = {
-      flashcard: 'Flashcard', mm_jp: 'Meaning→JP', jp_mm: 'JP→Meaning',
-      type_word: 'Type Word', listen_mm: 'Listen→Mean', listen_jp: 'Listen→Word',
-      reading: 'Kanji Read', context: 'Context Blank'
+      flashcard: 'Flashcard',
+      mm_jp: 'Meaning→JP',
+      jp_mm: 'JP→Meaning',
+      type_word: 'Type Word',
+      listen_mm: 'Listen→Mean',
+      listen_jp: 'Listen→Word',
+      reading: 'Kanji Read',
+      context: 'Context Blank'
     };
 
     // ---------- FOLDER TREE HELPERS ----------
@@ -810,7 +862,11 @@
         const out = [], visited = new Set([folderId]);
         const walk = (pid) => {
           folderList.filter(f => (f.parentId || '') === pid).forEach(sub => {
-            if (!visited.has(sub.id)) { visited.add(sub.id); out.push(sub.id); walk(sub.id); }
+            if (!visited.has(sub.id)) {
+              visited.add(sub.id);
+              out.push(sub.id);
+              walk(sub.id);
+            }
           });
         };
         walk(folderId);
@@ -825,7 +881,8 @@
         const parts = [], visited = new Set();
         let cur = folderList.find(f => f.id === folderId);
         while (cur && !visited.has(cur.id)) {
-          visited.add(cur.id); parts.unshift(cur.name);
+          visited.add(cur.id);
+          parts.unshift(cur.name);
           cur = cur.parentId ? folderList.find(f => f.id === cur.parentId) : null;
         }
         return parts.join(' / ');
@@ -833,7 +890,9 @@
       getFlatFolderOptions(excludeIds = new Set(), folderList = folders) {
         const out = [];
         const walk = (parentId, depth) => {
-          folderList.filter(f => (f.parentId || '') === parentId).sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+          folderList
+            .filter(f => (f.parentId || '') === parentId)
+            .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
             .forEach(f => {
               if (excludeIds.has(f.id)) return;
               out.push({ id: f.id, name: f.name, depth, path: this.getFolderPath(f.id, folderList) });
@@ -848,32 +907,44 @@
     // ---------- PURE STATS, TIME WINDOWS, DAILY INSPECTOR & FSRS ENGINE ----------
     const StatsEngine = {
       toDateKey(ts) {
-        const d = new Date(ts);
+        const d = new Date(Number(ts) || 0);
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       },
       toMonthKey(ts) {
-        const d = new Date(ts);
+        const d = new Date(Number(ts) || 0);
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
       },
       dateKeyToUtcDay(key) {
-        const [y, m, d] = key.split('-').map(Number);
+        const [y, m, d] = String(key || '').split('-').map(Number);
+        if (!y || !m || !d) return 0;
         return Math.floor(Date.UTC(y, m - 1, d) / MS_DAY);
       },
       shiftDateKey(key, deltaDays) {
-        const [y, m, d] = key.split('-').map(Number);
+        const [y, m, d] = String(key || '').split('-').map(Number);
+        if (!y || !m || !d) return this.toDateKey(Date.now());
         const dt = new Date(y, m - 1, d + deltaDays, 12, 0, 0, 0);
         return this.toDateKey(dt.getTime());
       },
-      startOfLocalDay(ts) { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); },
-
+      startOfLocalDay(ts) {
+        const d = new Date(ts);
+        d.setHours(0, 0, 0, 0);
+        return d.getTime();
+      },
       getAvailableYears(logs, mocks, nowTs = Date.now()) {
         const curYear = new Date(nowTs).getFullYear();
         const yrs = new Set([curYear]);
-        (logs || []).forEach(l => yrs.add(new Date(l.ts).getFullYear()));
-        (mocks || []).forEach(m => { const y = parseInt(String(m.date || '').slice(0, 4), 10); if (y >= 2000 && y <= 2100) yrs.add(y); });
+        (logs || []).forEach(l => {
+          if (l && Number.isFinite(l.ts)) {
+            const y = new Date(l.ts).getFullYear();
+            if (y >= 2000 && y <= 2100) yrs.add(y);
+          }
+        });
+        (mocks || []).forEach(m => {
+          const y = parseInt(String(m?.date || '').slice(0, 4), 10);
+          if (y >= 2000 && y <= 2100) yrs.add(y);
+        });
         return Array.from(yrs).sort((a, b) => b - a);
       },
-
       getPeriodWindow(viewMode, state, nowTs = Date.now()) {
         const curYear = new Date(nowTs).getFullYear();
         if (viewMode === '7D') {
@@ -893,7 +964,9 @@
         }
         if (viewMode === 'MONTH') {
           const mKey = state.monthKey || this.toMonthKey(nowTs);
-          const [y, m] = mKey.split('-').map(Number);
+          const parts = mKey.split('-').map(Number);
+          const y = parts[0] || curYear;
+          const m = parts[1] || (new Date(nowTs).getMonth() + 1);
           const startDt = new Date(y, m - 1, 1, 0, 0, 0, 0);
           const endDt = new Date(y, m, 0, 23, 59, 59, 999);
           return {
@@ -912,68 +985,67 @@
         }
         return { mode: 'ALL', startTs: 0, endTs: Number.MAX_SAFE_INTEGER, label: 'All-Time', yearForStamps: 'ALL', daysCount: 0 };
       },
-
       filterLogsByWindow(logs, win) {
-        if (!win || win.mode === 'ALL') return logs;
-        return logs.filter(l => l.ts >= win.startTs && l.ts <= win.endTs);
+        const valid = (logs || []).filter(l => l && Number.isFinite(l.ts));
+        if (!win || win.mode === 'ALL') return valid;
+        return valid.filter(l => l.ts >= win.startTs && l.ts <= win.endTs);
       },
-
       filterMocksByWindow(mocks, win) {
-        if (!win || win.mode === 'ALL') return mocks;
+        const valid = (mocks || []).filter(m => m && m.date);
+        if (!win || win.mode === 'ALL') return valid;
         const startStr = this.toDateKey(win.startTs);
         const endStr = this.toDateKey(win.endTs);
-        return mocks.filter(m => m.date >= startStr && m.date <= endStr);
+        return valid.filter(m => String(m.date) >= startStr && String(m.date) <= endStr);
       },
-
       computeDailyDetail(cardList, logs, mocks, dateKey) {
-        const cardMap = new Map(cardList.map(c => [c.id, c]));
-        const dayLogs = logs.filter(l => this.toDateKey(l.ts) === dateKey).sort((a, b) => b.ts - a.ts);
+        const cardMap = new Map((cardList || []).map(c => [c.id, c]));
+        const dayLogs = (logs || []).filter(l => l && Number.isFinite(l.ts) && this.toDateKey(l.ts) === dateKey).sort((a, b) => b.ts - a.ts);
         const totalReviews = dayLogs.length;
         const okCount = dayLogs.filter(l => l.ok).length;
         const failCount = totalReviews - okCount;
         const accuracy = totalReviews > 0 ? (okCount / totalReviews) * 100 : null;
         const totalMs = dayLogs.reduce((s, l) => s + (l.ms || 0), 0);
-
         const modeCounts = {};
         const wordEntries = dayLogs.map(l => {
-          modeCounts[l.mode] = (modeCounts[l.mode] || 0) + 1;
+          const modeKey = l.mode || 'flashcard';
+          modeCounts[modeKey] = (modeCounts[modeKey] || 0) + 1;
           const card = cardMap.get(l.cardId);
           return {
-            ts: l.ts, cardId: l.cardId, mode: l.mode, ok: l.ok, q: l.q, ms: l.ms || 0,
+            ts: l.ts, cardId: l.cardId, mode: modeKey, ok: Boolean(l.ok), q: l.q, ms: l.ms || 0,
             word: card ? card.word : '(Deleted card)',
             reading: card ? card.reading : '',
             meaning: card ? card.meaning : '',
             exists: Boolean(card)
           };
         });
-        const dayMocks = (mocks || []).filter(m => m.date === dateKey);
+        const dayMocks = (mocks || []).filter(m => m && m.date === dateKey);
         return { dateKey, totalReviews, okCount, failCount, accuracy, totalMs, modeCounts, wordEntries, dayMocks };
       },
-
       fsrsRetrievability(elapsedDays, stabilityDays) {
         if (!stabilityDays || stabilityDays <= 0) return 0;
         return Math.pow(1 + (19 / 81) * (Math.max(0, elapsedDays) / stabilityDays), -0.5);
       },
-
       updateFsrsState(card, quality, nowTs = Date.now()) {
         const prevS = card.stability || 0;
         let D = card.difficulty || 5.0;
         const elapsedDays = card.lastReview ? Math.max(0, (nowTs - card.lastReview) / MS_DAY) : 0;
         D = Math.min(10, Math.max(1, D - 0.8 * (quality - 3)));
         let newS;
-        if (quality === 1) newS = prevS > 0 ? Math.max(0.25, prevS * 0.35) : 0.25;
-        else if (prevS <= 0) newS = ({ 2: 1.0, 3: 2.5, 4: 5.0 })[quality] || 2.5;
-        else {
+        if (quality === 1) {
+          newS = prevS > 0 ? Math.max(0.25, prevS * 0.35) : 0.25;
+        } else if (prevS <= 0) {
+          newS = ({ 2: 1.0, 3: 2.5, 4: 5.0 })[quality] || 2.5;
+        } else {
           const R = this.fsrsRetrievability(elapsedDays, prevS);
           const gain = Math.exp(0.6) * (11 - D) * Math.pow(prevS, -0.2) * (Math.exp((1 - R) * 1.4) - 1) * (quality === 2 ? 0.8 : 1.0) * (quality === 4 ? 1.35 : 1.0);
           newS = Math.max(prevS + 0.1, prevS * (1 + Math.max(0.05, gain)));
         }
         return { stability: Number(newS.toFixed(2)), difficulty: Number(D.toFixed(2)) };
       },
-
       computeStreak(logs, nowTs = Date.now()) {
-        if (!logs || logs.length === 0) return 0;
-        const activeUtcDays = new Set(logs.map(l => this.dateKeyToUtcDay(this.toDateKey(l.ts))));
+        const valid = (logs || []).filter(l => l && Number.isFinite(l.ts));
+        if (valid.length === 0) return 0;
+        const activeUtcDays = new Set(valid.map(l => this.dateKeyToUtcDay(this.toDateKey(l.ts))));
         const todayUtc = this.dateKeyToUtcDay(this.toDateKey(nowTs));
         let cursor = activeUtcDays.has(todayUtc) ? todayUtc : (activeUtcDays.has(todayUtc - 1) ? todayUtc - 1 : null);
         if (cursor === null) return 0;
@@ -981,10 +1053,10 @@
         while (activeUtcDays.has(cursor)) { streak++; cursor--; }
         return streak;
       },
-
       computeBestStreak(logs) {
-        if (!logs || logs.length === 0) return 0;
-        const sortedDays = Array.from(new Set(logs.map(l => this.dateKeyToUtcDay(this.toDateKey(l.ts))))).sort((a, b) => a - b);
+        const valid = (logs || []).filter(l => l && Number.isFinite(l.ts));
+        if (valid.length === 0) return 0;
+        const sortedDays = Array.from(new Set(valid.map(l => this.dateKeyToUtcDay(this.toDateKey(l.ts))))).sort((a, b) => a - b);
         let best = 0, run = 0, prev = null;
         for (const day of sortedDays) {
           run = (prev !== null && day === prev + 1) ? run + 1 : 1;
@@ -993,10 +1065,9 @@
         }
         return best;
       },
-
       computeOverview(cardList, allLogs, periodLogs, cfg, nowTs = Date.now()) {
         let newCount = 0, learningCount = 0, relearningCount = 0, masteredCount = 0, dueCount = 0;
-        cardList.forEach(c => {
+        (cardList || []).forEach(c => {
           if (c.nextReview <= nowTs) dueCount++;
           const box = c.box || 0;
           const neverReviewed = box === 0 && !c.lastReview;
@@ -1005,104 +1076,111 @@
           else if (box >= 8 || (c.stability && c.stability >= 21)) masteredCount++;
           else learningCount++;
         });
+        const validAll = (allLogs || []).filter(l => l && Number.isFinite(l.ts));
         const todayStart = this.startOfLocalDay(nowTs);
         const weekStart = todayStart - 6 * MS_DAY;
-        const todayLogs = allLogs.filter(l => l.ts >= todayStart && l.ts <= nowTs);
-        const weekLogs = allLogs.filter(l => l.ts >= weekStart && l.ts <= nowTs);
+        const todayLogs = validAll.filter(l => l.ts >= todayStart && l.ts <= nowTs);
+        const weekLogs = validAll.filter(l => l.ts >= weekStart && l.ts <= nowTs);
         const reviewGoal = Math.max(1, cfg.dailyReviewGoal || 20);
         const minGoal = Math.max(1, cfg.dailyMinutesGoal || 15);
         const todayMinutes = todayLogs.reduce((s, l) => s + (l.ms || 0), 0) / 60000;
         return {
-          total: cardList.length, newCount, learningCount, relearningCount, masteredCount, dueCount,
+          total: (cardList || []).length, newCount, learningCount, relearningCount, masteredCount, dueCount,
           todayReviews: todayLogs.length, weekReviews: weekLogs.length,
           dailyReviewPct: Math.min(100, Math.round((todayLogs.length / reviewGoal) * 100)),
           weeklyReviewPct: Math.min(100, Math.round((weekLogs.length / (reviewGoal * 7)) * 100)),
           todayMinutes, dailyMinutesPct: Math.min(100, Math.round((todayMinutes / minGoal) * 100)),
-          streak: this.computeStreak(allLogs, nowTs),
+          streak: this.computeStreak(validAll, nowTs),
           bestStreakInPeriod: this.computeBestStreak(periodLogs)
         };
       },
-
       computeMemory(cardList, periodLogs, nowTs = Date.now()) {
-        const totalReviews = periodLogs.length;
-        const okCount = periodLogs.filter(l => l.ok).length;
+        const valid = (periodLogs || []).filter(l => l && Number.isFinite(l.ts));
+        const totalReviews = valid.length;
+        const okCount = valid.filter(l => l.ok).length;
         const recallSuccessRate = totalReviews > 0 ? (okCount / totalReviews) * 100 : null;
-        const failCount = periodLogs.filter(l => !l.ok || l.q === 1).length;
+        const failCount = valid.filter(l => !l.ok || l.q === 1).length;
         const forgettingRate = totalReviews > 0 ? (failCount / totalReviews) * 100 : null;
-        const relearnReviews = periodLogs.filter(l => l.wasRelearning || l.q === 1).length;
+        const relearnReviews = valid.filter(l => l.wasRelearning || l.q === 1).length;
         const relearningRate = totalReviews > 0 ? (relearnReviews / totalReviews) * 100 : null;
-        const reviewedCards = cardList.filter(c => c.lastReview && c.stability > 0);
+        const reviewedCards = (cardList || []).filter(c => c.lastReview && c.stability > 0);
         let fsrsPredicted = null;
         if (reviewedCards.length > 0) {
           const sumR = reviewedCards.reduce((sum, c) => sum + this.fsrsRetrievability(Math.max(0, (nowTs - c.lastReview) / MS_DAY), c.stability), 0);
           fsrsPredicted = (sumR / reviewedCards.length) * 100;
         }
-        const matureCount = cardList.filter(c => (c.stability && c.stability >= 21) || (c.box || 0) >= 8).length;
+        const matureCount = (cardList || []).filter(c => (c.stability && c.stability >= 21) || (c.box || 0) >= 8).length;
         const byDay = new Map();
-        periodLogs.forEach(l => {
+        valid.forEach(l => {
           const k = this.toDateKey(l.ts);
           if (!byDay.has(k)) byDay.set(k, { ok: 0, total: 0 });
-          const entry = byDay.get(k); entry.total++; if (l.ok) entry.ok++;
+          const entry = byDay.get(k);
+          entry.total++;
+          if (l.ok) entry.ok++;
         });
         const accuracySeries = Array.from(byDay.entries()).sort((a, b) => a[0].localeCompare(b[0])).slice(-31)
           .map(([date, d]) => ({ date, pct: Math.round((d.ok / d.total) * 100), total: d.total }));
         return { totalReviews, okCount, failCount, recallSuccessRate, forgettingRate, relearningRate, fsrsPredicted, reviewedCardsCount: reviewedCards.length, matureCount, accuracySeries };
       },
-
       computeActivity(allLogs, periodLogs, cfg, nowTs = Date.now()) {
+        const validAll = (allLogs || []).filter(l => l && Number.isFinite(l.ts));
+        const validPeriod = (periodLogs || []).filter(l => l && Number.isFinite(l.ts));
         const todayStart = this.startOfLocalDay(nowTs);
         const weekStart = todayStart - 6 * MS_DAY;
         const monthStart = todayStart - 29 * MS_DAY;
         let dailyMs = 0, weeklyMs = 0, monthlyMs = 0, dailyCnt = 0, weeklyCnt = 0, monthlyCnt = 0;
-        allLogs.forEach(l => {
+        validAll.forEach(l => {
           const ms = l.ms || 0;
           if (l.ts >= todayStart && l.ts <= nowTs) { dailyMs += ms; dailyCnt++; }
           if (l.ts >= weekStart && l.ts <= nowTs) { weeklyMs += ms; weeklyCnt++; }
           if (l.ts >= monthStart && l.ts <= nowTs) { monthlyMs += ms; monthlyCnt++; }
         });
-
         let periodMs = 0;
         const dayMap = new Map();
-        periodLogs.forEach(l => {
+        validPeriod.forEach(l => {
           const ms = l.ms || 0, k = this.toDateKey(l.ts);
           periodMs += ms;
           if (!dayMap.has(k)) dayMap.set(k, { count: 0, ms: 0 });
-          const d = dayMap.get(k); d.count++; d.ms += ms;
+          const d = dayMap.get(k);
+          d.count++;
+          d.ms += ms;
         });
-
         const minGoal = Math.max(1, cfg.dailyMinutesGoal || 15);
         const revGoal = Math.max(1, cfg.dailyReviewGoal || 20);
         const goalCompletionPct = Math.min(100, Math.round(((Math.min(1, dailyCnt / revGoal) + Math.min(1, (dailyMs / 60000) / minGoal)) / 2) * 100));
         return {
           dailyMinutes: dailyMs / 60000, weeklyMinutes: weeklyMs / 60000, monthlyMinutes: monthlyMs / 60000,
-          periodMinutes: periodMs / 60000, periodReviews: periodLogs.length,
+          periodMinutes: periodMs / 60000, periodReviews: validPeriod.length,
           dailyReviews: dailyCnt, weeklyReviews: weeklyCnt, monthlyReviews: monthlyCnt,
-          totalAllReviews: allLogs.length, activeDays: dayMap.size, goalCompletionPct, dayMap
+          totalAllReviews: validAll.length, activeDays: dayMap.size, goalCompletionPct, dayMap
         };
       },
-
       computeWeaknesses(cardList, logs) {
-        const cardMap = new Map(cardList.map(c => [c.id, c]));
+        const cardMap = new Map((cardList || []).map(c => [c.id, c]));
         const statsByCard = new Map();
         const getStat = (id) => {
-          if (!statsByCard.has(id)) statsByCard.set(id, { cardId: id, total: 0, fails: 0, readingFails: 0, listeningFails: 0, usageFails: 0, synonymFails: 0, confusedWith: new Map() });
+          if (!statsByCard.has(id)) {
+            statsByCard.set(id, { cardId: id, total: 0, fails: 0, readingFails: 0, listeningFails: 0, usageFails: 0, synonymFails: 0, confusedWith: new Map() });
+          }
           return statsByCard.get(id);
         };
-        logs.forEach(l => {
-          if (!cardMap.has(l.cardId)) return;
-          const st = getStat(l.cardId); st.total++;
+        (logs || []).forEach(l => {
+          if (!l || !cardMap.has(l.cardId)) return;
+          const st = getStat(l.cardId);
+          st.total++;
           if (!l.ok) {
             st.fails++;
             if (l.mode === 'reading') st.readingFails++;
             if (l.mode === 'listen_mm' || l.mode === 'listen_jp') st.listeningFails++;
             if (l.mode === 'context' || l.mode === 'type_word') st.usageFails++;
             if ((l.mode === 'mm_jp' || l.mode === 'jp_mm' || l.mode === 'context') && l.chosen && l.chosen !== l.expected) {
-              st.synonymFails++; st.confusedWith.set(l.chosen, (st.confusedWith.get(l.chosen) || 0) + 1);
+              st.synonymFails++;
+              st.confusedWith.set(l.chosen, (st.confusedWith.get(l.chosen) || 0) + 1);
             }
           }
         });
         const enrich = (st) => ({ card: cardMap.get(st.cardId), ...st });
-        const frequentlyForgotten = cardList
+        const frequentlyForgotten = (cardList || [])
           .filter(c => (c.lapses || 0) > 0 || (statsByCard.get(c.id)?.fails || 0) > 0)
           .map(c => ({ card: c, lapses: c.lapses || 0, fails: statsByCard.get(c.id)?.fails || 0, total: statsByCard.get(c.id)?.total || 0 }))
           .sort((a, b) => (b.lapses * 2 + b.fails) - (a.lapses * 2 + a.fails)).slice(0, 6);
@@ -1114,7 +1192,7 @@
           const topConfused = Array.from(x.confusedWith.entries()).sort((a, b) => b[1] - a[1])[0];
           return { ...x, topConfusedWord: topConfused[0], topConfusedCount: topConfused[1] };
         }).sort((a, b) => b.synonymFails - a.synonymFails).slice(0, 5);
-        const practicePriority = cardList.map(c => {
+        const practicePriority = (cardList || []).map(c => {
           const st = statsByCard.get(c.id);
           const acc = st && st.total > 0 ? (st.total - st.fails) / st.total : 1;
           const score = (c.lapses || 0) * 3 + (st ? st.fails * 2 : 0) + (acc < 0.7 ? 2 : 0);
@@ -1122,11 +1200,10 @@
         }).filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 10);
         return { frequentlyForgotten, incorrectReadings, confusedSynonyms, incorrectUsage, listeningMistakes, practicePriority };
       },
-
       computeLongTerm(logs, rangeKey, nowTs = Date.now()) {
         const days = rangeKey === '1Y' ? 365 : (rangeKey === '6M' ? 180 : 90);
         const startTs = this.startOfLocalDay(nowTs) - (days - 1) * MS_DAY;
-        const windowLogs = logs.filter(l => l.ts >= startTs && l.ts <= nowTs);
+        const windowLogs = (logs || []).filter(l => l && Number.isFinite(l.ts) && l.ts >= startTs && l.ts <= nowTs);
         const buckets = new Map();
         windowLogs.forEach(l => {
           const d = new Date(l.ts);
@@ -1134,11 +1211,15 @@
             ? this.toDateKey(new Date(this.startOfLocalDay(l.ts) - d.getDay() * MS_DAY).getTime())
             : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
           if (!buckets.has(key)) buckets.set(key, { key, reviews: 0, ok: 0, ms: 0 });
-          const b = buckets.get(key); b.reviews++; if (l.ok) b.ok++; b.ms += (l.ms || 0);
+          const b = buckets.get(key);
+          b.reviews++;
+          if (l.ok) b.ok++;
+          b.ms += (l.ms || 0);
         });
         const series = Array.from(buckets.values()).sort((a, b) => a.key.localeCompare(b.key))
           .map(b => ({ ...b, accuracy: b.reviews > 0 ? Math.round((b.ok / b.reviews) * 100) : 0, minutes: Math.round(b.ms / 60000) }));
-        const totalReviews = windowLogs.length, totalOk = windowLogs.filter(l => l.ok).length;
+        const totalReviews = windowLogs.length;
+        const totalOk = windowLogs.filter(l => l.ok).length;
         const avgAccuracy = totalReviews > 0 ? (totalOk / totalReviews) * 100 : null;
         const totalHours = windowLogs.reduce((s, l) => s + (l.ms || 0), 0) / 3600000;
         let retentionDelta = null;
@@ -1182,15 +1263,23 @@
       if (sub) sub.textContent = `JLPT · ${yr} EDITION`;
     }
 
-    function registerSW() { if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {}); }
+    function registerSW() {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    }
 
     function loadSettings() {
       try {
         const raw = localStorage.getItem(SETTINGS_KEY) || localStorage.getItem(OLD_SETTINGS_KEY) || '{}';
         const saved = JSON.parse(raw);
         settings = { ...settings, ...saved };
-        if (!Array.isArray(settings.intervals) || settings.intervals.length !== 10) settings.intervals = DEFAULT_INTERVALS.map(x => ({ ...x }));
-      } catch { settings.intervals = DEFAULT_INTERVALS.map(x => ({ ...x })); }
+        if (!Array.isArray(settings.intervals) || settings.intervals.length !== 10) {
+          settings.intervals = DEFAULT_INTERVALS.map(x => ({ ...x }));
+        }
+      } catch {
+        settings.intervals = DEFAULT_INTERVALS.map(x => ({ ...x }));
+      }
       document.getElementById('geminiKeyInput').value = settings.geminiKey || '';
       document.getElementById('geminiModelInput').value = settings.geminiModel || 'gemini-3.5-flash-lite';
       updateSettingsUI();
@@ -1209,7 +1298,9 @@
     function saveGoalInputs() {
       settings.dailyReviewGoal = Math.max(1, parseInt(document.getElementById('dailyReviewGoalInput').value, 10) || 20);
       settings.dailyMinutesGoal = Math.max(1, parseInt(document.getElementById('dailyMinutesGoalInput').value, 10) || 15);
-      saveSettings(); if (currentTab === 'stats') renderStats(); showToast('Study goals updated');
+      saveSettings();
+      if (currentTab === 'stats') renderStats();
+      showToast('Study goals updated');
     }
     function updateSettingsUI() {
       document.getElementById('toggleFuriganaBtn').textContent = settings.hideFurigana ? 'ON' : 'OFF';
@@ -1222,8 +1313,15 @@
     function applyTheme() { document.body.classList.toggle('dark', settings.theme === 'dark'); }
 
     function hydrateFolder(f) {
-      return { id: f.id || ('fld_' + Math.random().toString(36).slice(2, 9)), name: f.name || 'Untitled Folder', parentId: f.parentId || '', collapsed: Boolean(f.collapsed), order: typeof f.order === 'number' ? f.order : 0 };
+      return {
+        id: f.id || ('fld_' + Math.random().toString(36).slice(2, 9)),
+        name: f.name || 'Untitled Folder',
+        parentId: f.parentId || '',
+        collapsed: Boolean(f.collapsed),
+        order: typeof f.order === 'number' ? f.order : 0
+      };
     }
+
     function hydrateCard(c, fallbackFileId = null) {
       const box = typeof c.box === 'number' ? Math.max(0, Math.min(10, c.box)) : Math.min(10, c.reps || 0);
       let stability = typeof c.stability === 'number' ? c.stability : 0;
@@ -1256,25 +1354,40 @@
           cards = Array.isArray(data.cards) ? data.cards.map(c => hydrateCard(c)) : [];
           reviewLogs = Array.isArray(data.reviewLogs) ? data.reviewLogs : [];
           mockScores = Array.isArray(data.mockScores) ? data.mockScores : [];
-          if (files.length === 0 && folders.length === 0) files = [{ id: 'fil_default', name: 'My Vocabulary', folderId: '', order: 0 }];
+          if (files.length === 0 && folders.length === 0) {
+            files = [{ id: 'fil_default', name: 'My Vocabulary', folderId: '', order: 0 }];
+          }
           return;
         }
         const rawV1 = localStorage.getItem(V1_KEY);
         if (rawV1) {
           const oldCards = JSON.parse(rawV1);
           if (Array.isArray(oldCards) && oldCards.length > 0) {
-            folders = STARTER_FOLDERS.map(hydrateFolder); files = STARTER_FILES.map(f => ({ ...f }));
+            folders = STARTER_FOLDERS.map(hydrateFolder);
+            files = STARTER_FILES.map(f => ({ ...f }));
             cards = oldCards.map(c => hydrateCard(c, (c.jlpt || '').toUpperCase() === 'N3' ? 'fil_n3' : 'fil_n4'));
-            reviewLogs = []; mockScores = []; saveStore(); return;
+            reviewLogs = [];
+            mockScores = [];
+            saveStore();
+            return;
           }
         }
       } catch {}
-      folders = STARTER_FOLDERS.map(hydrateFolder); files = STARTER_FILES.map(f => ({ ...f }));
-      cards = STARTER_CARDS.map(c => hydrateCard(c)); reviewLogs = []; mockScores = []; saveStore();
+      folders = STARTER_FOLDERS.map(hydrateFolder);
+      files = STARTER_FILES.map(f => ({ ...f }));
+      cards = STARTER_CARDS.map(c => hydrateCard(c));
+      reviewLogs = [];
+      mockScores = [];
+      saveStore();
     }
 
-    function saveStore() { localStorage.setItem(V2_KEY, JSON.stringify({ folders, files, cards, reviewLogs, mockScores })); updateHeader(); }
+    function saveStore() {
+      localStorage.setItem(V2_KEY, JSON.stringify({ folders, files, cards, reviewLogs, mockScores }));
+      updateHeader();
+    }
+
     function todayKey() { return StatsEngine.toDateKey(Date.now()); }
+
     function updateHeader() {
       updateYearBranding();
       const dueCount = cards.filter(c => c.nextReview <= Date.now()).length;
@@ -1313,15 +1426,23 @@
     function updateIntervalSlot(idx, key, val) {
       if (key === 'value') settings.intervals[idx].value = Math.max(1, parseInt(val, 10) || 1);
       else settings.intervals[idx].unit = val;
-      saveSettings(); if (currentTab === 'study') renderStudy(); showToast(`Box ${idx + 1} updated`);
+      saveSettings();
+      if (currentTab === 'study') renderStudy();
+      showToast(`Box ${idx + 1} updated`);
     }
-    function resetDefaultIntervals() { settings.intervals = DEFAULT_INTERVALS.map(x => ({ ...x })); saveSettings(); renderIntervalsUI(); showToast('Reset to 10 default intervals'); }
+    function resetDefaultIntervals() {
+      settings.intervals = DEFAULT_INTERVALS.map(x => ({ ...x }));
+      saveSettings();
+      renderIntervalsUI();
+      showToast('Reset to 10 default intervals');
+    }
     function formatIntervalObj(item) { return `${item.value}${item.unit}`; }
     function calcNextReviewTimestamp(item) {
       const val = Math.max(1, item.value || 1);
       if (item.unit === 'm') return Date.now() + val * 60 * 1000;
       if (item.unit === 'h') return Date.now() + val * 60 * 60 * 1000;
-      const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + val); return d.getTime();
+      const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + val);
+      return d.getTime();
     }
     function previewBoxStep(card, quality) {
       const curBox = card.box || 0;
@@ -1335,20 +1456,42 @@
     }
 
     // ---------- DASHBOARD ----------
-    function toggleFolderCollapse(folderId) { const f = folders.find(x => x.id === folderId); if (!f) return; f.collapsed = !f.collapsed; saveStore(); renderDashboard(); }
-    function toggleDeckSelectMode() { deckSelectMode = !deckSelectMode; selectedFolderIds.clear(); selectedFileIds.clear(); document.getElementById('multiSelectBtn').textContent = deckSelectMode ? '✕ Cancel' : '☑️ Select'; renderDashboard(); }
-    function toggleFolderSelect(folderId, checked) { if (checked) selectedFolderIds.add(folderId); else selectedFolderIds.delete(folderId); updateDeckBulkBar(); }
-    function toggleFileSelect(fileId, checked) { if (checked) selectedFileIds.add(fileId); else selectedFileIds.delete(fileId); updateDeckBulkBar(); }
+    function toggleFolderCollapse(folderId) {
+      const f = folders.find(x => x.id === folderId);
+      if (!f) return;
+      f.collapsed = !f.collapsed;
+      saveStore();
+      renderDashboard();
+    }
+    function toggleDeckSelectMode() {
+      deckSelectMode = !deckSelectMode;
+      selectedFolderIds.clear();
+      selectedFileIds.clear();
+      document.getElementById('multiSelectBtn').textContent = deckSelectMode ? '✕ Cancel' : '☑️ Select';
+      renderDashboard();
+    }
+    function toggleFolderSelect(folderId, checked) {
+      if (checked) selectedFolderIds.add(folderId);
+      else selectedFolderIds.delete(folderId);
+      updateDeckBulkBar();
+    }
+    function toggleFileSelect(fileId, checked) {
+      if (checked) selectedFileIds.add(fileId);
+      else selectedFileIds.delete(fileId);
+      updateDeckBulkBar();
+    }
     function getEffectiveSelectedFileIds() {
       const set = new Set(selectedFileIds);
       selectedFolderIds.forEach(fldId => TreeHelper.getDescendantFileIds(fldId).forEach(fid => set.add(fid)));
       return Array.from(set);
     }
     function updateDeckBulkBar() {
-      const bar = document.getElementById('deckBulkBar'), totalSelected = selectedFolderIds.size + selectedFileIds.size;
+      const bar = document.getElementById('deckBulkBar');
+      const totalSelected = selectedFolderIds.size + selectedFileIds.size;
       if (!deckSelectMode || totalSelected === 0) { bar.classList.add('hidden'); return; }
       bar.classList.remove('hidden');
-      const effFiles = getEffectiveSelectedFileIds(), cardCount = cards.filter(c => effFiles.includes(c.fileId)).length;
+      const effFiles = getEffectiveSelectedFileIds();
+      const cardCount = cards.filter(c => effFiles.includes(c.fileId)).length;
       const parts = [];
       if (selectedFolderIds.size) parts.push(`${selectedFolderIds.size} folder(s)`);
       if (selectedFileIds.size) parts.push(`${selectedFileIds.size} file(s)`);
@@ -1369,10 +1512,13 @@
       foldersToDelete.forEach(fid => files.filter(f => f.folderId === fid).forEach(f => filesToDelete.add(f.id)));
       const cardsToDeleteCount = cards.filter(c => filesToDelete.has(c.fileId)).length;
       if (!confirm(`Delete ${foldersToDelete.size} folder(s), ${filesToDelete.size} file(s), and ${cardsToDeleteCount} card(s)?`)) return;
-      cards = cards.filter(c => !filesToDelete.has(c.fileId)); files = files.filter(f => !filesToDelete.has(f.id)); folders = folders.filter(f => !foldersToDelete.has(f.id));
+      cards = cards.filter(c => !filesToDelete.has(c.fileId));
+      files = files.filter(f => !filesToDelete.has(f.id));
+      folders = folders.filter(f => !foldersToDelete.has(f.id));
       selectedFolderIds.clear(); selectedFileIds.clear(); deckSelectMode = false;
       document.getElementById('multiSelectBtn').textContent = '☑️ Select';
-      saveStore(); renderDashboard(); renderImportTargets(); renderDecks(); showToast('Deleted selected decks');
+      saveStore(); renderDashboard(); renderImportTargets(); renderDecks();
+      showToast('Deleted selected decks');
     }
     function playScope(type, label, ids = []) {
       if (type === 'FOLDER') activeScope = { type: 'FOLDER', ids: TreeHelper.getDescendantFileIds(ids[0]), label };
@@ -1381,7 +1527,8 @@
       else if (type === 'CUSTOM_CARDS') activeScope = { type: 'CUSTOM_CARDS', ids, label };
       else activeScope = { type: 'ALL', ids: [], label: 'All Decks' };
       document.getElementById('playingScopeLabel').textContent = activeScope.label;
-      const scopedCards = getScopedCards(), dueInScope = scopedCards.filter(c => c.nextReview <= Date.now());
+      const scopedCards = getScopedCards();
+      const dueInScope = scopedCards.filter(c => c.nextReview <= Date.now());
       studyFilter = (type === 'CUSTOM_CARDS' || dueInScope.length === 0) ? 'ALL' : 'DUE';
       switchTab('study');
     }
@@ -1390,22 +1537,33 @@
       const periodLogs = StatsEngine.filterLogsByWindow(reviewLogs, win);
       const wk = StatsEngine.computeWeaknesses(cards, periodLogs);
       if (wk.practicePriority.length === 0) return showToast('No weak words recorded in this period!');
-      const weakIds = wk.practicePriority.map(x => x.card.id);
-      playScope('CUSTOM_CARDS', `Weak Words (${weakIds.length})`, weakIds);
+      playScope('CUSTOM_CARDS', `Weak Words (${wk.practicePriority.length})`, wk.practicePriority.map(x => x.card.id));
     }
-    function openFileCards(fileId) { switchTab('decks'); renderDeckFileFilter(); document.getElementById('deckFileFilter').value = fileId; renderDecks(); }
+    function openFileCards(fileId) {
+      switchTab('decks');
+      renderDeckFileFilter();
+      document.getElementById('deckFileFilter').value = fileId;
+      renderDecks();
+    }
     function getScopedCards() {
       if (activeScope.type === 'ALL') return cards;
       if (activeScope.type === 'CUSTOM_CARDS') return cards.filter(c => activeScope.ids.includes(c.id));
       return cards.filter(c => activeScope.ids.includes(c.fileId));
     }
     function renderFileRowHtml(file) {
-      const fCards = cards.filter(c => c.fileId === file.id), fDue = fCards.filter(c => c.nextReview <= Date.now()).length, checked = selectedFileIds.has(file.id);
+      const fCards = cards.filter(c => c.fileId === file.id);
+      const fDue = fCards.filter(c => c.nextReview <= Date.now()).length;
+      const checked = selectedFileIds.has(file.id);
       return `
         <div class="file-row">
           <div class="file-left" onclick="${deckSelectMode ? `toggleFileCheckClick('${file.id}')` : `openFileCards('${file.id}')`}">
-            ${deckSelectMode ? `<input type="checkbox" class="chk-box" ${checked ? 'checked' : ''} onclick="event.stopPropagation();toggleFileSelect('${file.id}', this.checked)" />` : `<span style="font-size:17px;">📄</span>`}
-            <div style="min-width:0;"><div class="file-name">${escapeHtml(file.name)}</div><div class="file-meta">${fCards.length} cards · <span style="color:${fDue ? 'var(--red)' : 'var(--muted)'};">${fDue} due</span></div></div>
+            ${deckSelectMode
+              ? `<input type="checkbox" class="chk-box" ${checked ? 'checked' : ''} onclick="event.stopPropagation();toggleFileSelect('${file.id}', this.checked)" />`
+              : `<span style="font-size:17px;">📄</span>`}
+            <div style="min-width:0;">
+              <div class="file-name">${escapeHtml(file.name)}</div>
+              <div class="file-meta">${fCards.length} cards · <span style="color:${fDue ? 'var(--red)' : 'var(--muted)'};">${fDue} due</span></div>
+            </div>
           </div>
           <div class="row-actions">
             <button class="icon-btn" title="Edit / Move file" onclick="openFileModal('${file.id}')">⋮</button>
@@ -1413,18 +1571,31 @@
           </div>
         </div>`;
     }
-    function toggleFileCheckClick(fileId) { if (selectedFileIds.has(fileId)) selectedFileIds.delete(fileId); else selectedFileIds.add(fileId); renderDashboard(); }
+    function toggleFileCheckClick(fileId) {
+      if (selectedFileIds.has(fileId)) selectedFileIds.delete(fileId);
+      else selectedFileIds.add(fileId);
+      renderDashboard();
+    }
     function renderFolderNodeHtml(folder, visited = new Set()) {
-      if (visited.has(folder.id)) return ''; visited.add(folder.id);
+      if (visited.has(folder.id)) return '';
+      visited.add(folder.id);
       const childFolders = folders.filter(f => (f.parentId || '') === folder.id).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
       const childFiles = files.filter(f => (f.folderId || '') === folder.id).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-      const descFileIds = TreeHelper.getDescendantFileIds(folder.id), fCards = cards.filter(c => descFileIds.includes(c.fileId)), fDue = fCards.filter(c => c.nextReview <= Date.now()).length, checked = selectedFolderIds.has(folder.id);
+      const descFileIds = TreeHelper.getDescendantFileIds(folder.id);
+      const fCards = cards.filter(c => descFileIds.includes(c.fileId));
+      const fDue = fCards.filter(c => c.nextReview <= Date.now()).length;
+      const checked = selectedFolderIds.has(folder.id);
       return `
         <div class="folder-box">
           <div class="folder-head" onclick="toggleFolderCollapse('${folder.id}')">
             <div class="folder-title-row">
-              ${deckSelectMode ? `<input type="checkbox" class="chk-box" ${checked ? 'checked' : ''} onclick="event.stopPropagation();toggleFolderSelect('${folder.id}', this.checked)" />` : `<span style="font-size:19px;">${folder.collapsed ? '📁' : '📂'}</span>`}
-              <div style="min-width:0;"><div class="folder-name">${escapeHtml(folder.name)}</div><div class="folder-meta">${childFolders.length ? `${childFolders.length} sub · ` : ''}${descFileIds.length} file(s) · ${fCards.length} cards · ${fDue} due</div></div>
+              ${deckSelectMode
+                ? `<input type="checkbox" class="chk-box" ${checked ? 'checked' : ''} onclick="event.stopPropagation();toggleFolderSelect('${folder.id}', this.checked)" />`
+                : `<span style="font-size:19px;">${folder.collapsed ? '📁' : '📂'}</span>`}
+              <div style="min-width:0;">
+                <div class="folder-name">${escapeHtml(folder.name)}</div>
+                <div class="folder-meta">${childFolders.length ? `${childFolders.length} sub · ` : ''}${descFileIds.length} file(s) · ${fCards.length} cards · ${fDue} due</div>
+              </div>
             </div>
             <div class="row-actions" onclick="event.stopPropagation()">
               <button class="icon-btn" onclick="openFolderModal('${folder.id}')">⋮</button>
@@ -1445,38 +1616,54 @@
         </div>`;
     }
     function renderDashboard() {
-      const container = document.getElementById('dashboardList'), folderIdSet = new Set(folders.map(f => f.id));
+      const container = document.getElementById('dashboardList');
+      const folderIdSet = new Set(folders.map(f => f.id));
       const rootFolders = folders.filter(f => !f.parentId || !folderIdSet.has(f.parentId)).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
       const rootFiles = files.filter(f => !f.folderId || !folderIdSet.has(f.folderId)).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
       let html = rootFolders.map(f => renderFolderNodeHtml(f)).join('');
-      if (rootFiles.length > 0) { if (rootFolders.length > 0) html += `<div class="section-label" style="margin-top:6px;">Root Files (Unfiled)</div>`; html += rootFiles.map(renderFileRowHtml).join(''); }
+      if (rootFiles.length > 0) {
+        if (rootFolders.length > 0) html += `<div class="section-label" style="margin-top:6px;">Root Files (Unfiled)</div>`;
+        html += rootFiles.map(renderFileRowHtml).join('');
+      }
       if (!html) html = `<div class="empty-state"><p class="small-note">No folders or files yet. Tap <b>+Folder</b> or <b>+File</b> above!</p></div>`;
-      container.innerHTML = html; updateDeckBulkBar();
+      container.innerHTML = html;
+      updateDeckBulkBar();
     }
 
     function openFolderModal(folderId = null, defaultParentId = '') {
       document.getElementById('folderModal').classList.remove('hidden');
-      const exclude = new Set(); if (folderId) { exclude.add(folderId); TreeHelper.getDescendantFolderIds(folderId).forEach(id => exclude.add(id)); }
-      const opts = TreeHelper.getFlatFolderOptions(exclude), sel = document.getElementById('folderParentSelect');
+      const exclude = new Set();
+      if (folderId) { exclude.add(folderId); TreeHelper.getDescendantFolderIds(folderId).forEach(id => exclude.add(id)); }
+      const opts = TreeHelper.getFlatFolderOptions(exclude);
+      const sel = document.getElementById('folderParentSelect');
       sel.innerHTML = `<option value="">(Root / Top Level)</option>` + opts.map(o => `<option value="${o.id}">${'— '.repeat(o.depth)}📁 ${escapeHtml(o.name)}</option>`).join('');
       if (folderId) {
         const f = folders.find(x => x.id === folderId); if (!f) return;
-        document.getElementById('folderModalTitle').textContent = 'Edit / Move Folder'; document.getElementById('editFolderId').value = f.id;
-        document.getElementById('folderNameInput').value = f.name; sel.value = f.parentId || '';
-        document.getElementById('folderOrderRow').classList.remove('hidden'); document.getElementById('deleteFolderBtn').classList.remove('hidden');
+        document.getElementById('folderModalTitle').textContent = 'Edit / Move Folder';
+        document.getElementById('editFolderId').value = f.id;
+        document.getElementById('folderNameInput').value = f.name;
+        sel.value = f.parentId || '';
+        document.getElementById('folderOrderRow').classList.remove('hidden');
+        document.getElementById('deleteFolderBtn').classList.remove('hidden');
       } else {
-        document.getElementById('folderModalTitle').textContent = defaultParentId ? 'New Subfolder' : 'New Folder'; document.getElementById('editFolderId').value = '';
-        document.getElementById('folderNameInput').value = ''; sel.value = defaultParentId || '';
-        document.getElementById('folderOrderRow').classList.add('hidden'); document.getElementById('deleteFolderBtn').classList.add('hidden');
+        document.getElementById('folderModalTitle').textContent = defaultParentId ? 'New Subfolder' : 'New Folder';
+        document.getElementById('editFolderId').value = '';
+        document.getElementById('folderNameInput').value = '';
+        sel.value = defaultParentId || '';
+        document.getElementById('folderOrderRow').classList.add('hidden');
+        document.getElementById('deleteFolderBtn').classList.add('hidden');
       }
     }
     function closeFolderModal() { document.getElementById('folderModal').classList.add('hidden'); }
     function saveFolderModal() {
-      const name = document.getElementById('folderNameInput').value.trim(); if (!name) return showToast('Enter a folder name');
+      const name = document.getElementById('folderNameInput').value.trim();
+      if (!name) return showToast('Enter a folder name');
       const id = document.getElementById('editFolderId').value, parentId = document.getElementById('folderParentSelect').value;
       if (id) {
         if (TreeHelper.isDescendantFolder(parentId, id)) return showToast('Cannot move a folder inside itself');
-        const f = folders.find(x => x.id === id); if (f) { f.name = name; f.parentId = parentId; } showToast('Folder updated');
+        const f = folders.find(x => x.id === id);
+        if (f) { f.name = name; f.parentId = parentId; }
+        showToast('Folder updated');
       } else {
         folders.push(hydrateFolder({ id: 'fld_' + Date.now(), name, parentId, collapsed: false, order: folders.length }));
         if (parentId) { const p = folders.find(x => x.id === parentId); if (p) p.collapsed = false; }
@@ -1485,19 +1672,23 @@
       saveStore(); closeFolderModal(); renderDashboard(); renderImportTargets();
     }
     function moveFolderOrder(dir) {
-      const id = document.getElementById('editFolderId').value, target = folders.find(x => x.id === id); if (!target) return;
+      const id = document.getElementById('editFolderId').value, target = folders.find(x => x.id === id);
+      if (!target) return;
       const siblings = folders.filter(f => (f.parentId || '') === (target.parentId || '')).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
       const idx = siblings.findIndex(x => x.id === id), swapIdx = idx + dir;
       if (idx < 0 || swapIdx < 0 || swapIdx >= siblings.length) return;
-      [siblings[idx], siblings[swapIdx]] = [siblings[swapIdx], siblings[idx]]; siblings.forEach((f, i) => { f.order = i; });
+      [siblings[idx], siblings[swapIdx]] = [siblings[swapIdx], siblings[idx]];
+      siblings.forEach((f, i) => { f.order = i; });
       saveStore(); renderDashboard(); showToast('Folder reordered');
     }
     function deleteFolder() {
       const id = document.getElementById('editFolderId').value, target = folders.find(x => x.id === id);
       if (!target || !confirm('Delete this folder? Subfolders and files inside will move up one level.')) return;
       const newParent = target.parentId || '';
-      folders.forEach(f => { if (f.parentId === id) f.parentId = newParent; }); files.forEach(f => { if (f.folderId === id) f.folderId = newParent; });
-      folders = folders.filter(f => f.id !== id); saveStore(); closeFolderModal(); renderDashboard(); renderImportTargets(); showToast('Folder deleted');
+      folders.forEach(f => { if (f.parentId === id) f.parentId = newParent; });
+      files.forEach(f => { if (f.folderId === id) f.folderId = newParent; });
+      folders = folders.filter(f => f.id !== id);
+      saveStore(); closeFolderModal(); renderDashboard(); renderImportTargets(); showToast('Folder deleted');
     }
 
     function openFileModal(fileId = null, defaultFolderId = '') {
@@ -1506,21 +1697,31 @@
       sel.innerHTML = `<option value="">(Root / Unfiled)</option>` + opts.map(o => `<option value="${o.id}">${'— '.repeat(o.depth)}📁 ${escapeHtml(o.name)}</option>`).join('');
       if (fileId) {
         const f = files.find(x => x.id === fileId); if (!f) return;
-        document.getElementById('fileModalTitle').textContent = 'Edit / Move File'; document.getElementById('editFileId').value = f.id;
-        document.getElementById('fileNameInput').value = f.name; sel.value = f.folderId || '';
-        document.getElementById('fileOrderRow').classList.remove('hidden'); document.getElementById('deleteFileBtn').classList.remove('hidden');
+        document.getElementById('fileModalTitle').textContent = 'Edit / Move File';
+        document.getElementById('editFileId').value = f.id;
+        document.getElementById('fileNameInput').value = f.name;
+        sel.value = f.folderId || '';
+        document.getElementById('fileOrderRow').classList.remove('hidden');
+        document.getElementById('deleteFileBtn').classList.remove('hidden');
       } else {
-        document.getElementById('fileModalTitle').textContent = 'New File (Deck)'; document.getElementById('editFileId').value = '';
-        document.getElementById('fileNameInput').value = ''; sel.value = defaultFolderId || (folders[0]?.id || '');
-        document.getElementById('fileOrderRow').classList.add('hidden'); document.getElementById('deleteFileBtn').classList.add('hidden');
+        document.getElementById('fileModalTitle').textContent = 'New File (Deck)';
+        document.getElementById('editFileId').value = '';
+        document.getElementById('fileNameInput').value = '';
+        sel.value = defaultFolderId || (folders[0]?.id || '');
+        document.getElementById('fileOrderRow').classList.add('hidden');
+        document.getElementById('deleteFileBtn').classList.add('hidden');
       }
     }
     function closeFileModal() { document.getElementById('fileModal').classList.add('hidden'); }
     function saveFileModal() {
-      const name = document.getElementById('fileNameInput').value.trim(); if (!name) return showToast('Enter a file name');
+      const name = document.getElementById('fileNameInput').value.trim();
+      if (!name) return showToast('Enter a file name');
       const id = document.getElementById('editFileId').value, folderId = document.getElementById('fileFolderSelect').value;
-      if (id) { const f = files.find(x => x.id === id); if (f) { f.name = name; f.folderId = folderId; } showToast('File updated'); }
-      else {
+      if (id) {
+        const f = files.find(x => x.id === id);
+        if (f) { f.name = name; f.folderId = folderId; }
+        showToast('File updated');
+      } else {
         files.push({ id: 'fil_' + Date.now(), name, folderId, order: files.length });
         if (folderId) { const fld = folders.find(x => x.id === folderId); if (fld) fld.collapsed = false; }
         showToast('File created');
@@ -1528,11 +1729,13 @@
       saveStore(); closeFileModal(); renderDashboard(); renderImportTargets();
     }
     function moveFileOrder(dir) {
-      const id = document.getElementById('editFileId').value, target = files.find(x => x.id === id); if (!target) return;
+      const id = document.getElementById('editFileId').value, target = files.find(x => x.id === id);
+      if (!target) return;
       const siblings = files.filter(f => (f.folderId || '') === (target.folderId || '')).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
       const idx = siblings.findIndex(x => x.id === id), swapIdx = idx + dir;
       if (idx < 0 || swapIdx < 0 || swapIdx >= siblings.length) return;
-      [siblings[idx], siblings[swapIdx]] = [siblings[swapIdx], siblings[idx]]; siblings.forEach((f, i) => { f.order = i; });
+      [siblings[idx], siblings[swapIdx]] = [siblings[swapIdx], siblings[idx]];
+      siblings.forEach((f, i) => { f.order = i; });
       saveStore(); renderDashboard(); showToast('File reordered');
     }
     function deleteFile() {
@@ -1540,17 +1743,22 @@
       if (files.length <= 1) return showToast('Keep at least 1 file');
       const cnt = cards.filter(c => c.fileId === id).length;
       if (!confirm(`Delete this file and its ${cnt} card(s)?`)) return;
-      cards = cards.filter(c => c.fileId !== id); files = files.filter(f => f.id !== id);
+      cards = cards.filter(c => c.fileId !== id);
+      files = files.filter(f => f.id !== id);
       saveStore(); closeFileModal(); renderDashboard(); renderImportTargets(); showToast('File deleted');
     }
 
     function openBulkMoveModal(kind) {
-      bulkMoveKind = kind; const sel = document.getElementById('bulkMoveTarget');
+      bulkMoveKind = kind;
+      const sel = document.getElementById('bulkMoveTarget');
       if (kind === 'cards') {
         if (selectedCardIds.size === 0) return showToast('Select cards first');
         document.getElementById('bulkMoveTitle').textContent = `Move ${selectedCardIds.size} Card(s)`;
         document.getElementById('bulkMoveLabel').textContent = 'Move selected cards to File:';
-        sel.innerHTML = files.map(f => { const path = TreeHelper.getFolderPath(f.folderId); return `<option value="${f.id}">${path ? `📁 ${escapeHtml(path)} / ` : ''}📄 ${escapeHtml(f.name)}</option>`; }).join('');
+        sel.innerHTML = files.map(f => {
+          const path = TreeHelper.getFolderPath(f.folderId);
+          return `<option value="${f.id}">${path ? `📁 ${escapeHtml(path)} / ` : ''}📄 ${escapeHtml(f.name)}</option>`;
+        }).join('');
       } else {
         if (selectedFolderIds.size === 0 && selectedFileIds.size === 0) return showToast('Select folders or files first');
         const exclude = new Set();
@@ -1568,15 +1776,23 @@
       if (bulkMoveKind === 'cards') {
         if (!targetVal) return;
         cards.forEach(c => { if (selectedCardIds.has(c.id)) c.fileId = targetVal; });
-        const movedCnt = selectedCardIds.size; selectedCardIds.clear(); cardSelectMode = false;
+        const movedCnt = selectedCardIds.size;
+        selectedCardIds.clear(); cardSelectMode = false;
         document.getElementById('cardSelectModeBtn').textContent = '☑️ Select';
-        saveStore(); closeBulkMoveModal(); renderDecks(); renderDashboard(); showToast(`Moved ${movedCnt} card(s)`);
+        saveStore(); closeBulkMoveModal(); renderDecks(); renderDashboard();
+        showToast(`Moved ${movedCnt} card(s)`);
       } else {
         const topFolders = Array.from(selectedFolderIds).filter(fid => {
           const fld = folders.find(x => x.id === fid); let p = fld?.parentId;
-          while (p) { if (selectedFolderIds.has(p)) return false; p = folders.find(x => x.id === p)?.parentId; } return true;
+          while (p) { if (selectedFolderIds.has(p)) return false; p = folders.find(x => x.id === p)?.parentId; }
+          return true;
         });
-        topFolders.forEach(fid => { if (!TreeHelper.isDescendantFolder(targetVal, fid)) { const fld = folders.find(x => x.id === fid); if (fld) fld.parentId = targetVal; } });
+        topFolders.forEach(fid => {
+          if (!TreeHelper.isDescendantFolder(targetVal, fid)) {
+            const fld = folders.find(x => x.id === fid);
+            if (fld) fld.parentId = targetVal;
+          }
+        });
         selectedFileIds.forEach(fileId => {
           const fileObj = files.find(f => f.id === fileId); if (!fileObj) return;
           let p = fileObj.folderId, ancestorSelected = false;
@@ -1586,12 +1802,20 @@
         if (targetVal) { const dest = folders.find(x => x.id === targetVal); if (dest) dest.collapsed = false; }
         selectedFolderIds.clear(); selectedFileIds.clear(); deckSelectMode = false;
         document.getElementById('multiSelectBtn').textContent = '☑️ Select';
-        saveStore(); closeBulkMoveModal(); renderDashboard(); renderImportTargets(); showToast('Moved selected items');
+        saveStore(); closeBulkMoveModal(); renderDashboard(); renderImportTargets();
+        showToast('Moved selected items');
       }
     }
 
     // ---------- PLAY / STUDY & RANDOMIZED GAMES ----------
-    function shuffleArray(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
     function renderFilters() {
       const studyOpts = [['DUE', 'Due Today'], ['ALL', 'All Cards'], ['LEECH', 'Leech (Hard)'], ['N5', 'N5'], ['N4', 'N4'], ['N3', 'N3'], ['N2', 'N2'], ['N1', 'N1']];
       document.getElementById('studyFilters').innerHTML = studyOpts.map(([val, label]) => `<button class="chip ${studyFilter === val ? 'active' : ''}" onclick="setStudyFilter('${val}')">${label}</button>`).join('');
@@ -1601,14 +1825,19 @@
     function setStudyFilter(val) { studyFilter = val; renderFilters(); buildQueue(); renderStudy(); }
     function setDeckFilter(val) { deckFilter = val; renderFilters(); renderDecks(); }
     function setStudyMode(mode) {
-      studyMode = mode; document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      studyMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
       isFlipped = false; tempShowFurigana = false; quizAnswered = false; currentQuizData = null;
       buildQueue(); renderStudy();
-      if ((mode === 'listen_mm' || mode === 'listen_jp') && activeQueue[currentIndex]) speakJP(activeQueue[currentIndex].reading || activeQueue[currentIndex].word);
+      if ((mode === 'listen_mm' || mode === 'listen_jp') && activeQueue[currentIndex]) {
+        speakJP(activeQueue[currentIndex].reading || activeQueue[currentIndex].word);
+      }
     }
     function reshuffleSession() {
       buildQueue(true); renderStudy();
-      if ((studyMode === 'listen_mm' || studyMode === 'listen_jp') && activeQueue[currentIndex]) speakJP(activeQueue[currentIndex].reading || activeQueue[currentIndex].word);
+      if ((studyMode === 'listen_mm' || studyMode === 'listen_jp') && activeQueue[currentIndex]) {
+        speakJP(activeQueue[currentIndex].reading || activeQueue[currentIndex].word);
+      }
       showToast('Session shuffled randomly');
     }
     function filterCards(list, filter) {
@@ -1627,28 +1856,46 @@
     }
 
     function rateCard(quality, meta = {}) {
-      const card = activeQueue[currentIndex]; if (!card) return;
-      const nowTs = Date.now(), elapsedMs = Math.max(500, Math.min(180000, nowTs - questionStartTs));
-      const next = previewBoxStep(card, quality), fsrsNext = StatsEngine.updateFsrsState(card, quality, nowTs);
-      const idx = cards.findIndex(c => c.id === card.id), wasRelearning = Boolean(card.isRelearning);
+      const card = activeQueue[currentIndex];
+      if (!card) return;
+      const nowTs = Date.now();
+      const elapsedMs = Math.max(500, Math.min(180000, nowTs - questionStartTs));
+      const next = previewBoxStep(card, quality);
+      const fsrsNext = StatsEngine.updateFsrsState(card, quality, nowTs);
+      const idx = cards.findIndex(c => c.id === card.id);
+      const wasRelearning = Boolean(card.isRelearning);
       if (idx !== -1) {
         cards[idx] = {
-          ...cards[idx], box: next.box, lapses: next.lapses, stability: fsrsNext.stability, difficulty: fsrsNext.difficulty,
-          isRelearning: quality === 1 ? true : (next.box >= 3 ? false : wasRelearning), nextReview: next.nextReview, lastReview: nowTs
+          ...cards[idx], box: next.box, lapses: next.lapses,
+          stability: fsrsNext.stability, difficulty: fsrsNext.difficulty,
+          isRelearning: quality === 1 ? true : (next.box >= 3 ? false : wasRelearning),
+          nextReview: next.nextReview, lastReview: nowTs
         };
       }
-      reviewLogs.push({ id: 'r_' + nowTs + '_' + Math.random().toString(36).slice(2, 6), ts: nowTs, cardId: card.id, mode: studyMode, ok: quality >= 2, q: quality, ms: elapsedMs, wasRelearning, chosen: meta.chosen || '', expected: meta.expected || '' });
+      reviewLogs.push({
+        id: 'r_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
+        ts: nowTs, cardId: card.id, mode: studyMode,
+        ok: quality >= 2, q: quality, ms: elapsedMs, wasRelearning,
+        chosen: meta.chosen || '', expected: meta.expected || ''
+      });
       saveStore();
-      if (quality === 1) { activeQueue.splice(currentIndex, 1); activeQueue.splice(Math.min(activeQueue.length, currentIndex + 2), 0, cards[idx]); }
-      else activeQueue.splice(currentIndex, 1);
+      if (quality === 1) {
+        activeQueue.splice(currentIndex, 1);
+        activeQueue.splice(Math.min(activeQueue.length, currentIndex + 2), 0, cards[idx]);
+      } else {
+        activeQueue.splice(currentIndex, 1);
+      }
       if (currentIndex >= activeQueue.length) currentIndex = 0;
       isFlipped = false; tempShowFurigana = false; quizAnswered = false; currentQuizData = null; questionStartTs = Date.now();
       renderStudy();
-      if ((studyMode === 'listen_mm' || studyMode === 'listen_jp') && activeQueue[currentIndex]) speakJP(activeQueue[currentIndex].reading || activeQueue[currentIndex].word);
+      if ((studyMode === 'listen_mm' || studyMode === 'listen_jp') && activeQueue[currentIndex]) {
+        speakJP(activeQueue[currentIndex].reading || activeQueue[currentIndex].word);
+      }
     }
 
     function renderStudy() {
-      const container = document.getElementById('studyContainer'); questionStartTs = Date.now();
+      const container = document.getElementById('studyContainer');
+      questionStartTs = Date.now();
       if (activeQueue.length === 0) {
         container.innerHTML = `
           <div class="empty-state">
@@ -1675,30 +1922,52 @@
 
     function renderSrsButtonsHtml(card) {
       const p1 = previewBoxStep(card, 1), p2 = previewBoxStep(card, 2), p3 = previewBoxStep(card, 3), p4 = previewBoxStep(card, 4);
-      return `<div class="srs-grid"><button class="srs-btn srs-again" onclick="rateCard(1)">Again<small>B${p1.box} · ${p1.label}</small></button><button class="srs-btn srs-hard" onclick="rateCard(2)">Hard<small>B${p2.box} · ${p2.label}</small></button><button class="srs-btn srs-good" onclick="rateCard(3)">Good<small>B${p3.box} · ${p3.label}</small></button><button class="srs-btn srs-easy" onclick="rateCard(4)">Easy<small>B${p4.box} · ${p4.label}</small></button></div>`;
+      return `
+        <div class="srs-grid">
+          <button class="srs-btn srs-again" onclick="rateCard(1)">Again<small>B${p1.box} · ${p1.label}</small></button>
+          <button class="srs-btn srs-hard" onclick="rateCard(2)">Hard<small>B${p2.box} · ${p2.label}</small></button>
+          <button class="srs-btn srs-good" onclick="rateCard(3)">Good<small>B${p3.box} · ${p3.label}</small></button>
+          <button class="srs-btn srs-easy" onclick="rateCard(4)">Easy<small>B${p4.box} · ${p4.label}</small></button>
+        </div>`;
     }
 
     function renderExtraDetailsHtml(card) {
-      const collocsHtml = card.collocations.length ? `<div class="section-label">Collocations</div><div class="collocation-list">${card.collocations.map(col => `<span class="col-chip" onclick="speakJP('${escapeAttr(col)}')">🔊 ${escapeHtml(col)}</span>`).join('')}</div>` : '';
-      const exHtml = card.example ? `<div class="section-label">Notebook Example</div><div class="example-box"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;"><div class="example-jp">${formatExample(card.example, card.word, false)}</div><button class="icon-btn" onclick="speakJP('${escapeAttr(stripExample(card.example))}')">🔊</button></div><div class="example-meaning">${escapeHtml(card.exampleMeaning)}</div></div>` : '';
-      const nuanceHtml = card.nuance ? `<div class="section-label">📌 Sticky Note · Usage & Nuance</div><div class="nuance-box">${escapeHtml(card.nuance)}</div>` : '';
+      const collocsHtml = card.collocations.length
+        ? `<div class="section-label">Collocations</div><div class="collocation-list">${card.collocations.map(col => `<span class="col-chip" onclick="speakJP('${escapeAttr(col)}')">🔊 ${escapeHtml(col)}</span>`).join('')}</div>`
+        : '';
+      const exHtml = card.example
+        ? `<div class="section-label">Notebook Example</div><div class="example-box"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;"><div class="example-jp">${formatExample(card.example, card.word, false)}</div><button class="icon-btn" onclick="speakJP('${escapeAttr(stripExample(card.example))}')">🔊</button></div><div class="example-meaning">${escapeHtml(card.exampleMeaning)}</div></div>`
+        : '';
+      const nuanceHtml = card.nuance
+        ? `<div class="section-label">📌 Sticky Note · Usage & Nuance</div><div class="nuance-box">${escapeHtml(card.nuance)}</div>`
+        : '';
       return collocsHtml + exHtml + nuanceHtml;
     }
 
     function renderFlashcardView(container, card) {
       const showFurigana = !settings.hideFurigana || tempShowFurigana || isFlipped;
       container.innerHTML = `
-        <div class="small-note" style="margin-bottom:6px;display:flex;justify-content:space-between;font-family:var(--mono);"><span>REMAINING: ${activeQueue.length}</span><span>BOX ${String(card.box || 0).padStart(2,'0')}/10 · LAPSES: ${card.lapses}</span></div>
+        <div class="small-note" style="margin-bottom:6px;display:flex;justify-content:space-between;font-family:var(--mono);">
+          <span>REMAINING: ${activeQueue.length}</span>
+          <span>BOX ${String(card.box || 0).padStart(2,'0')}/10 · LAPSES: ${card.lapses}</span>
+        </div>
         <div class="card">
           <div class="washi-tape"></div>
           ${isFlipped ? `<div class="ink-stamp info">✓ CHECKED</div>` : ''}
           <div class="card-top">
             <div class="badges">${card.jlpt ? `<span class="badge">${escapeHtml(card.jlpt)}</span>` : ''}${card.pos ? `<span class="badge pos">${escapeHtml(card.pos)}</span>` : ''}${card.lapses >= 3 ? `<span class="badge leech">LEECH</span>` : ''}</div>
-            <div style="display:flex;gap:6px;">${!isFlipped ? `<button class="icon-btn" onclick="tempShowFurigana=!tempShowFurigana;renderStudy()">${showFurigana ? '🙈 Hide Kana' : '👁️ Kana'}</button>` : ''}<button class="icon-btn" onclick="speakJP('${escapeAttr(card.reading || card.word)}')">🔊</button></div>
+            <div style="display:flex;gap:6px;">
+              ${!isFlipped ? `<button class="icon-btn" onclick="tempShowFurigana=!tempShowFurigana;renderStudy()">${showFurigana ? '🙈 Hide Kana' : '👁️ Kana'}</button>` : ''}
+              <button class="icon-btn" onclick="speakJP('${escapeAttr(card.reading || card.word)}')">🔊</button>
+            </div>
           </div>
-          <div class="jp-word-wrap" onclick="if(!isFlipped){isFlipped=true;renderStudy();}"><div class="jp-reading ${showFurigana ? '' : 'obscured'}" onclick="event.stopPropagation();tempShowFurigana=true;renderStudy();">${escapeHtml(card.reading)}</div><div class="jp-word">${escapeHtml(card.word)}</div></div>
-          ${!isFlipped ? `<div class="mrz-divider">&lt;&lt;&lt; NIHONGO &lt;&lt; PASSPORT &lt;&lt; ${escapeHtml(card.jlpt || 'JLPT')} &gt;&gt;&gt;</div><button class="btn btn-primary" onclick="isFlipped=true;renderStudy();">Open Page · Show Answer</button>`
-          : `<div class="divider"></div><div class="meaning-box">${escapeHtml(card.meaning)}</div>${renderExtraDetailsHtml(card)}${renderSrsButtonsHtml(card)}`}
+          <div class="jp-word-wrap" onclick="if(!isFlipped){isFlipped=true;renderStudy();}">
+            <div class="jp-reading ${showFurigana ? '' : 'obscured'}" onclick="event.stopPropagation();tempShowFurigana=true;renderStudy();">${escapeHtml(card.reading)}</div>
+            <div class="jp-word">${escapeHtml(card.word)}</div>
+          </div>
+          ${!isFlipped
+            ? `<div class="mrz-divider">&lt;&lt;&lt; NIHONGO &lt;&lt; PASSPORT &lt;&lt; ${escapeHtml(card.jlpt || 'JLPT')} &gt;&gt;&gt;</div><button class="btn btn-primary" onclick="isFlipped=true;renderStudy();">Open Page · Show Answer</button>`
+            : `<div class="divider"></div><div class="meaning-box">${escapeHtml(card.meaning)}</div>${renderExtraDetailsHtml(card)}${renderSrsButtonsHtml(card)}`}
         </div>`;
     }
 
@@ -1707,27 +1976,41 @@
       const global = cards.filter(c => c.id !== card.id && c[field] && c[field] !== card[field]);
       const seen = new Set([card[field]]), picks = [];
       for (const pool of [scoped, global]) {
-        for (const c of shuffleArray(pool)) { if (!seen.has(c[field])) { seen.add(c[field]); picks.push(c[field]); if (picks.length === 3) break; } }
+        for (const c of shuffleArray(pool)) {
+          if (!seen.has(c[field])) { seen.add(c[field]); picks.push(c[field]); if (picks.length === 3) break; }
+        }
         if (picks.length === 3) break;
       }
       return shuffleArray([card[field], ...picks]);
     }
 
     function renderChoiceGame(container, card, mode) {
-      const isTargetMeaning = (mode === 'jp_mm' || mode === 'listen_mm'), targetField = isTargetMeaning ? 'meaning' : 'word', correctValue = card[targetField];
-      if (!currentQuizData || currentQuizData.cardId !== card.id || currentQuizData.mode !== mode) currentQuizData = { cardId: card.id, mode, choices: getDistractors(card, targetField), selected: null };
-      const modeTitles = { mm_jp: '🇲🇲 → 🇯🇵 Meaning to Japanese', jp_mm: '🇯🇵 → 🇲🇲 Japanese to Meaning', listen_mm: '🎧 → 🇲🇲 Listen & Choose Meaning', listen_jp: '🎧 → 🇯🇵 Listen & Choose Word' };
+      const isTargetMeaning = (mode === 'jp_mm' || mode === 'listen_mm');
+      const targetField = isTargetMeaning ? 'meaning' : 'word';
+      const correctValue = card[targetField];
+      if (!currentQuizData || currentQuizData.cardId !== card.id || currentQuizData.mode !== mode) {
+        currentQuizData = { cardId: card.id, mode, choices: getDistractors(card, targetField), selected: null };
+      }
+      const modeTitles = {
+        mm_jp: '🇲🇲 → 🇯🇵 Meaning to Japanese',
+        jp_mm: '🇯🇵 → 🇲🇲 Japanese to Meaning',
+        listen_mm: '🎧 → 🇲🇲 Listen & Choose Meaning',
+        listen_jp: '🎧 → 🇯🇵 Listen & Choose Word'
+      };
       let promptHtml = '';
-      if (mode === 'mm_jp') promptHtml = `<div class="meaning-box" style="padding:18px 6px;">${escapeHtml(card.meaning)}</div>`;
-      else if (mode === 'jp_mm') {
+      if (mode === 'mm_jp') {
+        promptHtml = `<div class="meaning-box" style="padding:18px 6px;">${escapeHtml(card.meaning)}</div>`;
+      } else if (mode === 'jp_mm') {
         const showFuri = !settings.hideFurigana || tempShowFurigana || quizAnswered;
         promptHtml = `<div class="jp-word-wrap"><div class="jp-reading ${showFuri ? '' : 'obscured'}" onclick="tempShowFurigana=true;renderStudy()">${escapeHtml(card.reading)}</div><div class="jp-word">${escapeHtml(card.word)}</div></div>`;
       } else {
-        promptHtml = quizAnswered ? `<div class="jp-word-wrap"><div class="jp-reading">${escapeHtml(card.reading)}</div><div class="jp-word">${escapeHtml(card.word)}</div><div class="meaning-box" style="font-size:15px;color:var(--muted);margin-top:6px;">${escapeHtml(card.meaning)}</div></div>`
+        promptHtml = quizAnswered
+          ? `<div class="jp-word-wrap"><div class="jp-reading">${escapeHtml(card.reading)}</div><div class="jp-word">${escapeHtml(card.word)}</div><div class="meaning-box" style="font-size:15px;color:var(--muted);margin-top:6px;">${escapeHtml(card.meaning)}</div></div>`
           : `<button class="audio-hero" onclick="speakJP('${escapeAttr(card.reading || card.word)}')">🔊<span>Tap to Listen</span></button>`;
       }
       const choicesHtml = currentQuizData.choices.map(ch => {
-        let cls = ''; if (quizAnswered) { if (ch === correctValue) cls = 'correct'; else if (ch === currentQuizData.selected) cls = 'wrong'; }
+        let cls = '';
+        if (quizAnswered) { if (ch === correctValue) cls = 'correct'; else if (ch === currentQuizData.selected) cls = 'wrong'; }
         return `<button class="choice-btn ${cls}" ${quizAnswered ? 'disabled' : ''} onclick="answerGenericChoice('${escapeAttr(ch)}')">${escapeHtml(ch)}</button>`;
       }).join('');
       const isWin = quizAnswered && currentQuizData.selected === correctValue;
@@ -1738,18 +2021,32 @@
           ${quizAnswered ? `<div class="ink-stamp ${isWin ? '' : 'bad'}">${isWin ? '合格 PASSED' : '再挑戦 AGAIN'}</div>` : ''}
           <div class="card-top">
             <div class="badges">${card.jlpt ? `<span class="badge">${escapeHtml(card.jlpt)}</span>` : ''}${card.pos ? `<span class="badge pos">${escapeHtml(card.pos)}</span>` : ''}</div>
-            <div style="display:flex;gap:6px;">${mode === 'jp_mm' && !quizAnswered ? `<button class="icon-btn" onclick="tempShowFurigana=!tempShowFurigana;renderStudy()">👁️ Kana</button>` : ''}${mode !== 'mm_jp' || quizAnswered ? `<button class="icon-btn" onclick="speakJP('${escapeAttr(card.reading || card.word)}')">🔊</button>` : ''}</div>
+            <div style="display:flex;gap:6px;">
+              ${mode === 'jp_mm' && !quizAnswered ? `<button class="icon-btn" onclick="tempShowFurigana=!tempShowFurigana;renderStudy()">👁️ Kana</button>` : ''}
+              ${mode !== 'mm_jp' || quizAnswered ? `<button class="icon-btn" onclick="speakJP('${escapeAttr(card.reading || card.word)}')">🔊</button>` : ''}
+            </div>
           </div>
-          ${promptHtml}<div class="choices-list">${choicesHtml}</div>
+          ${promptHtml}
+          <div class="choices-list">${choicesHtml}</div>
           ${quizAnswered ? `<div class="divider"></div>${mode === 'mm_jp' ? `<div class="meaning-box" style="font-size:16px;">${escapeHtml(card.word)} (${escapeHtml(card.reading)})</div>` : ''}${renderExtraDetailsHtml(card)}
-            <div style="margin-top:14px;">${isWin ? `<button class="btn btn-primary" onclick="rateCard(3, {chosen: '${escapeAttr(currentQuizData.selected)}', expected: '${escapeAttr(correctValue)}'})">Correct! Next (Box ${previewBoxStep(card,3).box}) →</button>` : `<button class="btn btn-danger" onclick="rateCard(1, {chosen: '${escapeAttr(currentQuizData.selected)}', expected: '${escapeAttr(correctValue)}'})">Wrong — Reset to Box 1 & Next →</button>`}</div>` : ''}
+            <div style="margin-top:14px;">${isWin
+              ? `<button class="btn btn-primary" onclick="rateCard(3, {chosen: '${escapeAttr(currentQuizData.selected)}', expected: '${escapeAttr(correctValue)}'})">Correct! Next (Box ${previewBoxStep(card,3).box}) →</button>`
+              : `<button class="btn btn-danger" onclick="rateCard(1, {chosen: '${escapeAttr(currentQuizData.selected)}', expected: '${escapeAttr(correctValue)}'})">Wrong — Reset to Box 1 & Next →</button>`}</div>` : ''}
         </div>`;
     }
-    function answerGenericChoice(chosen) { quizAnswered = true; currentQuizData.selected = chosen; speakJP(activeQueue[currentIndex].reading || activeQueue[currentIndex].word); renderStudy(); }
+    function answerGenericChoice(chosen) {
+      quizAnswered = true; currentQuizData.selected = chosen;
+      speakJP(activeQueue[currentIndex].reading || activeQueue[currentIndex].word);
+      renderStudy();
+    }
 
     function renderTypeWordGame(container, card) {
-      if (!currentQuizData || currentQuizData.cardId !== card.id || currentQuizData.mode !== 'type_word') currentQuizData = { cardId: card.id, mode: 'type_word', typed: '', isCorrect: false, hintLevel: 0, allowHiragana: true };
-      const hintText = currentQuizData.hintLevel === 1 ? `Hint: Starts with 「${card.reading.slice(0, 2)}…」 (${card.reading.length} chars)` : (currentQuizData.hintLevel >= 2 ? `Reading: ${card.reading}` : '');
+      if (!currentQuizData || currentQuizData.cardId !== card.id || currentQuizData.mode !== 'type_word') {
+        currentQuizData = { cardId: card.id, mode: 'type_word', typed: '', isCorrect: false, hintLevel: 0, allowHiragana: true };
+      }
+      const hintText = currentQuizData.hintLevel === 1
+        ? `Hint: Starts with 「${card.reading.slice(0, 2)}…」 (${card.reading.length} chars)`
+        : (currentQuizData.hintLevel >= 2 ? `Reading: ${card.reading}` : '');
       container.innerHTML = `
         <div class="small-note" style="margin-bottom:6px;display:flex;justify-content:space-between;font-family:var(--mono);"><span>⌨️ TYPE WORD</span><span>${activeQueue.length} LEFT · BOX ${card.box || 0}/10</span></div>
         <div class="card">
@@ -1761,11 +2058,14 @@
           </div>
           <div class="meaning-box" style="padding:14px 4px;">${escapeHtml(card.meaning)}</div>
           ${hintText && !quizAnswered ? `<div class="small-note" style="text-align:center;color:var(--blue);margin-bottom:10px;">${escapeHtml(hintText)}</div>` : ''}
-          ${!quizAnswered ? `<div class="field" style="margin-top:8px;"><input class="input" id="typeWordInput" style="font-size:18px;text-align:center;font-weight:700;" placeholder="Type Japanese (Kanji or Kana)..." onkeydown="if(event.key==='Enter') checkTypedWord()" autocomplete="off" autocorrect="off" autocapitalize="none" /></div>
-            <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:12px;cursor:pointer;"><input type="checkbox" ${currentQuizData.allowHiragana ? 'checked' : ''} onchange="currentQuizData.allowHiragana=this.checked" /> Accept Hiragana reading as well as Kanji</label>
-            <button class="btn btn-primary" onclick="checkTypedWord()">Check Answer</button>`
-          : `<div class="divider"></div><div style="text-align:center;padding:10px;border-radius:12px;background:${currentQuizData.isCorrect ? 'var(--green-soft)' : 'var(--red-soft)'};border:1px solid ${currentQuizData.isCorrect ? 'var(--green)' : 'var(--red)'};"><div style="font-weight:800;font-size:15px;color:${currentQuizData.isCorrect ? 'var(--green)' : 'var(--red)'};">${currentQuizData.isCorrect ? '✅ Correct!' : `❌ You typed: ${escapeHtml(currentQuizData.typed || '(blank)')}`}</div><div class="jp-word" style="font-size:28px;margin-top:4px;">${escapeHtml(card.word)}</div><div class="jp-reading">${escapeHtml(card.reading)}</div></div>${renderExtraDetailsHtml(card)}
-            <div style="margin-top:14px;">${currentQuizData.isCorrect ? `<button class="btn btn-primary" onclick="rateCard(3, {chosen: '${escapeAttr(currentQuizData.typed)}', expected: '${escapeAttr(card.word)}'})">Next (Box ${previewBoxStep(card,3).box}) →</button>` : `<button class="btn btn-danger" onclick="rateCard(1, {chosen: '${escapeAttr(currentQuizData.typed)}', expected: '${escapeAttr(card.word)}'})">Next (Reset to Box 1) →</button>`}</div>`}
+          ${!quizAnswered
+            ? `<div class="field" style="margin-top:8px;"><input class="input" id="typeWordInput" style="font-size:18px;text-align:center;font-weight:700;" placeholder="Type Japanese (Kanji or Kana)..." onkeydown="if(event.key==='Enter') checkTypedWord()" autocomplete="off" autocorrect="off" autocapitalize="none" /></div>
+               <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:12px;cursor:pointer;"><input type="checkbox" ${currentQuizData.allowHiragana ? 'checked' : ''} onchange="currentQuizData.allowHiragana=this.checked" /> Accept Hiragana reading as well as Kanji</label>
+               <button class="btn btn-primary" onclick="checkTypedWord()">Check Answer</button>`
+            : `<div class="divider"></div><div style="text-align:center;padding:10px;border-radius:12px;background:${currentQuizData.isCorrect ? 'var(--green-soft)' : 'var(--red-soft)'};border:1px solid ${currentQuizData.isCorrect ? 'var(--green)' : 'var(--red)'};"><div style="font-weight:800;font-size:15px;color:${currentQuizData.isCorrect ? 'var(--green)' : 'var(--red)'};">${currentQuizData.isCorrect ? '✅ Correct!' : `❌ You typed: ${escapeHtml(currentQuizData.typed || '(blank)')}`}</div><div class="jp-word" style="font-size:28px;margin-top:4px;">${escapeHtml(card.word)}</div><div class="jp-reading">${escapeHtml(card.reading)}</div></div>${renderExtraDetailsHtml(card)}
+               <div style="margin-top:14px;">${currentQuizData.isCorrect
+                 ? `<button class="btn btn-primary" onclick="rateCard(3, {chosen: '${escapeAttr(currentQuizData.typed)}', expected: '${escapeAttr(card.word)}'})">Next (Box ${previewBoxStep(card,3).box}) →</button>`
+                 : `<button class="btn btn-danger" onclick="rateCard(1, {chosen: '${escapeAttr(currentQuizData.typed)}', expected: '${escapeAttr(card.word)}'})">Next (Reset to Box 1) →</button>`}</div>`}
         </div>`;
       if (!quizAnswered) setTimeout(() => { const inp = document.getElementById('typeWordInput'); if (inp) inp.focus(); }, 50);
     }
@@ -1787,9 +2087,12 @@
       return shuffleArray([target, ...distractors]);
     }
     function renderReadingQuiz(container, card) {
-      if (!currentQuizData || currentQuizData.cardId !== card.id || currentQuizData.mode !== 'reading') currentQuizData = { cardId: card.id, mode: 'reading', choices: generateReadingDistractors(card), selected: null };
+      if (!currentQuizData || currentQuizData.cardId !== card.id || currentQuizData.mode !== 'reading') {
+        currentQuizData = { cardId: card.id, mode: 'reading', choices: generateReadingDistractors(card), selected: null };
+      }
       const choicesHtml = currentQuizData.choices.map(ch => {
-        let cls = ''; if (quizAnswered) { if (ch === card.reading) cls = 'correct'; else if (ch === currentQuizData.selected) cls = 'wrong'; }
+        let cls = '';
+        if (quizAnswered) { if (ch === card.reading) cls = 'correct'; else if (ch === currentQuizData.selected) cls = 'wrong'; }
         return `<button class="choice-btn ${cls}" ${quizAnswered ? 'disabled' : ''} onclick="answerQuiz('${escapeAttr(ch)}')">${escapeHtml(ch)}</button>`;
       }).join('');
       const isWin = quizAnswered && currentQuizData.selected === card.reading;
@@ -1805,9 +2108,12 @@
         </div>`;
     }
     function renderContextQuiz(container, card) {
-      if (!currentQuizData || currentQuizData.cardId !== card.id || currentQuizData.mode !== 'context') currentQuizData = { cardId: card.id, mode: 'context', choices: getDistractors(card, 'word'), selected: null };
+      if (!currentQuizData || currentQuizData.cardId !== card.id || currentQuizData.mode !== 'context') {
+        currentQuizData = { cardId: card.id, mode: 'context', choices: getDistractors(card, 'word'), selected: null };
+      }
       const choicesHtml = currentQuizData.choices.map(ch => {
-        let cls = ''; if (quizAnswered) { if (ch === card.word) cls = 'correct'; else if (ch === currentQuizData.selected) cls = 'wrong'; }
+        let cls = '';
+        if (quizAnswered) { if (ch === card.word) cls = 'correct'; else if (ch === currentQuizData.selected) cls = 'wrong'; }
         return `<button class="choice-btn ${cls}" ${quizAnswered ? 'disabled' : ''} onclick="answerQuiz('${escapeAttr(ch)}', true)">${escapeHtml(ch)}</button>`;
       }).join('');
       const isWin = quizAnswered && currentQuizData.selected === card.word;
@@ -1822,17 +2128,24 @@
           ${quizAnswered ? `<div style="margin-top:12px;"><div class="meaning-box" style="font-size:15px;margin-bottom:8px;">${escapeHtml(card.word)} (${escapeHtml(card.reading)}) — ${escapeHtml(card.meaning)}</div>${card.nuance ? `<div class="nuance-box" style="margin-bottom:12px;">${escapeHtml(card.nuance)}</div>` : ''}${isWin ? `<button class="btn btn-primary" onclick="rateCard(3, {chosen:'${escapeAttr(currentQuizData.selected)}', expected:'${escapeAttr(card.word)}'})">Next (Box ${previewBoxStep(card,3).box}) →</button>` : `<button class="btn btn-danger" onclick="rateCard(1, {chosen:'${escapeAttr(currentQuizData.selected)}', expected:'${escapeAttr(card.word)}'})">Next (Reset to Box 1) →</button>`}</div>` : ''}
         </div>`;
     }
-    function answerQuiz(chosen, speakSentence = false) { quizAnswered = true; currentQuizData.selected = chosen; const card = activeQueue[currentIndex]; speakJP(speakSentence ? stripExample(card.example) : (card.reading || card.word)); renderStudy(); }
+    function answerQuiz(chosen, speakSentence = false) {
+      quizAnswered = true; currentQuizData.selected = chosen;
+      const card = activeQueue[currentIndex];
+      speakJP(speakSentence ? stripExample(card.example) : (card.reading || card.word));
+      renderStudy();
+    }
 
     // ---------- CARDS BROWSER ----------
     function renderDeckFileFilter() {
       const sel = document.getElementById('deckFileFilter'), prev = sel.value || 'ALL';
       const opts = [`<option value="ALL">All Files (${cards.length} cards)</option>`];
       files.forEach(f => { const path = TreeHelper.getFolderPath(f.folderId); opts.push(`<option value="${f.id}">${escapeHtml(path ? `${path} / ${f.name}` : f.name)}</option>`); });
-      sel.innerHTML = opts.join(''); sel.value = files.some(f => f.id === prev) ? prev : 'ALL';
+      sel.innerHTML = opts.join('');
+      sel.value = files.some(f => f.id === prev) ? prev : 'ALL';
     }
     function getFilteredDeckCards() {
-      const q = (document.getElementById('deckSearch').value || '').trim().toLowerCase(), fileFlt = document.getElementById('deckFileFilter').value || 'ALL';
+      const q = (document.getElementById('deckSearch').value || '').trim().toLowerCase();
+      const fileFlt = document.getElementById('deckFileFilter').value || 'ALL';
       let list = filterCards(cards, deckFilter);
       if (fileFlt !== 'ALL') list = list.filter(c => c.fileId === fileFlt);
       if (q) list = list.filter(c => c.word.toLowerCase().includes(q) || c.reading.toLowerCase().includes(q) || c.meaning.toLowerCase().includes(q));
@@ -1842,16 +2155,31 @@
     function toggleCardSelection(cardId) { if (selectedCardIds.has(cardId)) selectedCardIds.delete(cardId); else selectedCardIds.add(cardId); renderDecks(); }
     function selectAllVisibleCards() { getFilteredDeckCards().forEach(c => selectedCardIds.add(c.id)); renderDecks(); }
     function clearSelectedCards() { selectedCardIds.clear(); renderDecks(); }
-    function updateCardBulkBar() { const bar = document.getElementById('cardBulkBar'); if (!cardSelectMode) { bar.classList.add('hidden'); return; } bar.classList.remove('hidden'); document.getElementById('cardBulkSummary').textContent = `${selectedCardIds.size} selected`; }
-    function playSelectedCards() { if (selectedCardIds.size === 0) return showToast('Select cards first'); const ids = Array.from(selectedCardIds); cardSelectMode = false; selectedCardIds.clear(); document.getElementById('cardSelectModeBtn').textContent = '☑️ Select'; playScope('CUSTOM_CARDS', `${ids.length} Selected Cards`, ids); }
+    function updateCardBulkBar() {
+      const bar = document.getElementById('cardBulkBar');
+      if (!cardSelectMode) { bar.classList.add('hidden'); return; }
+      bar.classList.remove('hidden');
+      document.getElementById('cardBulkSummary').textContent = `${selectedCardIds.size} selected`;
+    }
+    function playSelectedCards() {
+      if (selectedCardIds.size === 0) return showToast('Select cards first');
+      const ids = Array.from(selectedCardIds);
+      cardSelectMode = false; selectedCardIds.clear();
+      document.getElementById('cardSelectModeBtn').textContent = '☑️ Select';
+      playScope('CUSTOM_CARDS', `${ids.length} Selected Cards`, ids);
+    }
     function bulkDeleteCards() {
       if (selectedCardIds.size === 0) return showToast('Select cards first');
       if (!confirm(`Delete ${selectedCardIds.size} selected card(s)?`)) return;
-      const cnt = selectedCardIds.size; cards = cards.filter(c => !selectedCardIds.has(c.id)); selectedCardIds.clear(); cardSelectMode = false;
-      document.getElementById('cardSelectModeBtn').textContent = '☑️ Select'; saveStore(); renderDecks(); renderDashboard(); showToast(`Deleted ${cnt} card(s)`);
+      const cnt = selectedCardIds.size;
+      cards = cards.filter(c => !selectedCardIds.has(c.id));
+      selectedCardIds.clear(); cardSelectMode = false;
+      document.getElementById('cardSelectModeBtn').textContent = '☑️ Select';
+      saveStore(); renderDecks(); renderDashboard(); showToast(`Deleted ${cnt} card(s)`);
     }
     function renderDecks() {
-      const list = getFilteredDeckCards(); updateCardBulkBar(); const el = document.getElementById('deckList');
+      const list = getFilteredDeckCards(); updateCardBulkBar();
+      const el = document.getElementById('deckList');
       if (list.length === 0) { el.innerHTML = `<div class="empty-state"><p class="small-note">No cards found. Tap <b>+ Add</b> to create one.</p></div>`; return; }
       el.innerHTML = list.map(c => {
         const fileObj = files.find(f => f.id === c.fileId), isSel = selectedCardIds.has(c.id);
@@ -1859,9 +2187,16 @@
           <div class="deck-item ${cardSelectMode && isSel ? 'selected' : ''}" onclick="${cardSelectMode ? `toggleCardSelection('${c.id}')` : `openCardModal('${c.id}')`}">
             <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
               ${cardSelectMode ? `<input type="checkbox" class="chk-box" ${isSel ? 'checked' : ''} onclick="event.stopPropagation();toggleCardSelection('${c.id}')" />` : ''}
-              <div style="min-width:0;"><div class="deck-item-word">${escapeHtml(c.word)} <span style="font-size:13px;color:var(--blue);font-weight:700;">${escapeHtml(c.reading)}</span></div><div class="deck-item-sub">${escapeHtml(c.meaning)}</div>${fileObj ? `<div class="small-note" style="font-size:11px;margin-top:2px;font-family:var(--mono);">📄 ${escapeHtml(fileObj.name)}</div>` : ''}</div>
+              <div style="min-width:0;">
+                <div class="deck-item-word">${escapeHtml(c.word)} <span style="font-size:13px;color:var(--blue);font-weight:700;">${escapeHtml(c.reading)}</span></div>
+                <div class="deck-item-sub">${escapeHtml(c.meaning)}</div>
+                ${fileObj ? `<div class="small-note" style="font-size:11px;margin-top:2px;font-family:var(--mono);">📄 ${escapeHtml(fileObj.name)}</div>` : ''}
+              </div>
             </div>
-            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;">${c.jlpt ? `<span class="badge">${escapeHtml(c.jlpt)}</span>` : ''}${c.lapses >= 3 ? `<span class="badge leech">LEECH</span>` : `<span class="small-note" style="font-family:var(--mono);">BOX ${c.box || 0}/10</span>`}</div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;">
+              ${c.jlpt ? `<span class="badge">${escapeHtml(c.jlpt)}</span>` : ''}
+              ${c.lapses >= 3 ? `<span class="badge leech">LEECH</span>` : `<span class="small-note" style="font-family:var(--mono);">BOX ${c.box || 0}/10</span>`}
+            </div>
           </div>`;
       }).join('');
     }
@@ -1878,15 +2213,8 @@
     }
     function setStatsMonthVal(val) { if (val) { statsSelectedMonth = val; renderStats(); } }
     function setStatsYearVal(yr) { statsSelectedYear = String(yr); renderStats(); }
-    function selectInspectDate(dateKey) {
-      if (!dateKey) return;
-      statsInspectDate = dateKey;
-      renderStats();
-    }
-    function shiftInspectDate(delta) {
-      statsInspectDate = StatsEngine.shiftDateKey(statsInspectDate || todayKey(), delta);
-      renderStats();
-    }
+    function selectInspectDate(dateKey) { if (!dateKey) return; statsInspectDate = dateKey; renderStats(); }
+    function shiftInspectDate(delta) { statsInspectDate = StatsEngine.shiftDateKey(statsInspectDate || todayKey(), delta); renderStats(); }
     function setLongTermRange(r) { longTermRange = r; renderStats(); }
     function fmtPct(v) { return v === null || v === undefined ? '—' : `${v.toFixed(1)}%`; }
     function fmtMin(m) { if (m < 1) return `${Math.round(m * 60)}s`; if (m < 60) return `${Math.round(m)}m`; return `${(m / 60).toFixed(1)}h`; }
@@ -1894,11 +2222,11 @@
     function buildLineChartSVG(points, valueKey, labelKey, strokeColor = '#1b5e4b', yMax = 100) {
       if (!points || points.length === 0) return `<div class="small-note" style="padding:18px;text-align:center;">No review history in this period yet.</div>`;
       const W = 420, H = 140, padL = 30, padR = 12, padT = 14, padB = 24, plotW = W - padL - padR, plotH = H - padT - padB;
-      const maxVal = yMax || Math.max(1, ...points.map(p => p[valueKey]));
+      const maxVal = yMax || Math.max(1, ...points.map(p => p[valueKey] || 0));
       const coords = points.map((p, i) => ({
         x: points.length === 1 ? padL + plotW / 2 : padL + (i / (points.length - 1)) * plotW,
-        y: padT + plotH - (Math.min(maxVal, Math.max(0, p[valueKey])) / maxVal) * plotH,
-        val: p[valueKey], label: p[labelKey]
+        y: padT + plotH - (Math.min(maxVal, Math.max(0, Number(p[valueKey]) || 0)) / maxVal) * plotH,
+        val: Number(p[valueKey]) || 0, label: p[labelKey]
       }));
       const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
       const area = `${padL},${padT + plotH} ${poly} ${coords[coords.length - 1].x.toFixed(1)},${padT + plotH}`;
@@ -1921,10 +2249,11 @@
     }
 
     function build7DayChartHtml(win, dayMap) {
+      const startDt = new Date(win.startTs);
       const days = [];
       let maxCnt = 1;
       for (let i = 0; i < 7; i++) {
-        const dt = new Date(win.startTs + i * MS_DAY);
+        const dt = new Date(startDt.getFullYear(), startDt.getMonth(), startDt.getDate() + i, 12, 0, 0);
         const k = StatsEngine.toDateKey(dt.getTime());
         const cnt = dayMap.get(k)?.count || 0;
         if (cnt > maxCnt) maxCnt = cnt;
@@ -1960,9 +2289,7 @@
             ${cnt > 0 ? `<div class="mcal-sub">${cnt}</div>` : ''}
           </div>`;
       }
-      return `
-        <div class="month-cal-head">${dows.map(d => `<div>${d}</div>`).join('')}</div>
-        <div class="month-cal-grid">${cellsHtml}</div>`;
+      return `<div class="month-cal-head">${dows.map(d => `<div>${d}</div>`).join('')}</div><div class="month-cal-grid">${cellsHtml}</div>`;
     }
 
     function buildHeatmapHtml(dayMap, yearKey, nowTs = Date.now()) {
@@ -1971,10 +2298,12 @@
       let startSunday, endTs;
       if (isPastYear) {
         const yr = Number(yearKey), jan1 = new Date(yr, 0, 1), dec31 = new Date(yr, 11, 31);
-        startSunday = jan1.getTime() - jan1.getDay() * MS_DAY; endTs = dec31.getTime();
+        startSunday = jan1.getTime() - jan1.getDay() * MS_DAY;
+        endTs = dec31.getTime();
       } else {
         const weeks = 18, todayStart = StatsEngine.startOfLocalDay(nowTs), todayDow = new Date(todayStart).getDay();
-        startSunday = todayStart - ((weeks - 1) * 7 + todayDow) * MS_DAY; endTs = todayStart;
+        startSunday = todayStart - ((weeks - 1) * 7 + todayDow) * MS_DAY;
+        endTs = todayStart;
       }
       const totalWeeks = Math.ceil((endTs - startSunday + MS_DAY) / (7 * MS_DAY));
       let colsHtml = '';
@@ -1982,7 +2311,10 @@
         let cells = '';
         for (let d = 0; d < 7; d++) {
           const ts = startSunday + (w * 7 + d) * MS_DAY, dt = new Date(ts);
-          if (ts > endTs || (isPastYear && dt.getFullYear() !== Number(yearKey))) { cells += `<div class="hm-cell" style="opacity:0.12;"></div>`; continue; }
+          if (ts > endTs || (isPastYear && dt.getFullYear() !== Number(yearKey))) {
+            cells += `<div class="hm-cell" style="opacity:0.12;"></div>`;
+            continue;
+          }
           const k = StatsEngine.toDateKey(ts), info = dayMap.get(k), cnt = info ? info.count : 0;
           const lvl = cnt === 0 ? '' : (cnt <= 5 ? 'hm-1' : cnt <= 15 ? 'hm-2' : cnt <= 30 ? 'hm-3' : 'hm-4');
           cells += `<div class="hm-cell ${lvl} ${statsInspectDate === k ? 'selected' : ''}" title="${k}: ${cnt} reviews" onclick="selectInspectDate('${k}')"></div>`;
@@ -2019,292 +2351,289 @@
         </div>`;
     }
 
+    function repairCorruptStatsLogs() {
+      reviewLogs = (Array.isArray(reviewLogs) ? reviewLogs : []).filter(l => l && Number.isFinite(Number(l.ts))).map(l => ({ ...l, ts: Number(l.ts), ms: Number(l.ms) || 0 }));
+      mockScores = (Array.isArray(mockScores) ? mockScores : []).filter(m => m && m.date);
+      saveStore();
+      renderStats();
+      showToast('Stats records repaired');
+    }
+
     function renderStats() {
-      const now = Date.now(), curYear = new Date(now).getFullYear();
-      const availYears = StatsEngine.getAvailableYears(reviewLogs, mockScores, now);
-      if (!availYears.includes(Number(statsSelectedYear))) statsSelectedYear = String(curYear);
+      const container = document.getElementById('statsContainer');
+      if (!container) return;
+      try {
+        const now = Date.now(), curYear = new Date(now).getFullYear();
+        const availYears = StatsEngine.getAvailableYears(reviewLogs, mockScores, now);
+        if (!availYears.includes(Number(statsSelectedYear))) statsSelectedYear = String(curYear);
 
-      const win = StatsEngine.getPeriodWindow(statsViewMode, {
-        weekOffset: statsWeekOffset, monthKey: statsSelectedMonth, yearKey: statsSelectedYear
-      }, now);
+        const win = StatsEngine.getPeriodWindow(statsViewMode, {
+          weekOffset: statsWeekOffset, monthKey: statsSelectedMonth, yearKey: statsSelectedYear
+        }, now);
 
-      const periodLogs = StatsEngine.filterLogsByWindow(reviewLogs, win);
-      const periodMocks = StatsEngine.filterMocksByWindow(mockScores, win);
+        const periodLogs = StatsEngine.filterLogsByWindow(reviewLogs, win);
+        const periodMocks = StatsEngine.filterMocksByWindow(mockScores, win);
 
-      const stampYearKey = win.yearForStamps;
-      const stampWin = StatsEngine.getPeriodWindow(stampYearKey === 'ALL' ? 'ALL' : 'YEAR', { yearKey: stampYearKey }, now);
-      const stampLogs = StatsEngine.filterLogsByWindow(reviewLogs, stampWin);
+        const stampYearKey = win.yearForStamps;
+        const stampWin = StatsEngine.getPeriodWindow(stampYearKey === 'ALL' ? 'ALL' : 'YEAR', { yearKey: stampYearKey }, now);
+        const stampLogs = StatsEngine.filterLogsByWindow(reviewLogs, stampWin);
 
-      const ov = StatsEngine.computeOverview(cards, reviewLogs, settings, now);
-      const mem = StatsEngine.computeMemory(cards, periodLogs, now);
-      const act = StatsEngine.computeActivity(reviewLogs, periodLogs, settings, now);
-      const wk = StatsEngine.computeWeaknesses(cards, periodLogs);
-      const lt = StatsEngine.computeLongTerm(reviewLogs, longTermRange, now);
-      const daily = StatsEngine.computeDailyDetail(cards, reviewLogs, mockScores, statsInspectDate || todayKey());
+        const ov = StatsEngine.computeOverview(cards, reviewLogs, periodLogs, settings, now);
+        const mem = StatsEngine.computeMemory(cards, periodLogs, now);
+        const act = StatsEngine.computeActivity(reviewLogs, periodLogs, settings, now);
+        const wk = StatsEngine.computeWeaknesses(cards, periodLogs);
+        const lt = StatsEngine.computeLongTerm(reviewLogs, longTermRange, now);
+        const daily = StatsEngine.computeDailyDetail(cards, reviewLogs, mockScores, statsInspectDate || todayKey());
 
-      const totSafe = Math.max(1, ov.total);
-      const pNew = (ov.newCount / totSafe) * 100, pLearn = (ov.learningCount / totSafe) * 100, pRelearn = (ov.relearningCount / totSafe) * 100, pMast = (ov.masteredCount / totSafe) * 100;
+        const totSafe = Math.max(1, ov.total);
+        const pNew = (ov.newCount / totSafe) * 100;
+        const pLearn = (ov.learningCount / totSafe) * 100;
+        const pRelearn = (ov.relearningCount / totSafe) * 100;
+        const pMast = (ov.masteredCount / totSafe) * 100;
 
-      const levels = ['N5','N4','N3','N2','N1'];
-      const levelBars = levels.map(lvl => {
-        const lvlCards = cards.filter(c => (c.jlpt || '').toUpperCase().includes(lvl));
-        const lvlMastered = lvlCards.filter(c => (c.box || 0) >= 8).length;
-        const pct = lvlCards.length ? Math.round((lvlMastered / lvlCards.length) * 100) : 0;
-        return `<div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;"><span>JLPT ${lvl}</span><span class="small-note" style="font-family:var(--mono);">${lvlMastered}/${lvlCards.length} mastered (${pct}%)</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
-      }).join('');
+        const levels = ['N5','N4','N3','N2','N1'];
+        const levelBars = levels.map(lvl => {
+          const lvlCards = cards.filter(c => (c.jlpt || '').toUpperCase().includes(lvl));
+          const lvlMastered = lvlCards.filter(c => (c.box || 0) >= 8).length;
+          const pct = lvlCards.length ? Math.round((lvlMastered / lvlCards.length) * 100) : 0;
+          return `<div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;"><span>JLPT ${lvl}</span><span class="small-note" style="font-family:var(--mono);">${lvlMastered}/${lvlCards.length} mastered (${pct}%)</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
+        }).join('');
 
-      const renderWeakList = (items, emptyMsg, fmtRight) => {
-        if (!items || items.length === 0) return `<div class="small-note" style="padding:6px 0;">${emptyMsg}</div>`;
-        return items.map(it => `<div class="weak-row" onclick="openCardModal('${it.card.id}')" style="cursor:pointer;"><div><b>${escapeHtml(it.card.word)}</b> <span class="small-note">${escapeHtml(it.card.reading)}</span><div class="small-note">${escapeHtml(it.card.meaning)}</div></div><span class="badge leech">${fmtRight(it)}</span></div>`).join('');
-      };
+        const renderWeakList = (items, emptyMsg, fmtRight) => {
+          if (!items || items.length === 0) return `<div class="small-note" style="padding:6px 0;">${emptyMsg}</div>`;
+          return items.map(it => `<div class="weak-row" onclick="openCardModal('${it.card.id}')" style="cursor:pointer;"><div><b>${escapeHtml(it.card.word)}</b> <span class="small-note">${escapeHtml(it.card.reading)}</span><div class="small-note">${escapeHtml(it.card.meaning)}</div></div><span class="badge leech">${fmtRight(it)}</span></div>`).join('');
+        };
 
-      const sortedMocks = [...periodMocks].sort((a, b) => a.date.localeCompare(b.date));
-      const mockChartPts = sortedMocks.map(m => ({ date: m.date, pct: Math.round((m.totalScore / 180) * 100), raw: m }));
-      const mrzYear = stampYearKey === 'ALL' ? curYear : stampYearKey;
+        const sortedMocks = [...periodMocks].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+        const mockChartPts = sortedMocks.map(m => ({ date: m.date, pct: Math.round(((Number(m.totalScore) || 0) / 180) * 100), raw: m }));
+        const mrzYear = stampYearKey === 'ALL' ? curYear : stampYearKey;
 
-      // Period Sub-Navigator HTML
-      let periodNavHtml = '';
-      if (statsViewMode === '7D') {
-        periodNavHtml = `
-          <div class="period-nav-row">
-            <button class="icon-btn" onclick="shiftStatsWeek(-1)">◀ Prev 7d</button>
-            <div style="font-family:var(--mono);font-size:12px;font-weight:800;">${escapeHtml(win.label)}</div>
-            <div style="display:flex;gap:5px;">
-              ${statsWeekOffset !== 0 ? `<button class="icon-btn" onclick="resetStatsWeek()">Today</button>` : ''}
-              <button class="icon-btn" ${statsWeekOffset >= 0 ? 'disabled style="opacity:0.4;"' : ''} onclick="shiftStatsWeek(1)">Next 7d ▶</button>
-            </div>
-          </div>`;
-      } else if (statsViewMode === 'MONTH') {
-        periodNavHtml = `
-          <div class="period-nav-row">
-            <button class="icon-btn" onclick="shiftStatsMonth(-1)">◀ Prev</button>
-            <input type="month" class="input" style="width:auto;padding:6px 10px;font-family:var(--mono);font-size:12px;font-weight:800;" value="${escapeHtml(statsSelectedMonth)}" onchange="setStatsMonthVal(this.value)" />
-            <button class="icon-btn" onclick="shiftStatsMonth(1)">Next ▶</button>
-          </div>`;
-      } else if (statsViewMode === 'YEAR') {
-        periodNavHtml = `
-          <div class="period-nav-row">
-            <span class="small-note" style="font-family:var(--mono);font-weight:800;">SELECT YEAR:</span>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              ${availYears.map(y => `<button class="chip ${statsSelectedYear === String(y) ? 'active' : ''}" onclick="setStatsYearVal('${y}')">${y}</button>`).join('')}
-            </div>
-          </div>`;
-      } else {
-        periodNavHtml = `<div class="period-nav-row"><span class="small-note" style="font-family:var(--mono);">Showing complete history across all dates</span></div>`;
-      }
+        let periodNavHtml = '';
+        if (statsViewMode === '7D') {
+          periodNavHtml = `
+            <div class="period-nav-row">
+              <button class="icon-btn" onclick="shiftStatsWeek(-1)">◀ Prev 7d</button>
+              <div style="font-family:var(--mono);font-size:12px;font-weight:800;">${escapeHtml(win.label)}</div>
+              <div style="display:flex;gap:5px;">
+                ${statsWeekOffset !== 0 ? `<button class="icon-btn" onclick="resetStatsWeek()">Today</button>` : ''}
+                <button class="icon-btn" ${statsWeekOffset >= 0 ? 'disabled style="opacity:0.4;"' : ''} onclick="shiftStatsWeek(1)">Next 7d ▶</button>
+              </div>
+            </div>`;
+        } else if (statsViewMode === 'MONTH') {
+          periodNavHtml = `
+            <div class="period-nav-row">
+              <button class="icon-btn" onclick="shiftStatsMonth(-1)">◀ Prev</button>
+              <input type="month" class="input" style="width:auto;padding:6px 10px;font-family:var(--mono);font-size:12px;font-weight:800;" value="${escapeHtml(statsSelectedMonth)}" onchange="setStatsMonthVal(this.value)" />
+              <button class="icon-btn" onclick="shiftStatsMonth(1)">Next ▶</button>
+            </div>`;
+        } else if (statsViewMode === 'YEAR') {
+          periodNavHtml = `
+            <div class="period-nav-row">
+              <span class="small-note" style="font-family:var(--mono);font-weight:800;">SELECT YEAR:</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${availYears.map(y => `<button class="chip ${statsSelectedYear === String(y) ? 'active' : ''}" onclick="setStatsYearVal('${y}')">${y}</button>`).join('')}
+              </div>
+            </div>`;
+        } else {
+          periodNavHtml = `<div class="period-nav-row"><span class="small-note" style="font-family:var(--mono);">Showing complete history across all dates</span></div>`;
+        }
 
-      // Period Visual inside Activity Card
-      const activityVisualHtml = statsViewMode === '7D'
-        ? build7DayChartHtml(win, act.dayMap)
-        : (statsViewMode === 'MONTH'
-            ? buildMonthCalendarHtml(win, act.dayMap)
-            : buildHeatmapHtml(act.dayMap, stampYearKey, now));
+        const activityVisualHtml = statsViewMode === '7D'
+          ? build7DayChartHtml(win, act.dayMap)
+          : (statsViewMode === 'MONTH' ? buildMonthCalendarHtml(win, act.dayMap) : buildHeatmapHtml(act.dayMap, stampYearKey, now));
 
-      const activityVisualTitle = statsViewMode === '7D'
-        ? '7-Day Breakdown (Tap any bar to inspect date)'
-        : (statsViewMode === 'MONTH'
-            ? `${win.label} Calendar (Tap any day to inspect)`
-            : 'Passport Stamp Calendar (Tap any square to inspect)');
+        const activityVisualTitle = statsViewMode === '7D'
+          ? '7-Day Breakdown (Tap any bar to inspect date)'
+          : (statsViewMode === 'MONTH' ? `${win.label} Calendar (Tap any day to inspect)` : 'Passport Stamp Calendar (Tap any square to inspect)');
 
-      // Daily Inspector Breakdown HTML
-      const modeBadgesHtml = Object.entries(daily.modeCounts).map(([m, cnt]) =>
-        `<span class="badge pos">${escapeHtml(MODE_LABELS[m] || m)}: ${cnt}</span>`
-      ).join('');
+        const modeBadgesHtml = Object.entries(daily.modeCounts).map(([m, cnt]) =>
+          `<span class="badge pos">${escapeHtml(MODE_LABELS[m] || m)}: ${cnt}</span>`
+        ).join('');
 
-      const dailyWordsHtml = daily.wordEntries.length === 0
-        ? `<div class="small-note" style="padding:12px;text-align:center;border:1px dashed var(--border);border-radius:10px;">No reviews recorded on <b>${escapeHtml(daily.dateKey)}</b>.</div>`
-        : `<div class="daily-log-list">
-            ${daily.wordEntries.map(w => {
+        const dailyWordsHtml = daily.wordEntries.length === 0
+          ? `<div class="small-note" style="padding:12px;text-align:center;border:1px dashed var(--border);border-radius:10px;">No reviews recorded on <b>${escapeHtml(daily.dateKey)}</b>.</div>`
+          : `<div class="daily-log-list">${daily.wordEntries.map(w => {
               const tStr = new Date(w.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-              return `
-                <div class="weak-row" style="margin-bottom:0;cursor:${w.exists ? 'pointer' : 'default'};" ${w.exists ? `onclick="openCardModal('${w.cardId}')"` : ''}>
-                  <div style="min-width:0;">
-                    <div><b>${escapeHtml(w.word)}</b> <span class="small-note">${escapeHtml(w.reading)}</span></div>
-                    <div class="small-note" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(MODE_LABELS[w.mode] || w.mode)} · ${tStr}</div>
-                  </div>
-                  <span class="badge ${w.ok ? 'green' : 'leech'}">${w.ok ? '✓ Pass' : '✕ Miss'}</span>
-                </div>`;
-            }).join('')}
+              return `<div class="weak-row" style="margin-bottom:0;cursor:${w.exists ? 'pointer' : 'default'};" ${w.exists ? `onclick="openCardModal('${w.cardId}')"` : ''}><div style="min-width:0;"><div><b>${escapeHtml(w.word)}</b> <span class="small-note">${escapeHtml(w.reading)}</span></div><div class="small-note" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(MODE_LABELS[w.mode] || w.mode)} · ${tStr}</div></div><span class="badge ${w.ok ? 'green' : 'leech'}">${w.ok ? '✓ Pass' : '✕ Miss'}</span></div>`;
+            }).join('')}</div>`;
+
+        container.innerHTML = `
+          <div class="period-panel">
+            <div class="seg-tabs">
+              <button class="seg-tab ${statsViewMode==='7D'?'active':''}" onclick="setStatsViewMode('7D')">7 Days</button>
+              <button class="seg-tab ${statsViewMode==='MONTH'?'active':''}" onclick="setStatsViewMode('MONTH')">Month</button>
+              <button class="seg-tab ${statsViewMode==='YEAR'?'active':''}" onclick="setStatsViewMode('YEAR')">Year</button>
+              <button class="seg-tab ${statsViewMode==='ALL'?'active':''}" onclick="setStatsViewMode('ALL')">All-Time</button>
+            </div>
+            ${periodNavHtml}
+          </div>
+
+          <div class="stats-bento">
+            <div class="card span-2">
+              <div class="washi-tape"></div>
+              <div class="stat-title-row">
+                <h3>🛂 ${escapeHtml(stampYearKey === 'ALL' ? 'All-Time' : stampYearKey)} Study Passport Stamps</h3>
+                <span class="badge">TAP A STAMP</span>
+              </div>
+              ${buildPassportStampsHtml(stampYearKey, stampLogs, curYear)}
+              <div class="mrz-divider" style="margin-bottom:0;">P&lt;JPN&lt;&lt;JLPT&lt;VOCAB&lt;PASSPORT&lt;&lt;&lt;&lt;&lt;&lt;${escapeHtml(mrzYear)}&lt;&lt;&lt;&lt;</div>
+            </div>
+
+            <div class="card span-2">
+              <div class="stat-title-row">
+                <h3>1. Overview (${escapeHtml(win.label)})</h3>
+                <span class="badge green">🔥 ${ov.streak}D STREAK · BEST ${ov.bestStreakInPeriod}D</span>
+              </div>
+              <div class="stats-kpi-grid cols-4">
+                <div class="stat-card"><div class="stat-val">${ov.total}</div><div class="stat-label">Total Vocabulary</div></div>
+                <div class="stat-card"><div class="stat-val" style="color:var(--amber);">${ov.dueCount}</div><div class="stat-label">Review Due Now</div></div>
+                <div class="stat-card"><div class="stat-val" style="color:var(--green);">${ov.masteredCount}</div><div class="stat-label">Mastered (Box 8+)</div></div>
+                <div class="stat-card"><div class="stat-val" style="color:var(--red);">${ov.relearningCount}</div><div class="stat-label">Relearning</div></div>
+              </div>
+              <div class="segmented-bar">
+                <div class="seg" style="width:${pNew}%;background:var(--blue);"></div>
+                <div class="seg" style="width:${pLearn}%;background:var(--primary);"></div>
+                <div class="seg" style="width:${pRelearn}%;background:var(--red);"></div>
+                <div class="seg" style="width:${pMast}%;background:var(--green);"></div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);margin-bottom:12px;font-family:var(--mono);">
+                <span>🔵 New: <b>${ov.newCount}</b></span>
+                <span>🟢 Learning: <b>${ov.learningCount}</b></span>
+                <span>🔴 Relearning: <b>${ov.relearningCount}</b></span>
+                <span>🟩 Mastered: <b>${ov.masteredCount}</b></span>
+              </div>
+              <div class="row-2">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;"><span>Daily Goal (Today)</span><span style="font-family:var(--mono);">${ov.todayReviews}/${settings.dailyReviewGoal} (${ov.dailyReviewPct}%)</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:${ov.dailyReviewPct}%;background:var(--green);"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;"><span>Weekly Goal (7d)</span><span style="font-family:var(--mono);">${ov.weekReviews}/${settings.dailyReviewGoal * 7} (${ov.weeklyReviewPct}%)</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:${ov.weeklyReviewPct}%;background:var(--blue);"></div></div>
+                </div>
+              </div>
+              <div class="divider"></div>
+              ${levelBars}
+            </div>
+
+            <div class="card">
+              <div class="washi-tape blue"></div>
+              <div class="stat-title-row"><h3>2. Memory & Retention</h3><span class="badge pos">${mem.totalReviews} REVIEWS</span></div>
+              <div class="stats-kpi-grid">
+                <div class="stat-card"><div class="stat-val" style="color:var(--green);">${fmtPct(mem.recallSuccessRate)}</div><div class="stat-label">Measured Recall Success</div><div class="stat-sub">${mem.okCount}/${mem.totalReviews} in period</div></div>
+                <div class="stat-card"><div class="stat-val" style="color:var(--blue);">${fmtPct(mem.fsrsPredicted)}</div><div class="stat-label">FSRS Predicted Retention</div><div class="stat-sub">Model (${mem.reviewedCardsCount} cards)</div></div>
+                <div class="stat-card"><div class="stat-val" style="color:var(--red);">${fmtPct(mem.forgettingRate)}</div><div class="stat-label">Forgetting Rate</div><div class="stat-sub">Relearn: ${fmtPct(mem.relearningRate)}</div></div>
+                <div class="stat-card"><div class="stat-val">${mem.matureCount}</div><div class="stat-label">Mature Vocabulary</div><div class="stat-sub">Stability ≥ 21d / Box 8+</div></div>
+              </div>
+              <div class="section-label">Measured Review Accuracy (${escapeHtml(win.label)})</div>
+              ${buildLineChartSVG(mem.accuracySeries, 'pct', 'date', '#1d7a4f', 100)}
+            </div>
+
+            <div class="card">
+              <div class="washi-tape red"></div>
+              <div class="stat-title-row"><h3>3. Learning Activity</h3><span class="badge">${act.goalCompletionPct}% TODAY GOAL</span></div>
+              <div class="stats-kpi-grid">
+                <div class="stat-card"><div class="stat-val">${fmtMin(act.periodMinutes)}</div><div class="stat-label">Period Study Time</div><div class="stat-sub">${act.activeDays} active day(s)</div></div>
+                <div class="stat-card"><div class="stat-val">${act.periodReviews}</div><div class="stat-label">Period Reviews</div><div class="stat-sub">Today: ${act.dailyReviews} (${fmtMin(act.dailyMinutes)})</div></div>
+                <div class="stat-card"><div class="stat-val">${fmtMin(act.weeklyMinutes)}</div><div class="stat-label">Last 7d Time</div><div class="stat-sub">30d: ${fmtMin(act.monthlyMinutes)}</div></div>
+                <div class="stat-card"><div class="stat-val">${act.totalAllReviews}</div><div class="stat-label">Lifetime Reviews</div><div class="stat-sub">Goal today: ${act.goalCompletionPct}%</div></div>
+              </div>
+              <div class="section-label">${escapeHtml(activityVisualTitle)}</div>
+              ${activityVisualHtml}
+
+              <div class="divider"></div>
+              <div class="stat-title-row">
+                <h3 style="font-size:14px;">🔍 Daily Date Inspector</h3>
+                <button class="icon-btn" style="padding:4px 9px;" onclick="selectInspectDate('${todayKey()}')">Today</button>
+              </div>
+              <div class="date-inspector-bar">
+                <button class="icon-btn" onclick="shiftInspectDate(-1)">◀</button>
+                <input type="date" class="input" style="flex:1;padding:7px 10px;font-family:var(--mono);font-size:13px;font-weight:700;" value="${escapeHtml(daily.dateKey)}" onchange="selectInspectDate(this.value)" />
+                <button class="icon-btn" onclick="shiftInspectDate(1)">▶</button>
+              </div>
+              <div class="stats-kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:8px;">
+                <div class="stat-card" style="padding:8px;"><div class="stat-val" style="font-size:17px;">${daily.totalReviews}</div><div class="stat-label">Reviews</div></div>
+                <div class="stat-card" style="padding:8px;"><div class="stat-val" style="font-size:17px;">${fmtMin(daily.totalMs / 60000)}</div><div class="stat-label">Study Time</div></div>
+                <div class="stat-card" style="padding:8px;"><div class="stat-val" style="font-size:17px;color:var(--green);">${fmtPct(daily.accuracy)}</div><div class="stat-label">Accuracy</div></div>
+              </div>
+              ${modeBadgesHtml ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">${modeBadgesHtml}</div>` : ''}
+              ${daily.dayMocks.length ? `<div style="margin-bottom:8px;">${daily.dayMocks.map(m => `<span class="badge amber">📝 Mock ${escapeHtml(m.level)}: ${m.totalScore}/180</span>`).join(' ')}</div>` : ''}
+              ${dailyWordsHtml}
+            </div>
+
+            <div class="card">
+              <div class="stat-title-row"><h3>4. Weakness Analysis (${escapeHtml(win.label)})</h3><button class="play-mini" onclick="practiceWeakWords()">▶ Practice Weak</button></div>
+              <div class="section-label">Frequently Forgotten Words</div>
+              ${renderWeakList(wk.frequentlyForgotten, 'No forgotten words in this period.', x => `${x.lapses} lapses`)}
+              <div class="section-label">Incorrect Readings (漢字読み)</div>
+              ${renderWeakList(wk.incorrectReadings, 'No reading mistakes in this period.', x => `${x.readingFails} miss`)}
+              <div class="section-label">Confused Synonyms / Choices</div>
+              ${wk.confusedSynonyms.length === 0
+                ? `<div class="small-note" style="padding:6px 0;">No confused word pairs in this period.</div>`
+                : wk.confusedSynonyms.map(x => `<div class="weak-row" onclick="openCardModal('${x.card.id}')" style="cursor:pointer;"><div><b>${escapeHtml(x.card.word)}</b> → confused with <span style="color:var(--red);font-weight:700;">${escapeHtml(x.topConfusedWord)}</span></div><span class="badge amber">${x.topConfusedCount}x</span></div>`).join('')}
+              <div class="section-label">Incorrect Usage (Context / Typing)</div>
+              ${renderWeakList(wk.incorrectUsage, 'No usage mistakes in this period.', x => `${x.usageFails} miss`)}
+              <div class="section-label">Listening Mistakes (🎧)</div>
+              ${renderWeakList(wk.listeningMistakes, 'No listening mistakes in this period.', x => `${x.listeningFails} miss`)}
+              <div class="section-label">Words Needing Additional Practice</div>
+              ${renderWeakList(wk.practicePriority.slice(0, 5), 'Great job! No priority weak words right now.', x => `Priority ${x.score}`)}
+            </div>
+
+            <div class="card">
+              <div class="stat-title-row">
+                <h3>5. Long-term Progress</h3>
+                <div class="seg-tabs">
+                  <button class="seg-tab ${longTermRange==='3M'?'active':''}" onclick="setLongTermRange('3M')">3M</button>
+                  <button class="seg-tab ${longTermRange==='6M'?'active':''}" onclick="setLongTermRange('6M')">6M</button>
+                  <button class="seg-tab ${longTermRange==='1Y'?'active':''}" onclick="setLongTermRange('1Y')">1Y</button>
+                </div>
+              </div>
+              <div class="stats-kpi-grid">
+                <div class="stat-card"><div class="stat-val">${lt.totalReviews}</div><div class="stat-label">${longTermRange} Total Reviews</div><div class="stat-sub">${lt.totalHours.toFixed(1)} hrs studied</div></div>
+                <div class="stat-card"><div class="stat-val" style="color:${lt.retentionDelta === null ? 'var(--text)' : (lt.retentionDelta >= 0 ? 'var(--green)' : 'var(--red)')};">${lt.retentionDelta === null ? '—' : `${lt.retentionDelta >= 0 ? '+' : ''}${lt.retentionDelta.toFixed(1)}%`}</div><div class="stat-label">Retention Improvement</div><div class="stat-sub">${lt.retentionDelta === null ? 'Need 10+ reviews in range' : `Avg accuracy: ${fmtPct(lt.avgAccuracy)}`}</div></div>
+              </div>
+              <div class="section-label">${longTermRange} Accuracy Trend (Rolling)</div>
+              ${buildLineChartSVG(lt.series, 'accuracy', 'key', '#245b94', 100)}
+              <div class="divider"></div>
+              <div class="stat-title-row">
+                <h3 style="font-size:14px;">Mock JLPT History (${escapeHtml(win.label)})</h3>
+                <div style="display:flex;gap:6px;"><button class="icon-btn" onclick="openInAppMock()">📝 Quick Mock</button><button class="icon-btn" onclick="openMockModal()">+ Log Score</button></div>
+              </div>
+              ${sortedMocks.length === 0
+                ? `<div class="small-note" style="padding:10px 0;">No mock JLPT scores in ${escapeHtml(win.label)} yet. Tap <b>Quick Mock</b> or <b>+ Log Score</b>.</div>`
+                : `${buildLineChartSVG(mockChartPts, 'pct', 'date', '#245b94', 100)}
+                   <div style="margin-top:8px;">
+                     ${[...sortedMocks].reverse().slice(0, 5).map(m => `
+                       <div class="weak-row">
+                         <div><b>${escapeHtml(m.level)}</b> · ${escapeHtml(m.date)}<div class="small-note">${escapeHtml(m.note || '')}</div></div>
+                         <div style="display:flex;align-items:center;gap:6px;"><span class="badge">${m.vocabScore !== '' && m.vocabScore !== null ? `Vocab ${m.vocabScore}/60 · ` : ''}${m.totalScore}/180</span><button class="icon-btn" style="padding:4px 7px;" onclick="deleteMockScore('${m.id}')">✕</button></div>
+                       </div>`).join('')}
+                   </div>`}
+            </div>
           </div>`;
-
-      document.getElementById('statsContainer').innerHTML = `
-        <!-- PERIOD TIME VIEW SWITCHER -->
-        <div class="period-panel">
-          <div class="seg-tabs">
-            <button class="seg-tab ${statsViewMode==='7D'?'active':''}" onclick="setStatsViewMode('7D')">7 Days</button>
-            <button class="seg-tab ${statsViewMode==='MONTH'?'active':''}" onclick="setStatsViewMode('MONTH')">Month</button>
-            <button class="seg-tab ${statsViewMode==='YEAR'?'active':''}" onclick="setStatsViewMode('YEAR')">Year</button>
-            <button class="seg-tab ${statsViewMode==='ALL'?'active':''}" onclick="setStatsViewMode('ALL')">All-Time</button>
-          </div>
-          ${periodNavHtml}
-        </div>
-
-        <div class="stats-bento">
-          <!-- PASSPORT VISA STAMP BOOK -->
-          <div class="card span-2">
-            <div class="washi-tape"></div>
-            <div class="stat-title-row">
-              <h3>🛂 ${escapeHtml(stampYearKey === 'ALL' ? 'All-Time' : stampYearKey)} Study Passport Stamps</h3>
-              <span class="badge">TAP A STAMP</span>
-            </div>
-            ${buildPassportStampsHtml(stampYearKey, stampLogs, curYear)}
-            <div class="mrz-divider" style="margin-bottom:0;">P&lt;JPN&lt;&lt;JLPT&lt;VOCAB&lt;PASSPORT&lt;&lt;&lt;&lt;&lt;&lt;${escapeHtml(mrzYear)}&lt;&lt;&lt;&lt;</div>
-          </div>
-
-          <!-- 1. OVERVIEW -->
-          <div class="card span-2">
-            <div class="stat-title-row">
-              <h3>1. Overview (${escapeHtml(win.label)})</h3>
-              <span class="badge green">🔥 ${ov.streak}D STREAK · BEST ${ov.bestStreakInPeriod}D</span>
-            </div>
-            <div class="stats-kpi-grid cols-4">
-              <div class="stat-card"><div class="stat-val">${ov.total}</div><div class="stat-label">Total Vocabulary</div></div>
-              <div class="stat-card"><div class="stat-val" style="color:var(--amber);">${ov.dueCount}</div><div class="stat-label">Review Due Now</div></div>
-              <div class="stat-card"><div class="stat-val" style="color:var(--green);">${ov.masteredCount}</div><div class="stat-label">Mastered (Box 8+)</div></div>
-              <div class="stat-card"><div class="stat-val" style="color:var(--red);">${ov.relearningCount}</div><div class="stat-label">Relearning</div></div>
-            </div>
-            <div class="segmented-bar">
-              <div class="seg" style="width:${pNew}%;background:var(--blue);"></div>
-              <div class="seg" style="width:${pLearn}%;background:var(--primary);"></div>
-              <div class="seg" style="width:${pRelearn}%;background:var(--red);"></div>
-              <div class="seg" style="width:${pMast}%;background:var(--green);"></div>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);margin-bottom:12px;font-family:var(--mono);">
-              <span>🔵 New: <b>${ov.newCount}</b></span>
-              <span>🟢 Learning: <b>${ov.learningCount}</b></span>
-              <span>🔴 Relearning: <b>${ov.relearningCount}</b></span>
-              <span>🟩 Mastered: <b>${ov.masteredCount}</b></span>
-            </div>
-            <div class="row-2">
-              <div>
-                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;"><span>Daily Goal (Today)</span><span style="font-family:var(--mono);">${ov.todayReviews}/${settings.dailyReviewGoal} (${ov.dailyReviewPct}%)</span></div>
-                <div class="bar-track"><div class="bar-fill" style="width:${ov.dailyReviewPct}%;background:var(--green);"></div></div>
-              </div>
-              <div>
-                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;"><span>Weekly Goal (7d)</span><span style="font-family:var(--mono);">${ov.weekReviews}/${settings.dailyReviewGoal * 7} (${ov.weeklyReviewPct}%)</span></div>
-                <div class="bar-track"><div class="bar-fill" style="width:${ov.weeklyReviewPct}%;background:var(--blue);"></div></div>
-              </div>
-            </div>
-            <div class="divider"></div>
-            ${levelBars}
-          </div>
-
-          <!-- 2. MEMORY & RETENTION -->
+      } catch (err) {
+        container.innerHTML = `
           <div class="card">
-            <div class="washi-tape blue"></div>
-            <div class="stat-title-row">
-              <h3>2. Memory & Retention</h3>
-              <span class="badge pos">${mem.totalReviews} REVIEWS</span>
-            </div>
-            <div class="stats-kpi-grid">
-              <div class="stat-card"><div class="stat-val" style="color:var(--green);">${fmtPct(mem.recallSuccessRate)}</div><div class="stat-label">Measured Recall Success</div><div class="stat-sub">${mem.okCount}/${mem.totalReviews} in period</div></div>
-              <div class="stat-card"><div class="stat-val" style="color:var(--blue);">${fmtPct(mem.fsrsPredicted)}</div><div class="stat-label">FSRS Predicted Retention</div><div class="stat-sub">Model (${mem.reviewedCardsCount} cards)</div></div>
-              <div class="stat-card"><div class="stat-val" style="color:var(--red);">${fmtPct(mem.forgettingRate)}</div><div class="stat-label">Forgetting Rate</div><div class="stat-sub">Relearn: ${fmtPct(mem.relearningRate)}</div></div>
-              <div class="stat-card"><div class="stat-val">${mem.matureCount}</div><div class="stat-label">Mature Vocabulary</div><div class="stat-sub">Stability ≥ 21d / Box 8+</div></div>
-            </div>
-            <div class="section-label">Measured Review Accuracy (${escapeHtml(win.label)})</div>
-            ${buildLineChartSVG(mem.accuracySeries, 'pct', 'date', '#1d7a4f', 100)}
-          </div>
-
-          <!-- 3. LEARNING ACTIVITY & ANY-DATE INSPECTOR -->
-          <div class="card">
-            <div class="washi-tape red"></div>
-            <div class="stat-title-row">
-              <h3>3. Learning Activity</h3>
-              <span class="badge">${act.goalCompletionPct}% TODAY GOAL</span>
-            </div>
-            <div class="stats-kpi-grid">
-              <div class="stat-card"><div class="stat-val">${fmtMin(act.periodMinutes)}</div><div class="stat-label">Period Study Time</div><div class="stat-sub">${act.activeDays} active day(s)</div></div>
-              <div class="stat-card"><div class="stat-val">${act.periodReviews}</div><div class="stat-label">Period Reviews</div><div class="stat-sub">Today: ${act.dailyReviews} (${fmtMin(act.dailyMinutes)})</div></div>
-              <div class="stat-card"><div class="stat-val">${fmtMin(act.weeklyMinutes)}</div><div class="stat-label">Last 7d Time</div><div class="stat-sub">30d: ${fmtMin(act.monthlyMinutes)}</div></div>
-              <div class="stat-card"><div class="stat-val">${act.totalAllReviews}</div><div class="stat-label">Lifetime Reviews</div><div class="stat-sub">Goal today: ${act.goalCompletionPct}%</div></div>
-            </div>
-
-            <div class="section-label">${escapeHtml(activityVisualTitle)}</div>
-            ${activityVisualHtml}
-
-            <div class="divider"></div>
-            <div class="stat-title-row">
-              <h3 style="font-size:14px;">🔍 Daily Date Inspector</h3>
-              <button class="icon-btn" style="padding:4px 9px;" onclick="selectInspectDate('${todayKey()}')">Today</button>
-            </div>
-            <div class="date-inspector-bar">
-              <button class="icon-btn" onclick="shiftInspectDate(-1)">◀</button>
-              <input type="date" class="input" style="flex:1;padding:7px 10px;font-family:var(--mono);font-size:13px;font-weight:700;" value="${escapeHtml(daily.dateKey)}" onchange="selectInspectDate(this.value)" />
-              <button class="icon-btn" onclick="shiftInspectDate(1)">▶</button>
-            </div>
-            <div class="stats-kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:8px;">
-              <div class="stat-card" style="padding:8px;"><div class="stat-val" style="font-size:17px;">${daily.totalReviews}</div><div class="stat-label">Reviews</div></div>
-              <div class="stat-card" style="padding:8px;"><div class="stat-val" style="font-size:17px;">${fmtMin(daily.totalMs / 60000)}</div><div class="stat-label">Study Time</div></div>
-              <div class="stat-card" style="padding:8px;"><div class="stat-val" style="font-size:17px;color:var(--green);">${fmtPct(daily.accuracy)}</div><div class="stat-label">Accuracy</div></div>
-            </div>
-            ${modeBadgesHtml ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">${modeBadgesHtml}</div>` : ''}
-            ${daily.dayMocks.length ? `<div style="margin-bottom:8px;">${daily.dayMocks.map(m => `<span class="badge amber">📝 Mock ${escapeHtml(m.level)}: ${m.totalScore}/180</span>`).join(' ')}</div>` : ''}
-            ${dailyWordsHtml}
-          </div>
-
-          <!-- 4. WEAKNESS ANALYSIS -->
-          <div class="card">
-            <div class="stat-title-row">
-              <h3>4. Weakness Analysis (${escapeHtml(win.label)})</h3>
-              <button class="play-mini" onclick="practiceWeakWords()">▶ Practice Weak</button>
-            </div>
-            <div class="section-label">Frequently Forgotten Words</div>
-            ${renderWeakList(wk.frequentlyForgotten, 'No forgotten words in this period.', x => `${x.lapses} lapses`)}
-            <div class="section-label">Incorrect Readings (漢字読み)</div>
-            ${renderWeakList(wk.incorrectReadings, 'No reading mistakes in this period.', x => `${x.readingFails} miss`)}
-            <div class="section-label">Confused Synonyms / Choices</div>
-            ${wk.confusedSynonyms.length === 0
-              ? `<div class="small-note" style="padding:6px 0;">No confused word pairs in this period.</div>`
-              : wk.confusedSynonyms.map(x => `<div class="weak-row" onclick="openCardModal('${x.card.id}')" style="cursor:pointer;"><div><b>${escapeHtml(x.card.word)}</b> → confused with <span style="color:var(--red);font-weight:700;">${escapeHtml(x.topConfusedWord)}</span></div><span class="badge amber">${x.topConfusedCount}x</span></div>`).join('')}
-            <div class="section-label">Incorrect Usage (Context / Typing)</div>
-            ${renderWeakList(wk.incorrectUsage, 'No usage mistakes in this period.', x => `${x.usageFails} miss`)}
-            <div class="section-label">Listening Mistakes (🎧)</div>
-            ${renderWeakList(wk.listeningMistakes, 'No listening mistakes in this period.', x => `${x.listeningFails} miss`)}
-            <div class="section-label">Words Needing Additional Practice</div>
-            ${renderWeakList(wk.practicePriority.slice(0, 5), 'Great job! No priority weak words right now.', x => `Priority ${x.score}`)}
-          </div>
-
-          <!-- 5. LONG-TERM PROGRESS -->
-          <div class="card">
-            <div class="stat-title-row">
-              <h3>5. Long-term Progress</h3>
-              <div class="seg-tabs">
-                <button class="seg-tab ${longTermRange==='3M'?'active':''}" onclick="setLongTermRange('3M')">3M</button>
-                <button class="seg-tab ${longTermRange==='6M'?'active':''}" onclick="setLongTermRange('6M')">6M</button>
-                <button class="seg-tab ${longTermRange==='1Y'?'active':''}" onclick="setLongTermRange('1Y')">1Y</button>
-              </div>
-            </div>
-            <div class="stats-kpi-grid">
-              <div class="stat-card"><div class="stat-val">${lt.totalReviews}</div><div class="stat-label">${longTermRange} Total Reviews</div><div class="stat-sub">${lt.totalHours.toFixed(1)} hrs studied</div></div>
-              <div class="stat-card"><div class="stat-val" style="color:${lt.retentionDelta === null ? 'var(--text)' : (lt.retentionDelta >= 0 ? 'var(--green)' : 'var(--red)')};">${lt.retentionDelta === null ? '—' : `${lt.retentionDelta >= 0 ? '+' : ''}${lt.retentionDelta.toFixed(1)}%`}</div><div class="stat-label">Retention Improvement</div><div class="stat-sub">${lt.retentionDelta === null ? 'Need 10+ reviews in range' : `Avg accuracy: ${fmtPct(lt.avgAccuracy)}`}</div></div>
-            </div>
-            <div class="section-label">${longTermRange} Accuracy Trend (Rolling)</div>
-            ${buildLineChartSVG(lt.series, 'accuracy', 'key', '#245b94', 100)}
-            <div class="divider"></div>
-            <div class="stat-title-row">
-              <h3 style="font-size:14px;">Mock JLPT History (${escapeHtml(win.label)})</h3>
-              <div style="display:flex;gap:6px;"><button class="icon-btn" onclick="openInAppMock()">📝 Quick Mock</button><button class="icon-btn" onclick="openMockModal()">+ Log Score</button></div>
-            </div>
-            ${sortedMocks.length === 0
-              ? `<div class="small-note" style="padding:10px 0;">No mock JLPT scores in ${escapeHtml(win.label)} yet. Tap <b>Quick Mock</b> or <b>+ Log Score</b>.</div>`
-              : `${buildLineChartSVG(mockChartPts, 'pct', 'date', '#245b94', 100)}
-                 <div style="margin-top:8px;">
-                   ${[...sortedMocks].reverse().slice(0, 5).map(m => `
-                     <div class="weak-row">
-                       <div><b>${escapeHtml(m.level)}</b> · ${escapeHtml(m.date)}<div class="small-note">${escapeHtml(m.note || '')}</div></div>
-                       <div style="display:flex;align-items:center;gap:6px;"><span class="badge">${m.vocabScore !== '' && m.vocabScore !== null ? `Vocab ${m.vocabScore}/60 · ` : ''}${m.totalScore}/180</span><button class="icon-btn" style="padding:4px 7px;" onclick="deleteMockScore('${m.id}')">✕</button></div>
-                     </div>`).join('')}
-                 </div>`}
-          </div>
-        </div>`;
+            <h3 style="margin:0 0 8px;color:var(--red);">Passport Stats Error</h3>
+            <p class="small-note">${escapeHtml(err && err.message ? err.message : String(err))}</p>
+            <button class="btn btn-primary" onclick="repairCorruptStatsLogs()">Repair Stats Records</button>
+          </div>`;
+      }
     }
 
     // ---------- MOCK JLPT ----------
-    function openMockModal() { document.getElementById('mockModal').classList.remove('hidden'); document.getElementById('mDate').value = statsInspectDate || todayKey(); document.getElementById('mLevel').value = 'N3'; document.getElementById('mVocabScore').value = ''; document.getElementById('mTotalScore').value = ''; document.getElementById('mNote').value = ''; }
+    function openMockModal() {
+      document.getElementById('mockModal').classList.remove('hidden');
+      document.getElementById('mDate').value = statsInspectDate || todayKey();
+      document.getElementById('mLevel').value = 'N3';
+      document.getElementById('mVocabScore').value = '';
+      document.getElementById('mTotalScore').value = '';
+      document.getElementById('mNote').value = '';
+    }
     function closeMockModal() { document.getElementById('mockModal').classList.add('hidden'); }
     function saveMockScore() {
-      const date = document.getElementById('mDate').value || todayKey(), level = document.getElementById('mLevel').value.trim().toUpperCase() || 'N3';
+      const date = document.getElementById('mDate').value || todayKey();
+      const level = document.getElementById('mLevel').value.trim().toUpperCase() || 'N3';
       const vocabRaw = document.getElementById('mVocabScore').value, totalRaw = document.getElementById('mTotalScore').value;
       if (totalRaw === '' && vocabRaw === '') return showToast('Enter a score');
       const vocabScore = vocabRaw !== '' ? Math.min(60, Math.max(0, parseInt(vocabRaw, 10) || 0)) : null;
@@ -2322,13 +2651,16 @@
         ? { type: 'context', card: c, prompt: formatExample(c.example, c.word, true), choices: getDistractors(c, 'word'), answer: c.word }
         : { type: 'reading', card: c, prompt: `<div style="font-size:28px;font-weight:800;text-align:center;">${escapeHtml(c.word)}</div>`, choices: generateReadingDistractors(c), answer: c.reading });
       inAppMockState = { questions, idx: 0, correct: 0 };
-      document.getElementById('inAppMockModal').classList.remove('hidden'); renderInAppMock();
+      document.getElementById('inAppMockModal').classList.remove('hidden');
+      renderInAppMock();
     }
     function closeInAppMock() { document.getElementById('inAppMockModal').classList.add('hidden'); }
     function renderInAppMock() {
       const body = document.getElementById('inAppMockBody');
       if (inAppMockState.idx >= inAppMockState.questions.length) {
-        const totalQ = inAppMockState.questions.length, vocabScore = Math.round((inAppMockState.correct / totalQ) * 60), estTotal = Math.round((inAppMockState.correct / totalQ) * 180);
+        const totalQ = inAppMockState.questions.length;
+        const vocabScore = Math.round((inAppMockState.correct / totalQ) * 60);
+        const estTotal = Math.round((inAppMockState.correct / totalQ) * 180);
         mockScores.push({ id: 'mk_' + Date.now(), date: todayKey(), level: 'In-App', vocabScore, totalScore: estTotal, note: `Quick Vocab Mock (${inAppMockState.correct}/${totalQ})` });
         saveStore(); renderStats();
         body.innerHTML = `<div class="modal-header"><h3 style="margin:0;">Mock Test Complete!</h3><button class="icon-btn" onclick="closeInAppMock()">✕ Close</button></div><div style="text-align:center;padding:16px 0;"><div style="font-size:40px;font-weight:800;color:var(--green);">${vocabScore} / 60</div><div class="small-note" style="margin-top:6px;">${inAppMockState.correct} of ${totalQ} correct · Saved to Mock JLPT History</div></div><button class="btn btn-primary" onclick="closeInAppMock()">View in Passport Stats</button>`;
@@ -2350,15 +2682,24 @@
       document.getElementById('cardModal').classList.remove('hidden');
       if (id) {
         const c = cards.find(x => x.id === id); if (!c) return;
-        populateCardFileSelect(c.fileId); document.getElementById('modalTitle').textContent = 'Edit Card'; document.getElementById('editCardId').value = c.id;
-        document.getElementById('fWord').value = c.word; document.getElementById('fReading').value = c.reading; document.getElementById('fJlpt').value = c.jlpt;
-        document.getElementById('fMeaning').value = c.meaning; document.getElementById('fPos').value = c.pos; document.getElementById('fCollocations').value = c.collocations.join(' | ');
-        document.getElementById('fExample').value = c.example; document.getElementById('fExampleMeaning').value = c.exampleMeaning; document.getElementById('fNuance').value = c.nuance;
+        populateCardFileSelect(c.fileId);
+        document.getElementById('modalTitle').textContent = 'Edit Card';
+        document.getElementById('editCardId').value = c.id;
+        document.getElementById('fWord').value = c.word;
+        document.getElementById('fReading').value = c.reading;
+        document.getElementById('fJlpt').value = c.jlpt;
+        document.getElementById('fMeaning').value = c.meaning;
+        document.getElementById('fPos').value = c.pos;
+        document.getElementById('fCollocations').value = c.collocations.join(' | ');
+        document.getElementById('fExample').value = c.example;
+        document.getElementById('fExampleMeaning').value = c.exampleMeaning;
+        document.getElementById('fNuance').value = c.nuance;
         document.getElementById('deleteCardBtn').classList.remove('hidden');
       } else {
         const defaultFileFilter = document.getElementById('deckFileFilter').value;
         populateCardFileSelect(defaultFileFilter !== 'ALL' ? defaultFileFilter : null);
-        document.getElementById('modalTitle').textContent = 'Add New Card'; document.getElementById('editCardId').value = '';
+        document.getElementById('modalTitle').textContent = 'Add New Card';
+        document.getElementById('editCardId').value = '';
         ['fWord','fReading','fJlpt','fMeaning','fPos','fCollocations','fExample','fExampleMeaning','fNuance'].forEach(fid => document.getElementById(fid).value = '');
         document.getElementById('deleteCardBtn').classList.add('hidden');
       }
@@ -2370,28 +2711,58 @@
       const id = document.getElementById('editCardId').value, fileId = document.getElementById('fFileId').value || files[0]?.id;
       const collocs = document.getElementById('fCollocations').value.split('|').map(s => s.trim()).filter(Boolean);
       const jlptRaw = document.getElementById('fJlpt').value.trim(), jlpt = /^n[1-5]$/i.test(jlptRaw) ? jlptRaw.toUpperCase() : jlptRaw;
-      const data = { fileId, word, reading: reading || word, meaning, jlpt, pos: document.getElementById('fPos').value.trim(), collocations: collocs, example: document.getElementById('fExample').value.trim(), exampleMeaning: document.getElementById('fExampleMeaning').value.trim(), nuance: document.getElementById('fNuance').value.trim() };
+      const data = {
+        fileId, word, reading: reading || word, meaning, jlpt,
+        pos: document.getElementById('fPos').value.trim(), collocations: collocs,
+        example: document.getElementById('fExample').value.trim(),
+        exampleMeaning: document.getElementById('fExampleMeaning').value.trim(),
+        nuance: document.getElementById('fNuance').value.trim()
+      };
       if (id) { const idx = cards.findIndex(c => c.id === id); if (idx !== -1) cards[idx] = { ...cards[idx], ...data }; showToast('Card updated'); }
-      else { cards.unshift(hydrateCard(data, fileId)); showToast('Card added!'); }
-      saveStore(); closeCardModal(); buildQueue(); renderDecks(); renderStudy(); renderDashboard(); if (currentTab === 'stats') renderStats();
+      else { cards.unshift(hydrateCard(data, fileId)); showToast('Card added!'); } 
+      saveStore();
+      closeCardModal();
+      buildQueue();
+      renderDecks();
+      renderStudy();
+      renderDashboard();
+      if (currentTab === 'stats') renderStats();
     }
+
     function deleteCurrentEditCard() {
-      const id = document.getElementById('editCardId').value; if (!id || !confirm('Delete this card?')) return;
-      cards = cards.filter(c => c.id !== id); saveStore(); closeCardModal(); buildQueue(); renderDecks(); renderStudy(); renderDashboard(); if (currentTab === 'stats') renderStats(); showToast('Card deleted');
+      const id = document.getElementById('editCardId').value;
+      if (!id || !confirm('Delete this card?')) return;
+      cards = cards.filter(c => c.id !== id);
+      saveStore();
+      closeCardModal();
+      buildQueue();
+      renderDecks();
+      renderStudy();
+      renderDashboard();
+      if (currentTab === 'stats') renderStats();
+      showToast('Card deleted');
     }
 
     async function aiAutoFillCard() {
-      const word = document.getElementById('fWord').value.trim(); if (!word) return showToast('Type a Japanese word first');
+      const word = document.getElementById('fWord').value.trim();
+      if (!word) return showToast('Type a Japanese word first');
       if (!settings.geminiKey) return showToast('Add a free Gemini API Key in Settings first');
-      const btn = document.getElementById('aiFillBtn'); btn.textContent = '⏳...'; btn.disabled = true;
+      const btn = document.getElementById('aiFillBtn');
+      btn.textContent = '⏳...';
+      btn.disabled = true;
       try {
         const prompt = `Return ONLY valid JSON for the Japanese JLPT vocabulary word "${word}" with these exact keys:\n{\n  "reading": "hiragana reading",\n  "jlpt": "N5|N4|N3|N2|N1",\n  "meaning": "concise Burmese meaning / concise English meaning",\n  "pos": "Japanese grammar category e.g. 他動詞 (Group 1) or な-adj",\n  "collocations": ["natural pairing 1", "natural pairing 2"],\n  "example": "natural JLPT-style Japanese sentence with the word wrapped in **...** e.g. テストに**申し込む**。",\n  "exampleMeaning": "English translation / Burmese translation",\n  "nuance": "clear 1-2 sentence explanation of when/how to use it accurately and particles or difference from similar words"\n}`;
         const model = settings.geminiModel || 'gemini-3.5-flash-lite';
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(settings.geminiKey)}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: 'application/json' }
+          })
         });
-        const json = await res.json(); if (!res.ok) throw new Error(json.error?.message || 'API error');
+        const json = await res.json();
+        if (!res.ok) throw new Error(json.error?.message || 'API error');
         const data = JSON.parse(json.candidates?.[0]?.content?.parts?.[0]?.text || '{}');
         if (data.reading) document.getElementById('fReading').value = data.reading;
         if (data.jlpt) document.getElementById('fJlpt').value = data.jlpt;
@@ -2402,89 +2773,205 @@
         if (data.exampleMeaning) document.getElementById('fExampleMeaning').value = data.exampleMeaning;
         if (data.nuance) document.getElementById('fNuance').value = data.nuance;
         showToast('Auto-filled by Gemini!');
-      } catch (err) { showToast('AI error: ' + err.message); } finally { btn.textContent = '✨ AI Fill'; btn.disabled = false; }
+      } catch (err) {
+        showToast('AI error: ' + err.message);
+      } finally {
+        btn.textContent = '✨ AI Fill';
+        btn.disabled = false;
+      }
     }
 
-    // ---------- IMPORT / BACKUP ----------
+    // ---------- IMPORT / BACKUP / CROSS-DEVICE SYNC ----------
     function renderImportTargets() {
-      const fSel = document.getElementById('importFolderSelect'), prevF = fSel.value, opts = TreeHelper.getFlatFolderOptions();
-      fSel.innerHTML = `<option value="">(Root / Unfiled)</option>` + opts.map(o => `<option value="${o.id}">${'— '.repeat(o.depth)}📁 ${escapeHtml(o.name)}</option>`).join('') + `<option value="__NEW__">+ Create New Folder</option>`;
-      if (prevF && (prevF === '__NEW__' || folders.some(f => f.id === prevF))) fSel.value = prevF; else if (folders[0]) fSel.value = folders[0].id;
+      const fSel = document.getElementById('importFolderSelect');
+      const prevF = fSel.value;
+      const opts = TreeHelper.getFlatFolderOptions();
+      fSel.innerHTML = `<option value="">(Root / Unfiled)</option>` +
+        opts.map(o => `<option value="${o.id}">${'— '.repeat(o.depth)}📁 ${escapeHtml(o.name)}</option>`).join('') +
+        `<option value="__NEW__">+ Create New Folder</option>`;
+      if (prevF && (prevF === '__NEW__' || folders.some(f => f.id === prevF))) fSel.value = prevF;
+      else if (folders[0]) fSel.value = folders[0].id;
       onImportFolderChange();
     }
+
     function onImportFolderChange() {
       const folderVal = document.getElementById('importFolderSelect').value;
       document.getElementById('importNewFolderWrap').classList.toggle('hidden', folderVal !== '__NEW__');
-      const fileSel = document.getElementById('importFileSelect'), matchingFiles = folderVal === '__NEW__' ? [] : files.filter(f => (f.folderId || '') === folderVal);
-      fileSel.innerHTML = matchingFiles.map(f => `<option value="${f.id}">📄 ${escapeHtml(f.name)}</option>`).join('') + `<option value="__NEW__">+ Create New File</option>`;
+      const fileSel = document.getElementById('importFileSelect');
+      const matchingFiles = folderVal === '__NEW__' ? [] : files.filter(f => (f.folderId || '') === folderVal);
+      fileSel.innerHTML = matchingFiles.map(f => `<option value="${f.id}">📄 ${escapeHtml(f.name)}</option>`).join('') +
+        `<option value="__NEW__">+ Create New File</option>`;
       onImportFileSelectChange();
     }
-    function onImportFileSelectChange() { document.getElementById('importNewFileWrap').classList.toggle('hidden', document.getElementById('importFileSelect').value !== '__NEW__'); }
+
+    function onImportFileSelectChange() {
+      document.getElementById('importNewFileWrap').classList.toggle('hidden', document.getElementById('importFileSelect').value !== '__NEW__');
+    }
+
     function resolveImportDestination() {
       let folderId = document.getElementById('importFolderSelect').value;
       if (folderId === '__NEW__') {
-        const newFld = hydrateFolder({ id: 'fld_' + Date.now(), name: document.getElementById('importNewFolderName').value.trim() || 'New Folder', parentId: '', collapsed: false, order: folders.length });
-        folders.push(newFld); folderId = newFld.id; document.getElementById('importNewFolderName').value = '';
+        const newFld = hydrateFolder({
+          id: 'fld_' + Date.now(),
+          name: document.getElementById('importNewFolderName').value.trim() || 'New Folder',
+          parentId: '', collapsed: false, order: folders.length
+        });
+        folders.push(newFld);
+        folderId = newFld.id;
+        document.getElementById('importNewFolderName').value = '';
       }
       let fileId = document.getElementById('importFileSelect').value;
       if (fileId === '__NEW__' || !fileId) {
-        const newFil = { id: 'fil_' + Date.now(), name: document.getElementById('importNewFileName').value.trim() || 'Imported Deck', folderId, order: files.length };
-        files.push(newFil); fileId = newFil.id; document.getElementById('importNewFileName').value = '';
+        const newFil = {
+          id: 'fil_' + Date.now(),
+          name: document.getElementById('importNewFileName').value.trim() || 'Imported Deck',
+          folderId, order: files.length
+        };
+        files.push(newFil);
+        fileId = newFil.id;
+        document.getElementById('importNewFileName').value = '';
       }
       return fileId;
     }
-    function buildExportPayload() { return { version: 3, exportedAt: new Date().toISOString(), folders, files, cards, reviewLogs, mockScores, settings }; }
+
+    function buildExportPayload() {
+      return { version: 3, exportedAt: new Date().toISOString(), folders, files, cards, reviewLogs, mockScores, settings };
+    }
+
     function restorePayloadObject(parsed) {
-      if (Array.isArray(parsed)) { const targetFileId = resolveImportDestination(), added = parsed.map(c => hydrateCard(c, targetFileId)); cards = [...added, ...cards]; return `Imported ${added.length} cards`; }
+      if (Array.isArray(parsed)) {
+        const targetFileId = resolveImportDestination();
+        const added = parsed.map(c => hydrateCard(c, targetFileId));
+        cards = [...added, ...cards];
+        return `Imported ${added.length} cards`;
+      }
       if (!parsed || !Array.isArray(parsed.cards)) throw new Error('Invalid backup format');
       folders = Array.isArray(parsed.folders) ? parsed.folders.map(hydrateFolder) : folders;
       files = Array.isArray(parsed.files) ? parsed.files : files;
       cards = parsed.cards.map(c => hydrateCard(c));
       reviewLogs = Array.isArray(parsed.reviewLogs) ? parsed.reviewLogs : [];
       mockScores = Array.isArray(parsed.mockScores) ? parsed.mockScores : [];
-      if (parsed.settings && typeof parsed.settings === 'object') { settings = { ...settings, ...parsed.settings }; saveSettings(); applyTheme(); renderIntervalsUI(); renderGoalInputs(); }
+      if (parsed.settings && typeof parsed.settings === 'object') {
+        settings = { ...settings, ...parsed.settings };
+        saveSettings(); applyTheme(); renderIntervalsUI(); renderGoalInputs();
+      }
       return `Restored ${cards.length} cards, ${reviewLogs.length} review logs & ${mockScores.length} mock scores`;
     }
+
     function exportJSON() {
-      const blob = new Blob([JSON.stringify(buildExportPayload(), null, 2)], { type: 'application/json' }), url = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = url; a.download = `nihongo-passport-backup-${todayKey()}.json`; a.click(); URL.revokeObjectURL(url); showToast('Full backup + stats exported');
+      const blob = new Blob([JSON.stringify(buildExportPayload(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nihongo-passport-backup-${todayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Full backup + stats exported');
     }
+
     function importJSON(e) {
       const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => { try { const msg = restorePayloadObject(JSON.parse(reader.result)); saveStore(); renderImportTargets(); renderDashboard(); buildQueue(); renderDecks(); renderStats(); showToast(msg); } catch (err) { showToast('Import failed: ' + err.message); } };
-      reader.readAsText(file); e.target.value = '';
+      reader.onload = () => {
+        try {
+          const msg = restorePayloadObject(JSON.parse(reader.result));
+          saveStore(); renderImportTargets(); renderDashboard(); buildQueue(); renderDecks(); renderStats();
+          showToast(msg);
+        } catch (err) {
+          showToast('Import failed: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
     }
-    async function copySyncBundle() { const txt = JSON.stringify(buildExportPayload()); try { await navigator.clipboard.writeText(txt); showToast('Sync data copied! Paste on your iPad/iPhone.'); } catch { prompt('Copy this sync data:', txt); } }
+
+    async function copySyncBundle() {
+      const txt = JSON.stringify(buildExportPayload());
+      try { await navigator.clipboard.writeText(txt); showToast('Sync data copied! Paste on your iPad/iPhone.'); }
+      catch { prompt('Copy this sync data:', txt); }
+    }
+
     function openPasteSyncModal() { document.getElementById('syncPasteArea').value = ''; document.getElementById('pasteSyncModal').classList.remove('hidden'); }
     function closePasteSyncModal() { document.getElementById('pasteSyncModal').classList.add('hidden'); }
+
     function applyPastedSync() {
-      const txt = document.getElementById('syncPasteArea').value.trim(); if (!txt) return showToast('Paste sync data first');
-      try { const msg = restorePayloadObject(JSON.parse(txt)); saveStore(); closePasteSyncModal(); renderImportTargets(); renderDashboard(); buildQueue(); renderDecks(); renderStats(); showToast(msg); } catch (err) { showToast('Invalid sync data: ' + err.message); }
+      const txt = document.getElementById('syncPasteArea').value.trim();
+      if (!txt) return showToast('Paste sync data first');
+      try {
+        const msg = restorePayloadObject(JSON.parse(txt));
+        saveStore(); closePasteSyncModal(); renderImportTargets(); renderDashboard(); buildQueue(); renderDecks(); renderStats();
+        showToast(msg);
+      } catch (err) {
+        showToast('Invalid sync data: ' + err.message);
+      }
     }
+
     function parseCSVRows(text) {
       const rows = []; let row = [], cell = '', inQuotes = false;
       for (let i = 0; i < text.length; i++) {
         const ch = text[i], next = text[i + 1];
-        if (inQuotes) { if (ch === '"' && next === '"') { cell += '"'; i++; } else if (ch === '"') inQuotes = false; else cell += ch; }
-        else { if (ch === '"') inQuotes = true; else if (ch === ',') { row.push(cell.trim()); cell = ''; } else if (ch === '\n' || ch === '\r') { if (ch === '\r' && next === '\n') i++; row.push(cell.trim()); if (row.some(x => x !== '')) rows.push(row); row = []; cell = ''; } else cell += ch; }
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { cell += '"'; i++; }
+          else if (ch === '"') inQuotes = false;
+          else cell += ch;
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ',') { row.push(cell.trim()); cell = ''; }
+          else if (ch === '\n' || ch === '\r') {
+            if (ch === '\r' && next === '\n') i++;
+            row.push(cell.trim());
+            if (row.some(x => x !== '')) rows.push(row);
+            row = []; cell = '';
+          } else cell += ch;
+        }
       }
-      if (cell.length || row.length) { row.push(cell.trim()); if (row.some(x => x !== '')) rows.push(row); }
+      if (cell.length || row.length) {
+        row.push(cell.trim());
+        if (row.some(x => x !== '')) rows.push(row);
+      }
       return rows;
     }
+
     function processCSVString(csvText) {
-      const rows = parseCSVRows(csvText), validRows = rows.filter((r, idx) => !(idx === 0 && r[0].toLowerCase() === 'word') && r[0] && r[2]);
+      const rows = parseCSVRows(csvText);
+      const validRows = rows.filter((r, idx) => !(idx === 0 && r[0].toLowerCase() === 'word') && r[0] && r[2]);
       if (validRows.length === 0) return showToast('No valid CSV rows found');
       const targetFileId = resolveImportDestination();
-      validRows.forEach(r => cards.unshift(hydrateCard({ word: r[0], reading: r[1] || r[0], meaning: r[2], jlpt: r[3] || '', pos: r[4] || '', collocations: r[5] ? r[5].split('|').map(x => x.trim()).filter(Boolean) : [], example: r[6] || '', exampleMeaning: r[7] || '', nuance: r[8] || '' }, targetFileId)));
-      saveStore(); renderImportTargets(); renderDashboard(); buildQueue(); renderDecks(); showToast(`Imported ${validRows.length} cards!`);
+      validRows.forEach(r => {
+        cards.unshift(hydrateCard({
+          word: r[0], reading: r[1] || r[0], meaning: r[2], jlpt: r[3] || '', pos: r[4] || '',
+          collocations: r[5] ? r[5].split('|').map(x => x.trim()).filter(Boolean) : [],
+          example: r[6] || '', exampleMeaning: r[7] || '', nuance: r[8] || ''
+        }, targetFileId));
+      });
+      saveStore(); renderImportTargets(); renderDashboard(); buildQueue(); renderDecks();
+      showToast(`Imported ${validRows.length} cards!`);
     }
-    function importCSVText() { const txt = document.getElementById('csvPasteArea').value.trim(); if (!txt) return showToast('Paste CSV lines first'); processCSVString(txt); document.getElementById('csvPasteArea').value = ''; }
-    function importCSVFile(e) { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => processCSVString(reader.result); reader.readAsText(file); e.target.value = ''; }
+
+    function importCSVText() {
+      const txt = document.getElementById('csvPasteArea').value.trim();
+      if (!txt) return showToast('Paste CSV lines first');
+      processCSVString(txt);
+      document.getElementById('csvPasteArea').value = '';
+    }
+
+    function importCSVFile(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => processCSVString(reader.result);
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
     function resetStarterDeck() {
       if (!confirm('Replace all folders, files, cards, and review logs with starter data?')) return;
-      folders = STARTER_FOLDERS.map(hydrateFolder); files = STARTER_FILES.map(f => ({ ...f })); cards = STARTER_CARDS.map(c => hydrateCard(c)); reviewLogs = []; mockScores = [];
-      saveStore(); renderImportTargets(); renderDashboard(); buildQueue(); renderDecks(); renderStudy(); renderStats(); showToast('Starter data restored');
+      folders = STARTER_FOLDERS.map(hydrateFolder);
+      files = STARTER_FILES.map(f => ({ ...f }));
+      cards = STARTER_CARDS.map(c => hydrateCard(c));
+      reviewLogs = [];
+      mockScores = [];
+      saveStore(); renderImportTargets(); renderDashboard(); buildQueue(); renderDecks(); renderStudy(); renderStats();
+      showToast('Starter data restored');
     }
 
     // ---------- SELF-TESTS ----------
@@ -2506,7 +2993,6 @@
       ];
       assert('Streak counts 3 consecutive days', StatsEngine.computeStreak(syntheticLogs, baseNow) === 3);
 
-      // 7-Day, Month, Year & Any-Date Inspector Tests
       const w7 = StatsEngine.getPeriodWindow('7D', { weekOffset: 0 }, baseNow);
       assert('7D window includes recent 3 logs and excludes day -10', StatsEngine.filterLogsByWindow(syntheticLogs, w7).length === 3);
       const wMonth = StatsEngine.getPeriodWindow('MONTH', { monthKey: '2026-12' }, baseNow);
@@ -2542,12 +3028,17 @@
     function speakJP(text) {
       if (!('speechSynthesis' in window) || !text) return;
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text); u.lang = 'ja-JP'; u.rate = 0.92;
-      const voices = window.speechSynthesis.getVoices(), jpVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ja-JP';
+      u.rate = 0.92;
+      const voices = window.speechSynthesis.getVoices();
+      const jpVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
       if (jpVoice) u.voice = jpVoice;
       window.speechSynthesis.speak(u);
     }
+
     function stripExample(str) { return (str || '').replace(/\*\*/g, ''); }
+
     function formatExample(raw, word, maskMode) {
       const escaped = escapeHtml(raw || '');
       if (maskMode) {
@@ -2560,9 +3051,22 @@
         return escaped;
       }
     }
-    function escapeHtml(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
-    function escapeAttr(str) { return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' '); }
-    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2400); }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
 
     init();
   </script>
