@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jlpt-srs-v11';
+const CACHE_NAME = 'jlpt-srs-v12';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (e) => {
