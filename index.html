@@ -265,6 +265,7 @@
             </div>
           </div>
           <div class="filter-row" id="studyFilters"></div>
+          <div id="sessionLimitBar" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;"></div>
           <div class="mode-scroll">
             <button class="mode-btn active" data-mode="flashcard" onclick="setStudyMode('flashcard')"><span>🗂️</span>Flashcard</button>
             <button class="mode-btn" data-mode="mm_jp" onclick="setStudyMode('mm_jp')"><span>🇲🇲→🇯🇵</span>Meaning→JP</button>
@@ -830,8 +831,14 @@
       else if (type === 'STACK') activeScope = { type: 'STACK', ids, label, key: '__CUSTOM__' };
       else if (type === 'CUSTOM_CARDS') activeScope = { type: 'CUSTOM_CARDS', ids, label, key: '__CUSTOM__' };
       else activeScope = { type: 'ALL', ids: [], label: 'All Decks', key: 'ALL' };
-      const scopedCards = getScopedCards(), dueInScope = scopedCards.filter(c => c.nextReview <= Date.now());
-      studyFilter = (type === 'CUSTOM_CARDS' || dueInScope.length === 0) ? 'ALL' : 'DUE';
+      const scopedCards = getScopedCards();
+      const dueRevCnt = filterCards(scopedCards, 'DUE_REVIEW').length;
+      const newCnt = filterCards(scopedCards, 'NEW').length;
+      if (type === 'CUSTOM_CARDS') studyFilter = 'ALL';
+      else if (dueRevCnt > 0 && newCnt > 0) studyFilter = 'DUE';
+      else if (dueRevCnt > 0) studyFilter = 'DUE_REVIEW';
+      else if (newCnt > 0) studyFilter = 'NEW';
+      else studyFilter = 'ALL';
       if (currentTab !== 'study') switchTab('study');
       else { renderPlayScopeSelect(); renderFilters(); buildQueue(); renderStudy(); }
     }
@@ -976,35 +983,81 @@
       }
     }
 
-    // ---------- PLAY / GAMES (STRICT SCOPING) ----------
+   // ---------- PLAY / GAMES (STRICT SCOPING & SESSION LIMIT) ----------
+    let sessionLimit = 0, totalMatchingInScope = 0;
+
     function shuffleArray(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+    function renderSessionLimitBar() {
+      const bar = document.getElementById('sessionLimitBar');
+      if (!bar) return;
+      const presets = [0, 5, 10, 15, 20, 30];
+      const isCustom = sessionLimit > 0 && !presets.includes(sessionLimit);
+      bar.innerHTML =
+        `<span class="small-note" style="font-family:var(--mono);font-weight:800;">CARDS:</span>` +
+        presets.map(n => `<button class="chip ${sessionLimit === n ? 'active' : ''}" style="padding:4px 9px;font-size:11px;" onclick="setSessionLimit(${n})">${n === 0 ? 'All' : n}</button>`).join('') +
+        `<input type="number" min="1" class="input" id="customLimitInput" placeholder="Custom" value="${isCustom ? sessionLimit : ''}" style="width:74px;padding:4px 7px;font-size:11px;font-family:var(--mono);font-weight:700;" onchange="setSessionLimit(this.value)" onkeydown="if(event.key==='Enter'){setSessionLimit(this.value);this.blur();}" />`;
+    }
+
+    function setSessionLimit(val) {
+      const n = parseInt(val, 10);
+      sessionLimit = (Number.isFinite(n) && n > 0) ? n : 0;
+      renderSessionLimitBar();
+      buildQueue();
+      renderStudy();
+    }
+
     function renderFilters() {
-      const sOpts = [['DUE', 'Due Today'], ['ALL', 'All Cards'], ['LEECH', 'Leech (Hard)'], ['N5', 'N5'], ['N4', 'N4'], ['N3', 'N3'], ['N2', 'N2'], ['N1', 'N1']];
+      const scoped = getScopedCards();
+      const cDueAll = filterCards(scoped, 'DUE').length;
+      const cDueRev = filterCards(scoped, 'DUE_REVIEW').length;
+      const cNew = filterCards(scoped, 'NEW').length;
+      const cLeech = filterCards(scoped, 'LEECH').length;
+      const sOpts = [
+        ['DUE', `Due+New (${cDueAll})`],
+        ['DUE_REVIEW', `Due Only (${cDueRev})`],
+        ['NEW', `New Only (${cNew})`],
+        ['ALL', `All (${scoped.length})`],
+        ['LEECH', `Leech (${cLeech})`],
+        ['N5', 'N5'], ['N4', 'N4'], ['N3', 'N3'], ['N2', 'N2'], ['N1', 'N1']
+      ];
       document.getElementById('studyFilters').innerHTML = sOpts.map(([v, l]) => `<button class="chip ${studyFilter === v ? 'active' : ''}" onclick="setStudyFilter('${v}')">${l}</button>`).join('');
-      const dOpts = [['ALL', 'All'], ['DUE', 'Due'], ['LEECH', 'Leech'], ['N5', 'N5'], ['N4', 'N4'], ['N3', 'N3'], ['N2', 'N2'], ['N1', 'N1']];
+      renderSessionLimitBar();
+
+      const dOpts = [['ALL', 'All'], ['DUE', 'Due'], ['NEW', 'New'], ['LEECH', 'Leech'], ['N5', 'N5'], ['N4', 'N4'], ['N3', 'N3'], ['N2', 'N2'], ['N1', 'N1']];
       document.getElementById('deckFilters').innerHTML = dOpts.map(([v, l]) => `<button class="chip ${deckFilter === v ? 'active' : ''}" onclick="setDeckFilter('${v}')">${l}</button>`).join('');
     }
+
     function setStudyFilter(val) { studyFilter = val; renderFilters(); buildQueue(); renderStudy(); }
     function setDeckFilter(val) { deckFilter = val; renderFilters(); renderDecks(); }
+
     function setStudyMode(mode) {
       studyMode = mode; document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
       isFlipped = false; tempShowFurigana = false; quizAnswered = false; currentQuizData = null; buildQueue(); renderStudy();
       if ((mode === 'listen_mm' || mode === 'listen_jp') && activeQueue[currentIndex]) speakJP(activeQueue[currentIndex].reading || activeQueue[currentIndex].word);
     }
+
     function reshuffleSession() { buildQueue(true); renderStudy(); if ((studyMode === 'listen_mm' || studyMode === 'listen_jp') && activeQueue[currentIndex]) speakJP(activeQueue[currentIndex].reading || activeQueue[currentIndex].word); showToast('Session shuffled randomly'); }
+
     function filterCards(list, filter) {
       const now = Date.now();
       if (filter === 'DUE') return list.filter(c => c.nextReview <= now);
+      if (filter === 'DUE_REVIEW') return list.filter(c => Boolean(c.lastReview) && c.nextReview <= now);
+      if (filter === 'NEW') return list.filter(c => (c.box || 0) === 0 && !c.lastReview);
       if (filter === 'LEECH') return list.filter(c => c.lapses >= 3);
       if (['N5','N4','N3','N2','N1'].includes(filter)) return list.filter(c => (c.jlpt || '').toUpperCase().includes(filter));
       return list;
     }
+
     function buildQueue(forceShuffle = false) {
       let pool = filterCards(getScopedCards(), studyFilter);
       if (studyMode === 'context') pool = pool.filter(c => c.example && c.example.trim().length > 0);
-      activeQueue = (studyMode !== 'flashcard' || forceShuffle) ? shuffleArray(pool) : [...pool].sort((a, b) => a.nextReview - b.nextReview);
+      pool = (studyMode !== 'flashcard' || forceShuffle) ? shuffleArray(pool) : [...pool].sort((a, b) => a.nextReview - b.nextReview);
+      totalMatchingInScope = pool.length;
+      activeQueue = (sessionLimit > 0) ? pool.slice(0, sessionLimit) : pool;
       currentIndex = 0; isFlipped = false; tempShowFurigana = false; quizAnswered = false; currentQuizData = null; questionStartTs = Date.now();
     }
+
     function rateCard(quality, meta = {}) {
       const card = activeQueue[currentIndex]; if (!card) return;
       const nowTs = Date.now(), elapsedMs = Math.max(500, Math.min(180000, nowTs - questionStartTs));
@@ -1015,13 +1068,22 @@
       saveStore();
       if (quality === 1) { activeQueue.splice(currentIndex, 1); activeQueue.splice(Math.min(activeQueue.length, currentIndex + 2), 0, cards[idx]); } else activeQueue.splice(currentIndex, 1);
       if (currentIndex >= activeQueue.length) currentIndex = 0;
-      isFlipped = false; tempShowFurigana = false; quizAnswered = false; currentQuizData = null; questionStartTs = Date.now(); renderStudy();
+      isFlipped = false; tempShowFurigana = false; quizAnswered = false; currentQuizData = null; questionStartTs = Date.now();
+      renderFilters(); renderStudy();
       if ((studyMode === 'listen_mm' || studyMode === 'listen_jp') && activeQueue[currentIndex]) speakJP(activeQueue[currentIndex].reading || activeQueue[currentIndex].word);
     }
+
     function renderStudy() {
       const container = document.getElementById('studyContainer'); questionStartTs = Date.now();
       if (activeQueue.length === 0) {
-        container.innerHTML = `<div class="empty-state"><div style="font-size:38px;margin-bottom:8px;">🛂✨</div><h3 style="margin:0 0 6px;">Page Complete!</h3><p class="small-note" style="margin:0 0 16px;">No cards matching this filter in <b>${escapeHtml(activeScope.label)}</b>.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button class="btn btn-secondary" style="width:auto;padding:11px 16px;" onclick="setStudyFilter('ALL')">Practice All Cards</button><button class="btn btn-primary" style="width:auto;padding:11px 16px;" onclick="switchTab('dashboard')">Choose Another Deck</button></div></div>`;
+        let morePool = filterCards(getScopedCards(), studyFilter);
+        if (studyMode === 'context') morePool = morePool.filter(c => c.example && c.example.trim().length > 0);
+        if (morePool.length > 0 && sessionLimit > 0) {
+          const nextCnt = Math.min(sessionLimit, morePool.length);
+          container.innerHTML = `<div class="empty-state"><div style="font-size:38px;margin-bottom:8px;">🎯✨</div><h3 style="margin:0 0 6px;">Batch Complete!</h3><p class="small-note" style="margin:0 0 16px;">${morePool.length} more matching card(s) left in <b>${escapeHtml(activeScope.label)}</b>.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button class="btn btn-primary" style="width:auto;padding:11px 18px;" onclick="buildQueue();renderStudy();">▶ Study Next ${nextCnt} Cards</button><button class="btn btn-secondary" style="width:auto;padding:11px 16px;" onclick="setSessionLimit(0)">Play All (${morePool.length})</button></div></div>`;
+        } else {
+          container.innerHTML = `<div class="empty-state"><div style="font-size:38px;margin-bottom:8px;">🛂✨</div><h3 style="margin:0 0 6px;">Page Complete!</h3><p class="small-note" style="margin:0 0 16px;">No cards matching this filter in <b>${escapeHtml(activeScope.label)}</b>.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button class="btn btn-secondary" style="width:auto;padding:11px 16px;" onclick="setStudyFilter('NEW')">Study New Cards</button><button class="btn btn-secondary" style="width:auto;padding:11px 16px;" onclick="setStudyFilter('ALL')">Practice All Cards</button><button class="btn btn-primary" style="width:auto;padding:11px 16px;" onclick="switchTab('dashboard')">Choose Another Deck</button></div></div>`;
+        }
         return;
       }
       const card = activeQueue[currentIndex];
@@ -1031,6 +1093,7 @@
       else if (studyMode === 'reading') renderReadingQuiz(container, card);
       else renderContextQuiz(container, card);
     }
+   
     function renderSrsButtonsHtml(card) {
       const p1 = previewBoxStep(card, 1), p2 = previewBoxStep(card, 2), p3 = previewBoxStep(card, 3), p4 = previewBoxStep(card, 4);
       return `<div class="srs-grid"><button class="srs-btn srs-again" onclick="rateCard(1)">Again<small>B${p1.box} · ${p1.label}</small></button><button class="srs-btn srs-hard" onclick="rateCard(2)">Hard<small>B${p2.box} · ${p2.label}</small></button><button class="srs-btn srs-good" onclick="rateCard(3)">Good<small>B${p3.box} · ${p3.label}</small></button><button class="srs-btn srs-easy" onclick="rateCard(4)">Easy<small>B${p4.box} · ${p4.label}</small></button></div>`;
