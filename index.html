@@ -227,8 +227,9 @@
         <div class="passport-crest">🛂</div>
         <div><div class="brand-title">NIHONGO PASSPORT</div><div class="brand-sub" id="brandEditionSub">JLPT · EDITION</div></div>
       </div>
-      <div class="header-right">
+     <div class="header-right">
         <div class="streak-pill" id="headerStats">🔥 0d · 0 due</div>
+        <button class="theme-mini hidden" id="headerSyncBtn" onclick="syncNow(true)" title="Cloud Sync">☁️</button>
         <button class="theme-mini" id="headerThemeBtn" onclick="toggleTheme()" title="Switch Theme">🌙</button>
       </div>
     </header>
@@ -358,6 +359,18 @@
             <button class="btn btn-secondary" onclick="openPasteSyncModal()">📥 Paste Sync</button>
           </div>
           <input type="file" id="importJsonInput" accept=".json" class="hidden" onchange="importJSON(event)" />
+        </div>
+        <div class="card">
+          <div class="washi-tape"></div>
+          <h3 style="margin:0 0 6px;">☁️ Auto Cloud Sync (iPhone ↔ iPad Free)</h3>
+          <p class="small-note" style="margin-top:0;">Uses a private Secret Gist on your GitHub account. Leave Sync ID blank on your 1st device, then copy the generated Sync ID to your 2nd device.</p>
+          <div class="field"><label>GitHub Token (gist scope)</label><input class="input" type="password" id="syncTokenInput" placeholder="ghp_..." /></div>
+          <div class="field"><label>Sync Gist ID (leave empty on 1st device)</label><input class="input" type="text" id="syncGistIdInput" placeholder="Auto-created on 1st device..." /></div>
+          <div id="syncStatusText" class="small-note" style="margin-bottom:10px;font-family:var(--mono);">Status: Not connected</div>
+          <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:8px;">
+            <button class="btn btn-primary" onclick="connectAndSync()">☁️ Connect & Sync</button>
+            <button class="btn btn-secondary" onclick="disconnectCloudSync()">Disconnect</button>
+          </div>
         </div>
         <div class="card">
           <h3 style="margin:0 0 6px;">Optional: Free Gemini AI Auto-Fill</h3>
@@ -698,26 +711,43 @@
       }
     };
 
+    let isSyncingNow = false, syncDebounceTimer = null;
+
     function init() {
       const now = Date.now();
       statsSelectedMonth = StatsEngine.toMonthKey(now); statsSelectedYear = String(new Date(now).getFullYear()); statsInspectDate = StatsEngine.toDateKey(now);
       updateYearBranding(); loadSettings(); loadStore(); applyTheme();
       renderIntervalsUI(); renderGoalInputs(); renderImportTargets(); renderPlayScopeSelect();
       renderDashboard(); renderFilters(); buildQueue(); renderStudy(); renderDecks(); renderStats(); updateHeader(); registerSW();
+      if (settings.syncToken && settings.syncGistId) setTimeout(() => syncNow(false), 400);
     }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && settings.syncToken && settings.syncGistId) syncNow(false);
+    });
+    window.addEventListener('online', () => {
+      if (settings.syncToken && settings.syncGistId) syncNow(false);
+    });
+
     function updateYearBranding() { const yr = new Date().getFullYear(); document.title = `Nihongo JLPT Passport ${yr}`; const sub = document.getElementById('brandEditionSub'); if (sub) sub.textContent = `JLPT · ${yr} EDITION`; }
     function registerSW() { if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {}); }
     function loadSettings() {
       try { const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || localStorage.getItem(OLD_SETTINGS_KEY) || '{}'); settings = { ...settings, ...saved }; if (!Array.isArray(settings.intervals) || settings.intervals.length !== 10) settings.intervals = DEFAULT_INTERVALS.map(x => ({ ...x })); } catch { settings.intervals = DEFAULT_INTERVALS.map(x => ({ ...x })); }
-      document.getElementById('geminiKeyInput').value = settings.geminiKey || ''; document.getElementById('geminiModelInput').value = settings.geminiModel || 'gemini-3.5-flash-lite'; updateSettingsUI();
+      document.getElementById('geminiKeyInput').value = settings.geminiKey || ''; document.getElementById('geminiModelInput').value = settings.geminiModel || 'gemini-3.5-flash-lite';
+      document.getElementById('syncTokenInput').value = settings.syncToken || ''; document.getElementById('syncGistIdInput').value = settings.syncGistId || '';
+      updateSettingsUI(); updateSyncUI();
     }
-    function saveSettings() { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); updateSettingsUI(); }
-    function saveSettingsInputs() { settings.geminiKey = document.getElementById('geminiKeyInput').value.trim(); settings.geminiModel = document.getElementById('geminiModelInput').value.trim() || 'gemini-3.5-flash-lite'; saveSettings(); showToast('Settings saved'); }
+    function saveSettings(markDirty = true) {
+      if (markDirty) { settings.localUpdatedAt = Date.now(); settings.localDirty = true; }
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      updateSettingsUI(); updateSyncUI();
+      if (markDirty) scheduleCloudSync();
+    }
+    function saveSettingsInputs() { settings.geminiKey = document.getElementById('geminiKeyInput').value.trim(); settings.geminiModel = document.getElementById('geminiModelInput').value.trim() || 'gemini-3.5-flash-lite'; saveSettings(false); showToast('Settings saved'); }
     function renderGoalInputs() { document.getElementById('dailyReviewGoalInput').value = settings.dailyReviewGoal || 20; document.getElementById('dailyMinutesGoalInput').value = settings.dailyMinutesGoal || 15; }
     function saveGoalInputs() { settings.dailyReviewGoal = Math.max(1, parseInt(document.getElementById('dailyReviewGoalInput').value, 10) || 20); settings.dailyMinutesGoal = Math.max(1, parseInt(document.getElementById('dailyMinutesGoalInput').value, 10) || 15); saveSettings(); if (currentTab === 'stats') renderStats(); showToast('Study goals updated'); }
     function updateSettingsUI() { document.getElementById('toggleFuriganaBtn').textContent = settings.hideFurigana ? 'ON' : 'OFF'; const isDark = settings.theme === 'dark'; document.getElementById('toggleThemeBtn').textContent = isDark ? '🌙 Midnight Leather' : '📜 Cream Paper'; document.getElementById('headerThemeBtn').textContent = isDark ? '📜' : '🌙'; }
     function toggleDefaultFurigana() { settings.hideFurigana = !settings.hideFurigana; saveSettings(); renderStudy(); }
-    function toggleTheme() { settings.theme = settings.theme === 'dark' ? 'light' : 'dark'; saveSettings(); applyTheme(); }
+    function toggleTheme() { settings.theme = settings.theme === 'dark' ? 'light' : 'dark'; saveSettings(false); applyTheme(); }
     function applyTheme() { document.body.classList.toggle('dark', settings.theme === 'dark'); }
     function hydrateFolder(f) { return { id: f.id || ('fld_' + Math.random().toString(36).slice(2, 9)), name: f.name || 'Untitled Folder', parentId: f.parentId || '', collapsed: Boolean(f.collapsed), order: typeof f.order === 'number' ? f.order : 0 }; }
     function hydrateCard(c, fallbackFileId = null) {
@@ -739,12 +769,22 @@
         const rawV1 = localStorage.getItem(V1_KEY);
         if (rawV1) {
           const oldCards = JSON.parse(rawV1);
-          if (Array.isArray(oldCards) && oldCards.length > 0) { folders = STARTER_FOLDERS.map(hydrateFolder); files = STARTER_FILES.map(f => ({ ...f })); cards = oldCards.map(c => hydrateCard(c, (c.jlpt || '').toUpperCase() === 'N3' ? 'fil_n3' : 'fil_n4')); reviewLogs = []; mockScores = []; saveStore(); return; }
+          if (Array.isArray(oldCards) && oldCards.length > 0) { folders = STARTER_FOLDERS.map(hydrateFolder); files = STARTER_FILES.map(f => ({ ...f })); cards = oldCards.map(c => hydrateCard(c, (c.jlpt || '').toUpperCase() === 'N3' ? 'fil_n3' : 'fil_n4')); reviewLogs = []; mockScores = []; saveStore(false); return; }
         }
       } catch {}
-      folders = STARTER_FOLDERS.map(hydrateFolder); files = STARTER_FILES.map(f => ({ ...f })); cards = STARTER_CARDS.map(c => hydrateCard(c)); reviewLogs = []; mockScores = []; saveStore();
+      folders = STARTER_FOLDERS.map(hydrateFolder); files = STARTER_FILES.map(f => ({ ...f })); cards = STARTER_CARDS.map(c => hydrateCard(c)); reviewLogs = []; mockScores = []; saveStore(false);
     }
-    function saveStore() { localStorage.setItem(V2_KEY, JSON.stringify({ folders, files, cards, reviewLogs, mockScores })); updateHeader(); }
+    function saveStore(markDirty = true) {
+      localStorage.setItem(V2_KEY, JSON.stringify({ folders, files, cards, reviewLogs, mockScores }));
+      updateHeader();
+      if (markDirty) {
+        settings.localUpdatedAt = Date.now();
+        settings.localDirty = true;
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        updateSyncUI();
+        scheduleCloudSync();
+      }
+    }
     function todayKey() { return StatsEngine.toDateKey(Date.now()); }
     function updateHeader() { updateYearBranding(); const dueCount = cards.filter(c => c.nextReview <= Date.now()).length, streak = StatsEngine.computeStreak(reviewLogs); document.getElementById('headerStats').textContent = `🔥 ${streak}d · ${dueCount} due`; }
     function switchTab(tab) {
@@ -1451,11 +1491,18 @@
       return fileId;
     }
 
-    function buildExportPayload() {
-      return { version: 3, exportedAt: new Date().toISOString(), folders, files, cards, reviewLogs, mockScores, settings };
+    function buildExportPayload(forCloud = false) {
+      const { syncToken, syncGistId, localDirty, lastSyncedAt, ...safeSettings } = settings;
+      return {
+        version: 3,
+        updatedAt: settings.localUpdatedAt || Date.now(),
+        exportedAt: new Date().toISOString(),
+        folders, files, cards, reviewLogs, mockScores,
+        settings: forCloud ? safeSettings : settings
+      };
     }
 
-    function restorePayloadObject(parsed) {
+    function restorePayloadObject(parsed, markDirty = true) {
       if (Array.isArray(parsed)) {
         const tf = resolveImportDestination(), added = parsed.map(c => hydrateCard(c, tf));
         cards = [...added, ...cards];
@@ -1468,10 +1515,156 @@
       reviewLogs = Array.isArray(parsed.reviewLogs) ? parsed.reviewLogs : [];
       mockScores = Array.isArray(parsed.mockScores) ? parsed.mockScores : [];
       if (parsed.settings && typeof parsed.settings === 'object') {
-        settings = { ...settings, ...parsed.settings };
-        saveSettings(); applyTheme(); renderIntervalsUI(); renderGoalInputs();
+        const keepToken = settings.syncToken, keepGist = settings.syncGistId, keepTheme = settings.theme;
+        settings = { ...settings, ...parsed.settings, syncToken: keepToken, syncGistId: keepGist, theme: keepTheme };
+        saveSettings(markDirty); applyTheme(); renderIntervalsUI(); renderGoalInputs();
       }
       return `Restored ${cards.length} cards, ${reviewLogs.length} review logs & ${mockScores.length} mock scores`;
+    }
+
+    function updateSyncUI(stateLabel = null) {
+      const btn = document.getElementById('headerSyncBtn');
+      const statusEl = document.getElementById('syncStatusText');
+      const connected = Boolean(settings.syncToken && settings.syncGistId);
+      if (btn) {
+        btn.classList.toggle('hidden', !connected);
+        btn.textContent = isSyncingNow ? '🔄' : (settings.localDirty ? '🟠' : '☁️');
+      }
+      if (statusEl) {
+        if (!connected) statusEl.textContent = 'Status: Not connected';
+        else if (stateLabel) statusEl.textContent = `Status: ${stateLabel}`;
+        else if (isSyncingNow) statusEl.textContent = 'Status: Syncing...';
+        else if (settings.localDirty) statusEl.textContent = 'Status: Pending sync...';
+        else if (settings.lastSyncedAt) statusEl.textContent = `Status: Synced (${new Date(settings.lastSyncedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
+        else statusEl.textContent = 'Status: Connected';
+      }
+    }
+
+    function scheduleCloudSync() {
+      if (!settings.syncToken || !settings.syncGistId) return;
+      clearTimeout(syncDebounceTimer);
+      syncDebounceTimer = setTimeout(() => syncNow(false), 1500);
+    }
+
+    function mergeWithCloudPayload(cloud) {
+      const fMap = new Map((cloud.folders || []).map(f => [f.id, hydrateFolder(f)]));
+      folders.forEach(f => fMap.set(f.id, hydrateFolder(f)));
+      folders = Array.from(fMap.values());
+
+      const flMap = new Map((cloud.files || []).map(f => [f.id, f]));
+      files.forEach(f => flMap.set(f.id, f));
+      files = Array.from(flMap.values());
+
+      const cMap = new Map((cloud.cards || []).map(c => [c.id, hydrateCard(c)]));
+      cards.forEach(lc => {
+        const cc = cMap.get(lc.id);
+        if (!cc || (lc.lastReview || 0) >= (cc.lastReview || 0)) cMap.set(lc.id, lc);
+      });
+      cards = Array.from(cMap.values());
+
+      const logMap = new Map((cloud.reviewLogs || []).map(l => [l.id, l]));
+      reviewLogs.forEach(l => logMap.set(l.id, l));
+      reviewLogs = Array.from(logMap.values()).sort((a, b) => a.ts - b.ts);
+
+      const mkMap = new Map((cloud.mockScores || []).map(m => [m.id, m]));
+      mockScores.forEach(m => mkMap.set(m.id, m));
+      mockScores = Array.from(mkMap.values());
+    }
+
+    async function connectAndSync() {
+      const token = document.getElementById('syncTokenInput').value.trim();
+      let gistId = document.getElementById('syncGistIdInput').value.trim();
+      if (!token) return showToast('Enter your GitHub Token first');
+      settings.syncToken = token;
+      if (!gistId) {
+        isSyncingNow = true; updateSyncUI('Creating private cloud sync...');
+        try {
+          const payload = buildExportPayload(true);
+          const res = await fetch('https://api.github.com/gists', {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+            body: JSON.stringify({ description: 'Nihongo JLPT Passport Auto-Sync', public: false, files: { 'nihongo-passport-sync.json': { content: JSON.stringify(payload) } } })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.message || 'GitHub API error');
+          settings.syncGistId = data.id;
+          settings.lastSyncedAt = payload.updatedAt;
+          settings.localDirty = false;
+          document.getElementById('syncGistIdInput').value = data.id;
+          saveSettings(false);
+          showToast('Cloud Sync created! Copy Gist ID to your other device.');
+        } catch (err) { showToast('Sync failed: ' + err.message); }
+        finally { isSyncingNow = false; updateSyncUI(); }
+        return;
+      }
+      settings.syncGistId = gistId;
+      saveSettings(false);
+      await syncNow(true);
+    }
+
+    function disconnectCloudSync() {
+      if (!confirm('Disconnect Cloud Sync on this device? Your local cards remain safe.')) return;
+      settings.syncToken = ''; settings.syncGistId = ''; settings.localDirty = false;
+      document.getElementById('syncTokenInput').value = ''; document.getElementById('syncGistIdInput').value = '';
+      saveSettings(false); showToast('Cloud Sync disconnected');
+    }
+
+    async function syncNow(interactive = false) {
+      if (!settings.syncToken || !settings.syncGistId || isSyncingNow || !navigator.onLine) return;
+      isSyncingNow = true; updateSyncUI();
+      try {
+        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(settings.syncGistId)}`, {
+          cache: 'no-store',
+          headers: { 'Authorization': `Bearer ${settings.syncToken}`, 'Accept': 'application/vnd.github+json' }
+        });
+        const gist = await res.json();
+        if (!res.ok) throw new Error(gist.message || 'Failed to read Gist');
+        const rawContent = gist.files?.['nihongo-passport-sync.json']?.content;
+        const cloud = rawContent ? JSON.parse(rawContent) : null;
+        const cloudUpdated = cloud?.updatedAt || 0;
+        const lastSynced = settings.lastSyncedAt || 0;
+        const isFreshSecondDevice = !lastSynced && reviewLogs.length === 0 && mockScores.length === 0 && cards.length <= 10;
+
+        let needPush = false;
+        if (cloud && Array.isArray(cloud.cards) && (isFreshSecondDevice || (!settings.localDirty && cloudUpdated > lastSynced))) {
+          restorePayloadObject(cloud, false);
+          settings.lastSyncedAt = cloudUpdated;
+          settings.localUpdatedAt = cloudUpdated;
+          settings.localDirty = false;
+          saveStore(false);
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+          renderImportTargets(); renderPlayScopeSelect(); renderDashboard(); renderFilters(); buildQueue(); renderStudy(); renderDecks(); renderStats();
+          if (interactive) showToast('Synced latest data from cloud!');
+        } else if (settings.localDirty || !cloud || !Array.isArray(cloud.cards)) {
+          if (cloud && Array.isArray(cloud.cards) && cloudUpdated > lastSynced) {
+            mergeWithCloudPayload(cloud);
+            saveStore(false);
+            renderImportTargets(); renderPlayScopeSelect(); renderDashboard(); buildQueue(); renderDecks(); renderStats();
+          }
+          needPush = true;
+        } else if (interactive) {
+          showToast('Already up to date!');
+        }
+
+        if (needPush) {
+          const payload = buildExportPayload(true);
+          const pRes = await fetch(`https://api.github.com/gists/${encodeURIComponent(settings.syncGistId)}`, {
+            method: 'PATCH',
+            headers: { 'Authorization': `Bearer ${settings.syncToken}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+            body: JSON.stringify({ files: { 'nihongo-passport-sync.json': { content: JSON.stringify(payload) } } })
+          });
+          const pData = await pRes.json();
+          if (!pRes.ok) throw new Error(pData.message || 'Failed to upload sync');
+          settings.lastSyncedAt = payload.updatedAt;
+          settings.localDirty = false;
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+          if (interactive) showToast('Cloud Sync complete!');
+        }
+      } catch (err) {
+        if (interactive) showToast('Sync error: ' + err.message);
+      } finally {
+        isSyncingNow = false; updateSyncUI();
+      }
     }
 
     function exportJSON() {
