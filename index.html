@@ -368,8 +368,14 @@
           <div class="washi-tape red"></div>
           <h3 style="margin:0 0 8px;">🔐 Google Account Sync</h3>
           <div id="googleLoggedOutBox">
-            <p class="small-note" style="margin-top:0;">Sign in with Google to automatically sync your Passport, streak, cards & stats across iPhone, iPad, and laptop.</p>
-            <button class="btn btn-primary" onclick="signInWithGoogle()">G · Continue with Google</button>
+            <p class="small-note" style="margin-top:0;">Sign in to auto-sync your Passport, streak, cards & stats across iPhone, iPad, and laptop. (Use Email/Password inside iPhone/iPad Home Screen apps.)</p>
+            <div class="field"><label>Email</label><input class="input" type="email" id="authEmailInput" placeholder="you@gmail.com" autocomplete="email" /></div>
+            <div class="field"><label>Password (6+ characters)</label><input class="input" type="password" id="authPassInput" placeholder="••••••" autocomplete="current-password" /></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+              <button class="btn btn-primary" onclick="signInWithEmail(false)">Sign In</button>
+              <button class="btn btn-secondary" onclick="signInWithEmail(true)">Create Account</button>
+            </div>
+            <button class="btn btn-secondary" onclick="signInWithGoogle()">G · Google (Safari / Desktop)</button>
           </div>
           <div id="googleLoggedInBox" class="hidden">
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
@@ -1590,6 +1596,24 @@
     function onHeaderAuthClick() {
       if (currentUser) syncNow(true);
       else switchTab('settings');
+    }
+
+    function signInWithEmail(isCreate = false) {
+      if (!fbAuth) return showToast('Firebase failed to load — check internet & refresh');
+      const email = (document.getElementById('authEmailInput')?.value || '').trim();
+      const pass = document.getElementById('authPassInput')?.value || '';
+      if (!email || pass.length < 6) return showToast('Enter a valid email and 6+ character password');
+      const req = isCreate
+        ? fbAuth.createUserWithEmailAndPassword(email, pass)
+        : fbAuth.signInWithEmailAndPassword(email, pass);
+      req.then((res) => {
+          if (res && res.user) showToast(`Signed in as ${res.user.email}`);
+        })
+        .catch((err) => {
+          lastSyncError = err.message;
+          updateSyncUI();
+          showToast(err.message);
+        });
     }
 
     function signInWithGoogle() {
