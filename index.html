@@ -9,6 +9,9 @@
   <meta name="apple-mobile-web-app-title" content="JLPT Passport" />
   <meta name="theme-color" content="#133c33" />
   <title>Nihongo JLPT Passport</title>
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
@@ -230,6 +233,7 @@
      <div class="header-right">
         <div class="streak-pill" id="headerStats">🔥 0d · 0 due</div>
         <button class="theme-mini hidden" id="headerSyncBtn" onclick="syncNow(true)" title="Cloud Sync">☁️</button>
+        <button class="theme-mini" id="headerAuthBtn" onclick="onHeaderAuthClick()" title="Google Account" style="overflow:hidden;padding:0;">👤</button>
         <button class="theme-mini" id="headerThemeBtn" onclick="toggleTheme()" title="Switch Theme">🌙</button>
       </div>
     </header>
@@ -359,6 +363,32 @@
             <button class="btn btn-secondary" onclick="openPasteSyncModal()">📥 Paste Sync</button>
           </div>
           <input type="file" id="importJsonInput" accept=".json" class="hidden" onchange="importJSON(event)" />
+        </div>
+        <div class="card">
+          <div class="washi-tape red"></div>
+          <h3 style="margin:0 0 8px;">🔐 Google Account Sync</h3>
+          <div id="googleLoggedOutBox">
+            <p class="small-note" style="margin-top:0;">Sign in with Google to automatically sync your Passport, streak, cards & stats across iPhone, iPad, and laptop.</p>
+            <button class="btn btn-primary" onclick="signInWithGoogle()">G · Continue with Google</button>
+          </div>
+          <div id="googleLoggedInBox" class="hidden">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+              <img id="googleUserPhoto" src="" alt="" style="width:40px;height:40px;border-radius:999px;border:2px solid var(--gold);object-fit:cover;" />
+              <div style="min-width:0;flex:1;">
+                <div id="googleUserName" style="font-weight:800;font-size:14px;"></div>
+                <div id="googleUserEmail" class="small-note" style="font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;"></div>
+              </div>
+            </div>
+            <div id="googleSyncStatus" class="small-note" style="margin-bottom:10px;font-family:var(--mono);">Status: Connected</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+              <button class="btn btn-primary" onclick="syncNow(true)">☁️ Sync Now</button>
+              <button class="btn btn-secondary" onclick="signOutGoogle()">Sign Out</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button class="btn btn-secondary" onclick="forcePushCloud()">⬆️ Push Device</button>
+              <button class="btn btn-secondary" onclick="forcePullCloud()">⬇️ Pull Cloud</button>
+            </div>
+          </div>
         </div>
         <div class="card">
           <div class="washi-tape"></div>
@@ -719,13 +749,14 @@
       updateYearBranding(); loadSettings(); loadStore(); applyTheme();
       renderIntervalsUI(); renderGoalInputs(); renderImportTargets(); renderPlayScopeSelect();
       renderDashboard(); renderFilters(); buildQueue(); renderStudy(); renderDecks(); renderStats(); updateHeader(); registerSW();
-      if (settings.syncToken && settings.syncGistId) setTimeout(() => syncNow(false), 400);
+     initFirebaseAuth();
+      if (hasCloudSync()) setTimeout(() => syncNow(false), 400);
     }
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && settings.syncToken && settings.syncGistId) syncNow(false);
+      if (document.visibilityState === 'visible' && hasCloudSync()) syncNow(false);
     });
     window.addEventListener('online', () => {
-      if (settings.syncToken && settings.syncGistId) syncNow(false);
+      if (hasCloudSync()) syncNow(false);
     });
 
     function updateYearBranding() { const yr = new Date().getFullYear(); document.title = `Nihongo JLPT Passport ${yr}`; const sub = document.getElementById('brandEditionSub'); if (sub) sub.textContent = `JLPT · ${yr} EDITION`; }
@@ -1522,26 +1553,148 @@
       return `Restored ${cards.length} cards, ${reviewLogs.length} review logs & ${mockScores.length} mock scores`;
     }
 
+   const firebaseConfig = {
+      apiKey: "AIzaSyD59R2jtqpK_ZF8IUuzu0v_5QTxcGHDsyo",
+      authDomain: "nihongo-passport-bdb91.firebaseapp.com",
+      projectId: "nihongo-passport-bdb91",
+      storageBucket: "nihongo-passport-bdb91.firebasestorage.app",
+      messagingSenderId: "1027922389593",
+      appId: "1:1027922389593:web:1854ec7c43cc88679e1f48"
+    };
+
+    let fbAuth = null, fbDb = null, currentUser = null;
+    let lastSyncError = '';
+
+    function hasCloudSync() {
+      return Boolean(currentUser || (settings.syncToken && settings.syncGistId));
+    }
+
+    function initFirebaseAuth() {
+      try {
+        if (typeof firebase === 'undefined') return;
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        fbAuth = firebase.auth();
+        fbDb = firebase.firestore();
+        fbAuth.onAuthStateChanged((user) => {
+          currentUser = user || null;
+          lastSyncError = '';
+          updateAuthUI();
+          updateSyncUI();
+          if (currentUser) syncNow(false);
+        });
+      } catch (err) {
+        console.warn('Firebase init error:', err);
+      }
+    }
+
+    function onHeaderAuthClick() {
+      if (currentUser) syncNow(true);
+      else switchTab('settings');
+    }
+
+    function signInWithGoogle() {
+      if (!fbAuth) return showToast('Firebase failed to load — check internet & refresh');
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      fbAuth.signInWithPopup(provider)
+        .then((res) => {
+          if (res && res.user) showToast(`Signed in as ${res.user.displayName || res.user.email}`);
+        })
+        .catch((err) => {
+          lastSyncError = err.message;
+          updateSyncUI();
+          showToast('Sign-In failed: ' + err.message);
+        });
+    }
+
+    function signOutGoogle() {
+      if (!fbAuth || !confirm('Sign out of Google on this device? Local cards remain safe.')) return;
+      fbAuth.signOut().then(() => {
+        currentUser = null;
+        lastSyncError = '';
+        updateAuthUI();
+        updateSyncUI();
+        showToast('Signed out');
+      });
+    }
+
+    function updateAuthUI() {
+      const outBox = document.getElementById('googleLoggedOutBox');
+      const inBox = document.getElementById('googleLoggedInBox');
+      const hdrBtn = document.getElementById('headerAuthBtn');
+      if (outBox) outBox.classList.toggle('hidden', Boolean(currentUser));
+      if (inBox) inBox.classList.toggle('hidden', !currentUser);
+      if (currentUser) {
+        const nameEl = document.getElementById('googleUserName');
+        const emailEl = document.getElementById('googleUserEmail');
+        const photoEl = document.getElementById('googleUserPhoto');
+        if (nameEl) nameEl.textContent = currentUser.displayName || 'Google User';
+        if (emailEl) emailEl.textContent = currentUser.email || '';
+        if (photoEl) {
+          if (currentUser.photoURL) { photoEl.src = currentUser.photoURL; photoEl.style.display = 'block'; }
+          else photoEl.style.display = 'none';
+        }
+        if (hdrBtn) {
+          hdrBtn.innerHTML = currentUser.photoURL
+            ? `<img src="${escapeAttr(currentUser.photoURL)}" style="width:100%;height:100%;object-fit:cover;border-radius:999px;" />`
+            : '🟢';
+        }
+      } else if (hdrBtn) {
+        hdrBtn.textContent = '👤';
+      }
+    }
+
+    function cleanGistId(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      if (s.includes('/')) return s.split('/').filter(Boolean).pop().split('#')[0].split('?')[0];
+      return s;
+    }
+
     function updateSyncUI(stateLabel = null) {
       const btn = document.getElementById('headerSyncBtn');
-      const statusEl = document.getElementById('syncStatusText');
-      const connected = Boolean(settings.syncToken && settings.syncGistId);
+      const gistStatus = document.getElementById('syncStatusText');
+      const googleStatus = document.getElementById('googleSyncStatus');
+      const gistConnected = Boolean(settings.syncToken && settings.syncGistId);
+      const anyConnected = Boolean(currentUser || gistConnected);
+
       if (btn) {
-        btn.classList.toggle('hidden', !connected);
-        btn.textContent = isSyncingNow ? '🔄' : (settings.localDirty ? '🟠' : '☁️');
+        btn.classList.toggle('hidden', !anyConnected);
+        btn.textContent = isSyncingNow ? '🔄' : (lastSyncError ? '⚠️' : (settings.localDirty ? '🟠' : '☁️'));
       }
-      if (statusEl) {
-        if (!connected) statusEl.textContent = 'Status: Not connected';
-        else if (stateLabel) statusEl.textContent = `Status: ${stateLabel}`;
-        else if (isSyncingNow) statusEl.textContent = 'Status: Syncing...';
-        else if (settings.localDirty) statusEl.textContent = 'Status: Pending sync...';
-        else if (settings.lastSyncedAt) statusEl.textContent = `Status: Synced (${new Date(settings.lastSyncedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
-        else statusEl.textContent = 'Status: Connected';
+
+      const st = StatsEngine.computeStreak(reviewLogs);
+      if (googleStatus) {
+        if (!currentUser) googleStatus.textContent = 'Status: Signed out';
+        else if (stateLabel) googleStatus.textContent = `Status: ${stateLabel}`;
+        else if (isSyncingNow) googleStatus.textContent = 'Status: Syncing with Google...';
+        else if (lastSyncError) googleStatus.textContent = `Status: ❌ ${lastSyncError}`;
+        else if (settings.localDirty) googleStatus.textContent = 'Status: Pending sync...';
+        else if (settings.lastGoogleUid === currentUser.uid && settings.lastGoogleSyncedAt) {
+          const t = new Date(settings.lastGoogleSyncedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          googleStatus.textContent = `Status: ✅ Synced ${t} (${cards.length} cards · ${reviewLogs.length} rev · 🔥${st}d)`;
+        } else {
+          googleStatus.textContent = 'Status: Connected (ready to sync)';
+        }
+      }
+
+      if (gistStatus) {
+        if (!gistConnected) gistStatus.textContent = 'Status: Not connected';
+        else if (stateLabel) gistStatus.textContent = `Status: ${stateLabel}`;
+        else if (isSyncingNow) gistStatus.textContent = 'Status: Syncing...';
+        else if (lastSyncError && !currentUser) gistStatus.textContent = `Status: ❌ ${lastSyncError}`;
+        else if (settings.localDirty) gistStatus.textContent = 'Status: Pending sync...';
+        else if (settings.lastSyncedAt) {
+          const t = new Date(settings.lastSyncedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          gistStatus.textContent = `Status: ✅ Synced ${t} (${cards.length} cards · ${reviewLogs.length} rev · 🔥${st}d)`;
+        } else {
+          gistStatus.textContent = 'Status: Waiting for first sync';
+        }
       }
     }
 
     function scheduleCloudSync() {
-      if (!settings.syncToken || !settings.syncGistId) return;
+      if (!hasCloudSync()) return;
       clearTimeout(syncDebounceTimer);
       syncDebounceTimer = setTimeout(() => syncNow(false), 1500);
     }
@@ -1571,11 +1724,71 @@
       mockScores = Array.from(mkMap.values());
     }
 
+    async function readFirestoreCloud() {
+      const snap = await fbDb.collection('users').doc(currentUser.uid).get();
+      if (!snap.exists) return null;
+      const d = snap.data();
+      return d && d.payload ? JSON.parse(d.payload) : null;
+    }
+
+    async function writeFirestoreCloud(payload) {
+      await fbDb.collection('users').doc(currentUser.uid).set({
+        payload: JSON.stringify(payload),
+        updatedAt: payload.updatedAt,
+        email: currentUser.email || ''
+      });
+    }
+
+    async function readCloudGist(token, gistId) {
+      const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+        cache: 'no-store',
+        headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
+      });
+      const gist = await res.json();
+      if (!res.ok) throw new Error(gist.message || `HTTP ${res.status}`);
+      const fileObj = gist.files?.['nihongo-passport-sync.json'];
+      if (!fileObj) return null;
+      let rawText = fileObj.content || '';
+      if (fileObj.truncated && fileObj.raw_url) {
+        const rawRes = await fetch(fileObj.raw_url, { cache: 'no-store' });
+        rawText = await rawRes.text();
+      }
+      return rawText ? JSON.parse(rawText) : null;
+    }
+
+    async function writeCloudGist(token, gistId, payload) {
+      const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, {
+        method: 'PATCH',
+        headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ files: { 'nihongo-passport-sync.json': { content: JSON.stringify(payload) } } })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || `HTTP ${res.status}`);
+      return data;
+    }
+
+    function applyCloudDataToUI(cloud, cloudUpdated) {
+      restorePayloadObject(cloud, false);
+      if (currentUser) {
+        settings.lastGoogleUid = currentUser.uid;
+        settings.lastGoogleSyncedAt = cloudUpdated;
+      } else {
+        settings.lastSyncedAt = cloudUpdated;
+      }
+      settings.localUpdatedAt = cloudUpdated;
+      settings.localDirty = false;
+      saveStore(false);
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      renderImportTargets(); renderPlayScopeSelect(); renderDashboard(); renderFilters(); buildQueue(); renderStudy(); renderDecks(); renderStats();
+    }
+
     async function connectAndSync() {
       const token = document.getElementById('syncTokenInput').value.trim();
-      let gistId = document.getElementById('syncGistIdInput').value.trim();
+      let gistId = cleanGistId(document.getElementById('syncGistIdInput').value);
+      document.getElementById('syncGistIdInput').value = gistId;
       if (!token) return showToast('Enter your GitHub Token first');
       settings.syncToken = token;
+      lastSyncError = '';
       if (!gistId) {
         isSyncingNow = true; updateSyncUI('Creating private cloud sync...');
         try {
@@ -1586,14 +1799,12 @@
             body: JSON.stringify({ description: 'Nihongo JLPT Passport Auto-Sync', public: false, files: { 'nihongo-passport-sync.json': { content: JSON.stringify(payload) } } })
           });
           const data = await res.json();
-          if (!res.ok) throw new Error(data.message || 'GitHub API error');
-          settings.syncGistId = data.id;
-          settings.lastSyncedAt = payload.updatedAt;
-          settings.localDirty = false;
+          if (!res.ok) throw new Error(data.message || `HTTP ${res.status}`);
+          settings.syncGistId = data.id; settings.lastSyncedAt = payload.updatedAt; settings.localDirty = false;
           document.getElementById('syncGistIdInput').value = data.id;
           saveSettings(false);
-          showToast('Cloud Sync created! Copy Gist ID to your other device.');
-        } catch (err) { showToast('Sync failed: ' + err.message); }
+          showToast('Cloud Sync created! Copy Gist ID to your 2nd device.');
+        } catch (err) { lastSyncError = err.message; showToast('Sync failed: ' + err.message); }
         finally { isSyncingNow = false; updateSyncUI(); }
         return;
       }
@@ -1602,39 +1813,78 @@
       await syncNow(true);
     }
 
+    async function forcePushCloud() {
+      const useGoogle = Boolean(currentUser && fbDb);
+      const token = document.getElementById('syncTokenInput').value.trim() || settings.syncToken;
+      const gistId = cleanGistId(document.getElementById('syncGistIdInput').value || settings.syncGistId);
+      if (!useGoogle && (!token || !gistId)) return showToast('Sign in with Google or connect GitHub Gist first');
+      settings.localUpdatedAt = Date.now();
+      isSyncingNow = true; lastSyncError = ''; updateSyncUI('Uploading this device...');
+      try {
+        const payload = buildExportPayload(true);
+        if (useGoogle) {
+          await writeFirestoreCloud(payload);
+          settings.lastGoogleUid = currentUser.uid;
+          settings.lastGoogleSyncedAt = payload.updatedAt;
+        }
+        if (token && gistId) {
+          settings.syncToken = token; settings.syncGistId = gistId;
+          await writeCloudGist(token, gistId, payload);
+          settings.lastSyncedAt = payload.updatedAt;
+        }
+        settings.localDirty = false;
+        saveSettings(false);
+        showToast(`Uploaded ${cards.length} cards & ${reviewLogs.length} reviews!`);
+      } catch (err) {
+        lastSyncError = err.message;
+        showToast('Push failed: ' + err.message);
+      } finally { isSyncingNow = false; updateSyncUI(); }
+    }
+
+    async function forcePullCloud() {
+      const useGoogle = Boolean(currentUser && fbDb);
+      const token = document.getElementById('syncTokenInput').value.trim() || settings.syncToken;
+      const gistId = cleanGistId(document.getElementById('syncGistIdInput').value || settings.syncGistId);
+      if (!useGoogle && (!token || !gistId)) return showToast('Sign in with Google or connect GitHub Gist first');
+      isSyncingNow = true; lastSyncError = ''; updateSyncUI('Downloading from cloud...');
+      try {
+        const cloud = useGoogle ? await readFirestoreCloud() : await readCloudGist(token, gistId);
+        if (!cloud || !Array.isArray(cloud.cards)) throw new Error('Cloud is empty — Push from 1st device first');
+        applyCloudDataToUI(cloud, cloud.updatedAt || Date.now());
+        showToast(`Downloaded ${cards.length} cards & ${reviewLogs.length} reviews!`);
+      } catch (err) {
+        lastSyncError = err.message;
+        showToast('Pull failed: ' + err.message);
+      } finally { isSyncingNow = false; updateSyncUI(); }
+    }
+
     function disconnectCloudSync() {
-      if (!confirm('Disconnect Cloud Sync on this device? Your local cards remain safe.')) return;
-      settings.syncToken = ''; settings.syncGistId = ''; settings.localDirty = false;
+      if (!confirm('Disconnect GitHub Gist Sync on this device? Local cards remain safe.')) return;
+      settings.syncToken = ''; settings.syncGistId = ''; settings.localDirty = false; settings.lastSyncedAt = 0; lastSyncError = '';
       document.getElementById('syncTokenInput').value = ''; document.getElementById('syncGistIdInput').value = '';
-      saveSettings(false); showToast('Cloud Sync disconnected');
+      saveSettings(false); showToast('GitHub Gist disconnected');
     }
 
     async function syncNow(interactive = false) {
-      if (!settings.syncToken || !settings.syncGistId || isSyncingNow || !navigator.onLine) return;
-      isSyncingNow = true; updateSyncUI();
+      const useGoogle = Boolean(currentUser && fbDb);
+      const useGist = Boolean(settings.syncToken && settings.syncGistId);
+      if ((!useGoogle && !useGist) || isSyncingNow) return;
+      if (!navigator.onLine) { if (interactive) showToast('Offline — will sync when online'); return; }
+      isSyncingNow = true; lastSyncError = ''; updateSyncUI();
       try {
-        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(settings.syncGistId)}`, {
-          cache: 'no-store',
-          headers: { 'Authorization': `Bearer ${settings.syncToken}`, 'Accept': 'application/vnd.github+json' }
-        });
-        const gist = await res.json();
-        if (!res.ok) throw new Error(gist.message || 'Failed to read Gist');
-        const rawContent = gist.files?.['nihongo-passport-sync.json']?.content;
-        const cloud = rawContent ? JSON.parse(rawContent) : null;
+        const cloud = useGoogle
+          ? await readFirestoreCloud()
+          : await readCloudGist(settings.syncToken, settings.syncGistId);
         const cloudUpdated = cloud?.updatedAt || 0;
-        const lastSynced = settings.lastSyncedAt || 0;
+        const lastSynced = useGoogle
+          ? (settings.lastGoogleUid === currentUser.uid ? (settings.lastGoogleSyncedAt || 0) : 0)
+          : (settings.lastSyncedAt || 0);
         const isFreshSecondDevice = !lastSynced && reviewLogs.length === 0 && mockScores.length === 0 && cards.length <= 10;
 
         let needPush = false;
         if (cloud && Array.isArray(cloud.cards) && (isFreshSecondDevice || (!settings.localDirty && cloudUpdated > lastSynced))) {
-          restorePayloadObject(cloud, false);
-          settings.lastSyncedAt = cloudUpdated;
-          settings.localUpdatedAt = cloudUpdated;
-          settings.localDirty = false;
-          saveStore(false);
-          localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-          renderImportTargets(); renderPlayScopeSelect(); renderDashboard(); renderFilters(); buildQueue(); renderStudy(); renderDecks(); renderStats();
-          if (interactive) showToast('Synced latest data from cloud!');
+          applyCloudDataToUI(cloud, cloudUpdated);
+          if (interactive) showToast(`Synced ${cards.length} cards & ${reviewLogs.length} reviews!`);
         } else if (settings.localDirty || !cloud || !Array.isArray(cloud.cards)) {
           if (cloud && Array.isArray(cloud.cards) && cloudUpdated > lastSynced) {
             mergeWithCloudPayload(cloud);
@@ -1642,31 +1892,35 @@
             renderImportTargets(); renderPlayScopeSelect(); renderDashboard(); buildQueue(); renderDecks(); renderStats();
           }
           needPush = true;
+        } else if (!lastSynced && cloud && Array.isArray(cloud.cards)) {
+          mergeWithCloudPayload(cloud);
+          saveStore(false);
+          renderImportTargets(); renderPlayScopeSelect(); renderDashboard(); buildQueue(); renderDecks(); renderStats();
+          needPush = true;
         } else if (interactive) {
           showToast('Already up to date!');
         }
 
         if (needPush) {
           const payload = buildExportPayload(true);
-          const pRes = await fetch(`https://api.github.com/gists/${encodeURIComponent(settings.syncGistId)}`, {
-            method: 'PATCH',
-            headers: { 'Authorization': `Bearer ${settings.syncToken}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' },
-            body: JSON.stringify({ files: { 'nihongo-passport-sync.json': { content: JSON.stringify(payload) } } })
-          });
-          const pData = await pRes.json();
-          if (!pRes.ok) throw new Error(pData.message || 'Failed to upload sync');
-          settings.lastSyncedAt = payload.updatedAt;
+          if (useGoogle) {
+            await writeFirestoreCloud(payload);
+            settings.lastGoogleUid = currentUser.uid;
+            settings.lastGoogleSyncedAt = payload.updatedAt;
+          }
+          if (useGist) {
+            await writeCloudGist(settings.syncToken, settings.syncGistId, payload);
+            settings.lastSyncedAt = payload.updatedAt;
+          }
           settings.localDirty = false;
           localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-          if (interactive) showToast('Cloud Sync complete!');
+          if (interactive) showToast(`Cloud Sync complete (${cards.length} cards)!`);
         }
       } catch (err) {
+        lastSyncError = err.message;
         if (interactive) showToast('Sync error: ' + err.message);
-      } finally {
-        isSyncingNow = false; updateSyncUI();
-      }
+      } finally { isSyncingNow = false; updateSyncUI(); }
     }
-
     function exportJSON() {
       const blob = new Blob([JSON.stringify(buildExportPayload(), null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob), a = document.createElement('a');
